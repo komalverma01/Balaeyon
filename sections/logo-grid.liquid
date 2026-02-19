@@ -1,0 +1,130 @@
+<section class="logo-grid-section">
+  <div class="logo-grid-container">
+    {% if section.settings.heading != blank %}
+      <h2 class="logo-grid-heading">{{ section.settings.heading }}</h2>
+    {% endif %}
+
+    <div class="logo-grid">
+      {% for block in section.blocks %}
+        <div class="logo-item">
+          {% if block.settings.logo != blank %}
+            <img
+              src="{{ block.settings.logo | image_url: width: 600 }}"
+              alt="Logo"
+              loading="lazy"
+            >
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<style>
+.logo-grid-section {
+  padding: 60px 20px;
+  background-color: {{ section.settings.background }};
+}
+
+.logo-grid-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.logo-grid-heading {
+  text-align: center;
+  font-size: 32px;
+  font-weight: 600;
+  margin-bottom: 40px;
+}
+
+.logo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px;
+  align-items: center;
+}
+
+.logo-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-item img {
+  max-width: 100%;
+  max-height: 180px;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.logo-item img:hover {
+  transform: scale(1.05);
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .logo-grid {
+    gap: 30px;
+  }
+
+  .logo-grid-heading {
+    font-size: 26px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .logo-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .logo-item img {
+    max-height: 150px;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Logo Grid (2 Logos)",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Featured In"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background Color",
+      "default": "#ffffff"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "logo",
+      "name": "Logo",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "logo",
+          "label": "Upload Logo"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 2,
+  "presets": [
+    {
+      "name": "Logo Grid (2 Logos)",
+      "blocks": [
+        { "type": "logo" },
+        { "type": "logo" }
+      ]
+    }
+  ]
+}
+{% endschema %}

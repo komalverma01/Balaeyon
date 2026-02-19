@@ -1,0 +1,168 @@
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: calc({{ section.settings.padding_top }}px * 0.75);
+    padding-bottom: calc({{ section.settings.padding_bottom }}px  * 0.75);
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+<div class="main-video-section color-{{ section.settings.color_scheme }} gradient">
+  <div class="section-{{ section.id }}-padding">
+
+
+
+<style>
+  .video-main {
+       max-height: 100vh; 
+    max-width: auto;
+    overflow: hidden;
+  }
+.video-main video {
+width: 100vw;
+max-height: auto;
+  margin-bottom: -10px;
+}
+
+  .video-main img {
+width: 100vw;
+max-height: auto;
+margin-bottom: -10px;
+}
+  .main-video-section {
+    overflow: hidden;
+  }
+ @media screen and (max-width: 750px) {
+   .video-main video {
+width: 100%;
+max-height: auto;
+     height: auto;
+  margin-bottom: -10px;  
+}
+     .video-main img {
+width: auto;
+max-height: 100%;
+     height: 70vh;
+  margin-bottom: -10px; 
+}
+  }
+  
+</style>
+<div class="video-main">
+{% comment %} <img class="overlay" src="https://cdn.shopify.com/s/files/1/0603/3712/7556/files/Untitled-1.png" alt="overlay" > {% endcomment %}
+ {% if section.settings.video_mobile != blank %}
+<div class="mobile-video">   {{
+            section.settings.video_mobile
+             | video_tag: loop: true, autoplay: true, muted: true }} </div>
+ {% endif %}
+ 
+    <div class="desktop-video"> {{
+            section.settings.video
+             | video_tag: loop: true, autoplay: true, muted: true }} </div>
+      
+</div>
+  
+  </div>
+</div>
+<style>
+ .overlay {
+   position: absolute;
+   max-width: 100% !important;
+   height: auto !important; 
+   width: 100vw !important;
+   top: 0;
+   left: 0;
+
+ }
+  .video-main img {
+    max-width: 100% !important;
+    height: auto;
+    width: 100vw;
+  
+  }
+  .video-main {
+    position: relative;
+  }
+
+      @media screen and (min-width: 750px) {
+ 
+.mobile-video {
+  display: none;
+}
+      
+  }
+  @media screen and (min-width: 2100px) {
+ .overlay {
+   height: 100vh !important; 
+   width: 100vw !important;
+ }
+  }
+
+    @media screen and (max-width: 750px) {
+ .overlay {
+   height: 100vh !important; 
+   width: 100vw !important;
+ }
+     .desktop-video {
+       display: none;
+     } 
+  }
+</style>
+
+
+
+
+
+
+{% schema %}
+{
+  "name": "Video Main",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+ {
+      "type": "video",
+      "id": "video",
+      "label": "Cover Video"
+    },
+  {
+      "type": "video",
+      "id": "video_mobile",
+      "label": "Video for Mobile"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 52
+    }
+  ],
+  "presets": [
+    {
+      "name": "Video Main"
+    }
+  ]
+}
+{% endschema %}

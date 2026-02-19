@@ -1,0 +1,52 @@
+{% layout none %}
+
+
+ <div class="quick-view-product"
+     data-product-id="{{ product.id }}"
+     data-product-json='{{ product | json | escape }}'>
+
+  <img
+    src="{{ product.featured_image | img_url: '600x' }}"
+    alt="{{ product.title }}"
+    class="qv-image"
+  >
+
+  <h3 class="qv-title">{{ product.title }}</h3>
+  <p class="qv-price" id="qv-price">{{ product.price | money }}</p>
+
+  <form class="qv-form">
+    {% if product.variants.size > 1 %}
+      <label>Variant</label>
+      <select name="id" class="qv-variant-select">
+        {% for variant in product.variants %}
+          <option
+            value="{{ variant.id }}"
+            {% unless variant.available %}disabled{% endunless %}
+            data-price="{{ variant.price }}"
+          >
+            {{ variant.title }}
+            {% unless variant.available %} — Sold out{% endunless %}
+          </option>
+        {% endfor %}
+      </select>
+    {% else %}
+      <input
+        type="hidden"
+        name="id"
+        value="{{ product.variants.first.id }}"
+      >
+    {% endif %}
+
+    <label>Quantity</label>
+    <div class="qv-qty">
+      <button type="button" class="qty-minus">−</button>
+      <input type="number" name="quantity" value="1" min="1">
+      <button type="button" class="qty-plus">+</button>
+    </div>
+
+    <button type="submit" class="qv-atc">
+      Add to Cart
+    </button>
+  </form>
+</div> 
+

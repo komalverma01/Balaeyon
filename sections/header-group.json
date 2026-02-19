@@ -1,0 +1,107 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "Header",
+  "type": "header",
+  "sections": {
+    "logo_banner_7jWqq7": {
+      "type": "logo-banner",
+      "blocks": {
+        "logo_image_UzqMfj": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify://shop_images/BALAEYON_Logo_2026_-_White_copy.png",
+            "svg_image": "",
+            "link": "/"
+          }
+        }
+      },
+      "block_order": [
+        "logo_image_UzqMfj"
+      ],
+      "settings": {
+        "custom_class": "",
+        "title": "",
+        "text": "",
+        "font_size": 100,
+        "logo_height": 40,
+        "background": "alt-background",
+        "height_top": 0,
+        "height_top_mobile": 0,
+        "height_bottom": 45,
+        "height_bottom_mobile": 35,
+        "title_font_family": "",
+        "title_font_size_desktop": 32,
+        "title_font_size_mobile": 24,
+        "title_font_weight": "600",
+        "text_font_family": "",
+        "text_font_size_desktop": 16,
+        "text_font_size_mobile": 14,
+        "text_font_weight": "400"
+      }
+    },
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "settings": {
+        "dismiss_button": false,
+        "text": "",
+        "link": "",
+        "font_size": 80,
+        "background_color": "#9fd8d3",
+        "text_color": "#32261e",
+        "font_type": "heading-font"
+      }
+    },
+    "header": {
+      "type": "header",
+      "custom_css": [
+        ".header-wrapper:before {position: absolute; background: none; border: none;}",
+        ".header-wrapper {display: block; position: absolute; width: 100%; background: none;}",
+        "a.header__menu-item.list-menu__item span {font-size: 1.5em; text-shadow: 2px 2px 3px rgb(0, 0, 0); color: white;}",
+        "a.header__icon.header__icon--account.link.focus-inset {display: FLEX;}"
+      ],
+      "settings": {
+        "background": "alt-background",
+        "frosted_glass": false,
+        "custom_background": "none",
+        "active_color": "#5d5d64",
+        "svg_image": "",
+        "logo_width": 430,
+        "logo_position": "middle-left-center",
+        "enable_sticky": false,
+        "main_linklist": "main-2024",
+        "quick_linklist": "",
+        "highlight_links": "",
+        "highlight_color": "#984b2c",
+        "font_type": "heading-font",
+        "font_style": "all_caps",
+        "font_size": 100,
+        "icon_size": 90,
+        "enable_country_selector": false,
+        "enable_language_selector": false
+      }
+    },
+    "video_main_kgeGHj": {
+      "type": "video-main",
+      "disabled": true,
+      "name": "Video Main",
+      "settings": {
+        "padding_top": 20,
+        "padding_bottom": 8
+      }
+    }
+  },
+  "order": [
+    "logo_banner_7jWqq7",
+    "announcement-bar",
+    "header",
+    "video_main_kgeGHj"
+  ]
+}

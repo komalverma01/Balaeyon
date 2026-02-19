@@ -1,0 +1,138 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "Footer",
+  "type": "footer",
+  "sections": {
+    "newsletter": {
+      "type": "newsletter",
+      "blocks": {
+        "text_L3k7tV": {
+          "type": "text",
+          "name": "Subscribe Today!",
+          "settings": {
+            "title": "Dew Stay In the Know",
+            "subtext": "<h4><strong>Get Tips, Find Out About Pop Ups, And More!</strong></h4><h4></h4><h4><strong>Receive 10% off your next order when you join our family!</strong></h4>"
+          }
+        },
+        "email_form_nibbBD": {
+          "type": "email_form",
+          "settings": {
+            "message_title": "Thanks!",
+            "success_message": "<p>You are now subscribed to our email newsletter!</p>"
+          }
+        }
+      },
+      "block_order": [
+        "text_L3k7tV",
+        "email_form_nibbBD"
+      ],
+      "disabled": true,
+      "custom_css": [
+        ".btn:after {background: #abddd9 !important;}",
+        ".btn {color: white;}",
+        "input#NewsletterForm--sections--16492677824709__newsletter,span.field-wrapper__label-name {background: white;}"
+      ],
+      "settings": {
+        "font_size": 100,
+        "background": "alt-background-2",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "footer_menu_8ifXyV": {
+          "type": "footer_menu",
+          "settings": {
+            "menu": "main-menu",
+            "menu_alignment": "left"
+          }
+        },
+        "footer_menu_aiUKqJ": {
+          "type": "footer_menu",
+          "settings": {
+            "menu": "footer",
+            "menu_alignment": "left"
+          }
+        }
+      },
+      "block_order": [
+        "footer_menu_8ifXyV",
+        "footer_menu_aiUKqJ"
+      ],
+      "custom_css": [
+        "@media only screen and (max-width: 767px) {li.site-footer__linklist-item a {font-size: 10px !important; } li.site-footer__linklist-item {padding: 0 10px; } ul.site-footer__linklist {flex-wrap: wrap; } ul.list--inline.site-footer__social-icons.social-icons.site-footer__icon-list {margin-top: 0px; }}"
+      ],
+      "settings": {
+        "container_max_width": 1200,
+        "section_padding_top": 60,
+        "section_padding_bottom": 60,
+        "section_padding_sides": 40,
+        "section_padding_top_mobile": 40,
+        "section_padding_bottom_mobile": 40,
+        "section_padding_sides_mobile": 20,
+        "background_color": "#00b4a6",
+        "text_color": "#ffffff",
+        "logo_image": "shopify://shop_images/BALAEYON_Logo_2026_-_White_copy.png",
+        "logo_height": 120,
+        "brand_title": "BALAEYON",
+        "brand_title_font_family": "'Montserrat', sans-serif",
+        "brand_title_font_size": 64,
+        "brand_title_font_size_mobile": 40,
+        "brand_title_font_weight": "600",
+        "brand_title_alignment": "center",
+        "show_divider": true,
+        "divider_color": "rgba(0,0,0,0)",
+        "divider_height": 1,
+        "divider_width": 80,
+        "divider_spacing_top": 20,
+        "divider_spacing_bottom": 30,
+        "menus_max_width": 600,
+        "menus_gap": 200,
+        "menus_gap_mobile": 40,
+        "menu_items_spacing": 20,
+        "menu_items_spacing_mobile": 10,
+        "menu_font_family": "'Montserrat', sans-serif",
+        "menu_font_size": 16,
+        "menu_font_size_mobile": 12,
+        "menu_font_weight": "400",
+        "show_copyright": true,
+        "copyright_text": "© BALAEYON 2026",
+        "copyright_font_family": "'Montserrat', sans-serif",
+        "copyright_font_size": 14,
+        "copyright_font_size_mobile": 12,
+        "copyright_font_weight": "400",
+        "copyright_alignment": "center",
+        "copyright_margin_top": 40,
+        "copyright_margin_top_mobile": 30
+      }
+    },
+    "sub-footer": {
+      "type": "sub-footer",
+      "disabled": true,
+      "settings": {
+        "background": "background-modal",
+        "border_color": "border-alt-background",
+        "background_decoration": "none",
+        "powered_by": "",
+        "enable_country_selector": true,
+        "enable_language_selector": true,
+        "payment_enable": true
+      }
+    }
+  },
+  "order": [
+    "newsletter",
+    "footer",
+    "sub-footer"
+  ]
+}

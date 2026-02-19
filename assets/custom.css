@@ -1,0 +1,1417 @@
+* {
+  font-family: 'Montserrat', sans-serif !important;
+}
+body {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 400;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Montserrat', sans-serif !important;
+  
+}
+/* p, a {
+  font-family: 'Inter', sans-serif !;
+  
+} */
+
+
+.bal-logo-section {
+    padding-top: 50px !important;
+}
+
+.bal-feature-section .section-heading strong {
+    color: #00b4a6 !important;
+}
+.bal-feature-section .featured-product-card {
+    padding: 0 !important;
+}
+.bal-feature-section .product-image-wrapper a {
+    mix-blend-mode: darken;
+}
+.bal-feature-section .product-image-wrapper {
+    margin-bottom: 0 !important;
+}
+.bal-feature-section .product-info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+    background: #fff !important;
+    padding: 20px 0 !important;
+}
+.bal-feature-section .section-description strong {
+    color: #000 !important;
+}
+.bal-feature-section .section-description em strong {
+    color:  #00b4a6 !important;
+}
+.bal-ribbon-section .gives-back-content {
+    display: flex !important;
+    align-items: center !important;
+}
+.bal-ribbon-section {
+    padding: 60px 40px 20px !important;
+    width: 100%;
+}
+.bal-ribbon-section .gives-back-heading strong {
+    letter-spacing: 15px !important;
+    color: #000 !important;
+}
+.modern-footer__divider {
+    width: 100%!important;
+    max-width: 610px;
+}
+.modern-footer__brand-title {
+    letter-spacing: 30px !important;
+}
+.bal-feature-section .product-info .product-title {
+    margin-bottom: -10px;
+}
+.bal-feature-section .section-description {
+    letter-spacing: 1px;
+    font-size: 38px !important;
+}
+.header__heading span.h2 {
+    display: none !important;
+}
+.video-hero__content {
+    z-index: 2 !important;
+}
+.header--middle-left-center .list-menu--inline {
+    justify-content: start !important;
+}
+#ProductGridContainer .product-card-wrapper p {
+    font-weight: 400 !important;
+}
+.bal-logo-section .logo-banner-inner h2 {
+    font-weight: 600!important;
+    font-size: 48px;
+}
+.bal-feature-section h2.section-heading p {
+    font-size: 48px!important;
+}
+.bal-feature-section .section-description p:last-child {
+    margin-bottom: 0;
+    font-size: 26px!important;
+    padding-bottom: 20px;
+}
+.bal-feature-section .product-info .product-title {
+    margin-bottom: 0px;
+    font-weight: 600 !important;
+}
+.bal-feature-section .view-all-link {
+  
+    font-weight: 400 !IMPORTANT;
+}
+.section-video-column h2 {
+    font-weight: 600;
+}
+.section-video-column h2 {
+    margin-bottom: .625rem;
+}
+.section-video-column h2 {
+    font-size: 48px;
+    /* margin-bottom: 40px!important; */
+}
+.header .header__menu-item span {
+    text-shadow: none !IMPORTANT;
+}
+@media screen and (max-width: 1440px){
+    .yotpo-widget-hero-section .yotpo-text-on-background.yotpo-is-mobile {
+    
+    height: 900px !important;
+    
+}
+}
+@media screen and (max-width: 767px) {
+    .featured-products-grid {
+         grid-template-columns: repeat(2, 1fr) !important;
+        gap: 15px !important;
+    }
+    .bal-ribbon-section .gives-back-content {
+    flex-direction: column !important;
+}
+.logo-banner {
+    padding: 20px 0 !important;
+}
+.modern-footer__brand-title {
+    letter-spacing: 20px!important;
+}
+.bal-ribbon-section .gives-back-heading strong {
+    letter-spacing: 8px!important;
+}
+#video-hero-template--18333210673349__video_hero_banner_dwBDUC {
+    height: 60vh !important;
+}
+.bal-feature-section .section-description {
+    letter-spacing: 1px;
+    font-size: 28px!important;
+}
+.bal-feature-section .section-heading {
+    font-size: 38px !important;
+}
+
+}
+
+@media screen and (max-width: 428px){
+    .modern-footer__brand-title {
+    letter-spacing: 10px!important;
+}
+.bal-ribbon-section .gives-back-heading strong {
+    letter-spacing: 5px!important;
+}
+.video-hero__heading {
+    font-size: 28px !important;
+}
+.bal-feature-section .section-description {
+    letter-spacing: 1px;
+    font-size: 24px!important;
+}
+.bal-feature-section .section-heading {
+    font-size: 32px!important;
+}
+}
+.video-hero-banner a.video-hero__button {
+    border-radius: 999px!important;
+    font-size: 17px;
+    line-height: normal!important;
+    padding: 14px 25px;
+    width: auto!important;
+    max-width: 100%;
+    background-color: rgb(0, 180, 166) !important;
+    color: #ffff !important;
+    font-weight: 600 !important;
+}
+.header.alt-header-header {
+    /* max-width: 1200px; */
+    /* margin: 0 auto; */
+    /* padding-left: 48px!important;
+    padding-right: 48px!important; */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.alt-header-header .header__menu-item span {
+    display: block;
+    padding: .75rem 0;
+    
+    font-size: 1.5em;
+    /* text-shadow: 2px 2px 3px rgb(0, 0, 0); */
+    color: white;
+}
+.header-wrapper .page-width {
+    width: 100%;
+    max-width: 1750px;
+}
+h1.header__heading {
+    display: none;
+}
+header.header.header--middle-left-center.header--has-menu {
+    justify-content: space-between ;
+    display: flex !important;
+}
+.page-width.alt-header {
+    max-width: 100%;
+    /* padding: 0 !important; */
+}
+.shopify-section-group-header-group .logo-banner li.scroll-animate.fade-in-up.scroll-animate-init {
+    padding: 0;
+}
+.shopify-section-group-header-group .logo-banner {
+    
+    padding: 20px 0 !important;
+} 
+.video-hero__description {
+    margin-left: 0 !IMPORTANT;
+}
+.section-video-hero .video-hero-banner .video-hero__content {
+    width: 100%!important;
+    max-width: 1650px!important;
+    margin: 0 auto!important;
+    padding-bottom: 20px!important;
+    padding-left: 0px!important;
+}
+body .section-video-column h2 {
+    margin-bottom: 45px;
+}
+.bal-logo-section li img {
+    width: 159px;
+    height: 101px;
+    max-height: auto;
+    object-fit: contain;
+}
+.logo-banner.bal-logo-section li svg {
+    width: revert-layer;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.collapsible-content .collapsible-content__header .rte p {
+    font-size: 26px;
+    font-weight: 600;
+}
+#ProductGridContainer h3.product-card__title.product-title-style {
+    font-weight: 600;
+    margin-top: 10px!important;
+    font-size: 18px;
+    line-height: 1.5;
+}
+#main-collection-filters .facets__summary svg {
+    width: 16px !important;
+    height: 16px !IMPORTANT;
+}
+#main-collection-filters .facets__summary {
+    max-width: fit-content;
+    padding: 0!important;
+    width: 100%;
+    min-width: 160px;
+    margin: 0 !important;
+}
+#main-collection-filters .facet-filters .facets__summary .icon-chevron-down {
+    top: 40%;
+}
+#main-collection-filters .facet-filters .facet-filters__clear-filters {
+    display: none;
+}
+#ProductGridContainer span.price-item.price-item--regular {
+    font-size: 18px;
+}
+#main-collection-filters #FacetsWrapperDesktop {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: start;
+}
+#main-collection-filters .facets__heading {
+    margin-bottom: 0 !important;
+}
+#main-collection-filters .facets__filters__details {
+    display: flex;
+    align-items: center;
+}
+#main-collection-filters .facets__summary__text {
+    
+    display: flex !important;
+    align-items: center;
+}
+#main-collection-filters .facets__summary .icon-chevron-down {
+   
+    top: 40%;
+    
+}
+#main-collection-filters .facet-filters__sort .facets__summary {
+    width: 100% !IMPORTANT;
+    display: flex;
+    gap: 20px;
+    min-width: 220px;
+}
+#main-collection-filters .facets__form {
+    
+    margin-bottom: 1.9rem;
+    display: flex !important;
+    justify-content: space-between;
+    align-items: center;
+}
+#main-collection-filters .facet-filters {
+    width: 50% !important;
+}
+#main-collection-filters .facets__summary__text--label {
+    font-size: 15px !important;
+   
+}
+.collapsible-content__wrapper {
+   
+    max-width: 900px !important;
+    
+}
+.collapsible-content .accordion__title.h4 {
+    text-transform: initial;
+    font-size: 16px;
+    font-weight: 600;
+}
+.collapsible-content .accordion__content p {
+    margin-bottom: 10px;
+}
+.cst-product-shop h2 {
+    font-weight: 600 !important;
+    font-size: 48px !important;
+}
+.gives-back-section .gives-back-subtitle {
+    margin: 0 0 0px 0;
+    line-height: 1.3;
+    font-size: 26px !IMPORTANT;
+}
+.cst-storay-page h2.h2.heading-font {
+    font-size: 48px;
+    font-weight: 600;
+    margin-bottom: 30px;
+}
+.cst-story-page-sec-3 p {
+    font-size: 16px;
+}
+.cst-story-page-sec-4 h2.h2.heading-font {
+    font-size: 26px;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+.cst-story-page-sec-4 p {
+    font-size: 16px!important;
+    line-height: 1.6;
+}
+.cst-story-page-sec-5 span {
+    font-size: 26px !important;
+    /* font-weight: 700; */
+    line-height: normal;
+}
+.cst-story-page-sec-5 .checklist-wrap {
+    
+    max-width: 1780px;
+   
+}
+.cst-story-page-sec-5 svg {
+    width: 25px;
+    height: auto;
+}
+#ProductGridContainer .product-card-wrapper {
+   
+    height: 100% !important;
+}
+#ProductGridContainer .product-grid {
+    
+    gap: 30px;
+}
+#ProductGridContainer .product-grid li {
+    width: calc(100%/3 - 30px) !important;
+   padding: 0 !important;
+}
+.shopify-policy__container h1 {
+font-size: 48px;
+text-align: left;
+padding: 0;
+margin: 0;
+font-weight: 600;
+}
+
+.shopify-policy__title {
+margin-left: 0;
+}
+
+.shopify-policy__container {
+padding-bottom: 34px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.product-card__information__wrapper.product-card__information__wrapper--hide {
+    display: none;
+}
+
+.collection .product-card__information {
+    position: static;
+    padding: 0 !important;
+    background: none;
+}
+.product-card {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: #e9f6f5;
+    border-radius: 10px;
+}
+.collection .product-card__information {
+    position: static;
+    padding: 0 !important;
+    background: none;
+}
+#shopify-section-template--20655823388869__product-grid .product-card__information__wrapper {
+    /* background: transparent; */
+    min-height: 150px;
+    border-radius: 0;
+    /* background-color: transparent; */
+}
+@media (max-width: 991px) {
+.shopify-policy__container h1 {
+font-size: 33px;
+}
+.shopify-policy__container h3 {
+font-size: 20px;
+}
+.shopify-policy__title {
+margin-bottom: 24px!important;
+}
+
+
+}
+
+/* Tablets & below (≤ 767px) – 2 columns tighter */
+@media (max-width: 767px) {
+    #ProductGridContainer .product-grid li {
+    width: calc(50% - 20px)!important;
+    max-width: none;
+}
+}
+
+/* Mobile (≤ 575px) – 1 column */
+@media (max-width: 575px) {
+    #ProductGridContainer .product-grid li {
+        width: 100% !important;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#rewards-for-you #PageContainer .page-width {
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0;
+}
+#rewards-for-you .yotpo-widget-loyalty-page .yotpo-title {
+    font-size: 48px !important;
+    font-weight: 700 !important;
+}
+#rewards-for-you .yotpo-description {
+    font-size: 26px !important;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+#rewards-for-you .yotpo-headline .yotpo-inner-text {
+    font-size: 48px!important;
+    font-weight: 700!important;
+    padding-bottom: 10px;
+}
+#rewards-for-you .yotpo-reward-steps-title .yotpo-inner-text {
+    font-size: 26px !important;
+    font-weight: 600 !IMPORTANT;
+    width: 100% !important;
+    max-width: 100% !important;
+}
+#rewards-for-you .yotpo-container-headline {
+    font-size: 48px !important;
+    font-weight: 700 !important;
+    margin-bottom: 40px;
+}
+#rewards-for-you .yotpo-headline {
+    font-size: 48px !important;
+    font-weight: 700 !important;
+}
+#rewards-for-you .yotpo-title-text {
+    font-size: 48px !important;
+    font-weight: 700 !important;
+}
+#rewards-for-you .yotpo-inner-text {
+    font-size: 16px !important;
+    font-weight: 400;
+}
+#rewards-for-you .yotpo-headline-center-element .yotpo-title-text {
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    margin-bottom: 20px;
+}
+#rewards-for-you .yotpo-description {
+    font-size: 26px !important;
+    max-width: 100% !important;
+}
+#rewards-for-you .yotpo-redemption-option-reward {
+    font-size: 16px !important;
+    font-weight: 600 !IMPORTANT;
+    margin-bottom: 10px;
+}
+#rewards-for-you .yotpo-email-view .yotpo-description-text {
+    font-size: 26px !important;
+}
+#rewards-for-you button.yotpo-widgets-action-button.yotpo-filled-button.yotpo-button-with-padding.yotpo-with-justify-items.yotpo-button-with-width-limits.yotpo-capsule-btn-type.yotpo-large-button {
+    font-size: 16px !important;
+    width: 100%;
+    max-width: 100%;
+}
+#rewards-for-you .yotpo-widget-referral-widget .yotpo-input-container .yotpo-input {
+    height: 40px;
+    font-size: 14px;
+    padding: 9px 14px;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+    border: 1px solid #fff;
+    border-radius: 20px;
+    text-align: left;
+    -webkit-transition: border .2s ease-in-out;
+    transition: border .2s ease-in-out;
+}
+#rewards-for-you .yotpo-widget-referral-widget .yotpo-input {
+    color: #000;
+    background-color: #fff;
+}
+
+#rewards-for-you .yotpo-widget-referral-widget .yotpo-input::placeholder {
+    color: #999;
+    opacity: 1;
+}
+#rewards-for-you .yotpo-header-text {
+    font-size: 16px!important;
+    margin-bottom: 10px;
+}
+.yotpo-widget-my-rewards-widget .yotpo-reward-steps-item {
+    width: 100%!important;
+}
+#rewards-for-you .yotpo-headline, #rewards-for-you .yotpo-title-text {
+    font-size: 48px!important;
+    font-weight: 700!important;
+    margin-bottom: 20px;
+}
+.yotpo-coupons-redemption-widget .yotpo-description {
+   
+    line-height: 1.4;
+    margin-bottom: 40px !important;
+}
+.yotpo-coupons-redemption-widget .yotpo-redemption-option-container {
+    width: calc(100% / 4 - 10px) !important;
+}
+
+#rewards-for-you .yotpo-widgets-action-button {
+    font-size: 16px!important;
+    width: 100%;
+    max-width: 100%;
+    border-radius: 999px!important;
+    line-height: normal!important;
+    background-color: #00b4a6!important;
+    color: #fff!important;
+    font-weight: 600!important;
+    transition: all .3s ease;
+    margin-top: 20px;
+}
+#rewards-for-you .yotpo-widgets-action-button:hover {
+    background-color: #f5f5f5;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+
+
+.yotpo-widget-referral-widget .yotpo-tile {
+    
+    max-width: 680px !important;
+    
+}
+.yotpo-customer-email-view form.yotpo-referral-widget-form {
+    margin-top: 60px ;
+}
+.yotpo-screen-customer_email .yotpo-tile-wrapper {
+    background-color: #9FD8D3 !important;
+}
+.yotpo-widget-my-rewards-widget .yotpo-tile-box {
+   
+    padding: 65px 0 10px !important;
+}
+.yotpo-coupons-redemption-widget .yotpo-coupons-redemption-widget-container {
+    padding: 0 0 65px !important;
+    
+}
+
+@media (max-width: 991.98px) { 
+.yotpo-container-headline, .yotpo-headline, .yotpo-title-text {
+    font-size: 35px!important;
+    font-weight: 600!important;
+}
+#rewards-for-you .yotpo-description {
+    font-size: 18px!important;
+    max-width: 100%!important;
+}
+#rewards-for-you .yotpo-widget-loyalty-page .yotpo-title {
+    font-size: 38px!important;
+    font-weight: 700!important;
+}
+#rewards-for-you .yotpo-headline .yotpo-inner-text {
+    font-size: 35px!important;
+    font-weight: 700!important;
+}
+#rewards-for-you .yotpo-container-headline, #rewards-for-you .yotpo-headline, #rewards-for-you .yotpo-title-text {
+    font-size: 35px!important;
+    font-weight: 700!important;
+}
+#rewards-for-you .yotpo-container-headline, #rewards-for-you .yotpo-headline, #rewards-for-you .yotpo-title-text {
+    font-size: 30px!important;
+    font-weight: 700!important;
+}
+#rewards-for-you .yotpo-email-view .yotpo-description-text {
+    font-size: 18px!important;
+}
+.yotpo-widget-my-rewards-widget .yotpo-is-mobile .yotpo-step-icons svg {
+    width: 44px !important;
+    height: 35px;
+}
+#rewards-for-you .yotpo-email-view .yotpo-description-text {
+    font-size: 16px!important;
+}
+ }
+
+@media (max-width: 767px) { 
+.yotpo-container-headline, .yotpo-headline, .yotpo-title-text {
+    font-size: 28px!important;
+    font-weight: 600!important;
+}
+#rewards-for-you .yotpo-description {
+    font-size: 16px!important;
+    max-width: 100%!important;
+}
+
+ }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ /* 16/01/2026 */
+.video-hero-banner h1.video-hero__heading {
+    max-width: 550px;
+    font-size: 62px ;
+}
+.video-hero-banner a.video-hero__button {
+    border-radius: 999px!important;
+    font-size: 16px ;
+    line-height: normal!important;
+    padding: 14px 25px ;
+    width: auto!important;
+    max-width: 100%;
+    background-color: #00b4a6!important;
+    color: #fff!important;
+    font-weight: 600!important;
+}
+a.header__menu-item span {
+    font-size: 18px !important;
+}
+.header__icon svg {
+    width: 20px;
+    height: auto;
+}
+.logo-banner .logo-banner__image {
+   
+    max-width: 200px;
+    height: auto;
+}
+.modern-footer__logo .logo-banner__image {
+    
+    max-width: 400px;
+    height: auto;
+}
+
+
+
+.alt-header .menu-drawer {
+    background-color: rgb(0, 180, 166) !important;
+}
+.page-width.alt-header {
+   
+    display: none;
+}
+/* #rewards-for-you .header-wrapper {
+    display: block !important;
+    
+}
+#rewards-for-you.header-wrapper .page-width {
+    width: 100%;
+    max-width: 1750px;
+}
+#rewards-for-you .header-wrapper .header__heading-link {
+    display: none;
+} */
+.header-wrapper{
+    background-color: #9fd8d3 !important;
+     position: relative !important;
+}
+#balaeyon-skin-care-and-wellness-products .header-wrapper{
+    background-color: transparent !important;
+     position: absolute !important;
+}
+header.header.header--middle-left-center.header--has-menu {
+    
+    padding: 25px 0 !important;
+}
+.header>.header__heading-link {
+    
+    display: none;
+}
+.header-wrapper:before {
+    content: none;
+   
+}
+.yotpo-coupons-redemption-widget .yotpo-redemption-option-container.yotpo-redemption-no-background.yotpo-is-mobile {
+    max-width: 257px;
+    max-height: 131px;
+    width: 100% !important;
+    height: 100% !important;
+}
+.menu-drawer a.header__heading-link.link.link--text.focus-inset {
+    display: none;
+}
+
+
+
+
+.section-video-column .video-column__custom-video .video-title {
+    z-index: 2;
+    margin-bottom: 12px;
+    margin-top: 20px;
+    font-size: 18px;
+    font-weight: 600;
+    color: white;
+}
+
+.section-video-column .video-column__custom-video video {
+ 
+  z-index: 1;
+}
+
+
+.section-video-column .video-column__custom-video {
+    width: 100%;
+    /* padding-bottom: 176%; */
+    position: unset;
+    border-radius: var(--border-radius-container);
+    transform: translateZ(0);
+    overflow: hidden;
+    min-height: 626px;
+    display: flex !important;
+    flex-direction: column;
+    padding: 0 !important;
+}
+
+@media screen and (max-width:480px){
+    .modern-footer__logo img {
+    max-width: 200px!important;
+    /* padding-bottom: 30px; */
+}
+.yotpo-widget-hero-section .yotpo-text-on-background.yotpo-is-mobile {
+    
+    height: 576px !important;
+    
+}
+
+}
+
+
+
+@media screen and (max-width: 1024px){
+ /* .header.alt-header-header {
+   
+    padding-left: 20px!important;
+    padding-right: 20px!important;
+    
+ } */
+.video-hero-banner  {
+    min-height: auto !important;
+    max-height: 700px;
+    align-items: end !important;
+    
+}
+.video-hero__content {
+    
+    margin-bottom: 20px;
+}
+h1.video-hero__heading {
+    font-size: 50px!important;
+    margin-bottom: 12px!important;
+}
+.section-video-hero .video-hero-banner .video-hero__content {
+  
+    /* padding-left: 20px !IMPORTANT; */
+    padding-bottom: 10px !important;
+}
+.page-width.alt-header {
+    max-width: 100%;
+    padding: 0 20px !important;
+}
+.cst-product-shop h2 {
+   
+    font-size: 38px!important;
+}
+#rewards-for-you .yotpo-widget-loyalty-page .yotpo-title {
+    font-size: 35px!important;
+   
+}
+#rewards-for-you .yotpo-description {
+    font-size: 17px!important;
+    max-width: 100%!important;
+    line-height: 1.3;
+}
+/* .yotpo-widget-hero-section .yotpo-text-on-background.yotpo-is-mobile {
+  
+    min-height: 650px;
+    object-fit: cover;
+    
+} */
+/* .yotpo-widget-hero-section .yotpo-text-on-background.yotpo-is-mobile {
+    height: 100% !important;
+    min-height: 640px;
+    
+    background-position: top!important;
+} */
+.yotpo-widget-hero-section .yotpo-text-on-background.yotpo-is-mobile .yotpo-customer-logged-out-buttons-mobile .yotpo-action-buttons-wrapper {
+  
+    padding-top: 0px !important;
+    
+}
+#rewards-for-you .yotpo-headline .yotpo-inner-text {
+    font-size: 35px!important;
+    font-weight: 700!important;
+    padding-bottom: 0px;
+}
+.yotpo-widget-my-rewards-widget .yotpo-is-mobile .yotpo-step-icons svg {
+    width: 44px !important;
+    height: auto !important;
+}
+#rewards-for-you .yotpo-reward-steps-title .yotpo-inner-text {
+    font-size: 24px!important;
+   
+}
+#rewards-for-you .yotpo-container-headline {
+    font-size: 35px!important;
+    font-weight: 700!important;
+    margin-bottom: 30px;
+}
+.yotpo-widget-campaign-widget .yotpo-outer-tile {
+    
+    width: 100% !important;
+    max-width: 30%;
+    min-height: 150px;
+    height: 100% !important;
+}
+#rewards-for-you .yotpo-headline, #rewards-for-you .yotpo-title-text {
+    font-size: 35px!important;
+    font-weight: 700!important;
+    margin-bottom: 20px;
+}
+#rewards-for-you .yotpo-email-view .yotpo-description-text {
+    font-size: 20px!important;
+    max-width: 550px;
+    margin: 0 auto;
+}
+}
+@media screen and (max-width: 991px){
+    .video-hero-banner  {
+    min-height: auto !important;
+    max-height: 600px;
+}
+
+}
+@media screen and (max-width: 767px){
+    .header svg{
+    width: 25px !important;
+    height: 25px !important;
+    
+}
+img.logo-banner__image.ls-is-cached.lazyloaded {
+    width: 100%;
+    max-width: 250px;
+    height: auto;
+}
+.video-hero-banner  {
+     
+    max-height: 500px;
+}
+
+h1.video-hero__heading {
+    font-size: 35px!important;
+    margin-bottom: 12px!important;
+}
+a.video-hero__button {
+    font-size: 15px!important;
+    padding: 12px 20px !important;
+}
+.bal-feature-section h2.section-heading p {
+    font-size: 35px!important;
+}
+.bal-feature-section .section-description p:last-child {
+    margin-bottom: 0;
+    font-size: 24px!important;
+    padding-bottom: 20px;
+}
+.video-hero-banner .video-hero__description p {
+    font-size: 18px!important;
+}
+.cst-product-shop .rich-text-section {
+   
+    padding: 25px 0 !important;
+}
+header.header.header--middle-left-center.header--has-menu {
+    padding: 15px 0!important;
+}
+.modern-footer__logo {
+    display: flex;
+    justify-content: center;
+}
+.video-column__content-item {
+    width: calc(100%/2 - 10px) !important;
+    min-width: auto !important;
+    max-width: 367px !important;
+}
+}
+@media screen and (max-width: 575px){
+    .video-hero-banner {
+    max-height: 430px;
+    min-height: auto !important;
+}
+
+
+
+h1.video-hero__heading {
+    font-size: 22px!important;
+    margin-bottom: 12px!important;
+}
+a.video-hero__button {
+    font-size: 14px!important;
+    padding: 10px 20px !important;
+}
+.video-hero__description {
+    margin-bottom: 15px !important;
+}
+.video-hero-banner .video-hero__description p {
+    font-size: 14px !important;
+}
+.bal-feature-section h2.section-heading p {
+    font-size: 35px!important;
+}
+.bal-feature-section .section-description p:last-child {
+    margin-bottom: 0;
+    font-size: 24px!important;
+    padding-bottom: 10px;
+}
+.bal-logo-section .logo-banner-inner h2 {
+    font-weight: 600!important;
+    font-size: 30px;
+}
+.section-video-column h2 {
+    font-size: 30px;
+}
+.cst-product-shop h2 {
+    
+    font-size: 32px!important;
+}
+.cst-product-shop .rich-text-section {
+   
+    padding: 20px 0 !important;
+}
+.modern-footer__logo {
+    display: flex;
+    justify-content: flex-start;
+}
+#rewards-for-you .yotpo-widget-loyalty-page .yotpo-title {
+    font-size: 30px!important;
+}
+#rewards-for-you .yotpo-description {
+    font-size: 16px!important;
+    max-width: 100%!important;
+    line-height: 1.3;
+    margin-bottom: 0;
+}
+#rewards-for-you .yotpo-widgets-action-button {
+    font-size: 14px!important;
+   
+    font-weight: 400!important;
+    
+    margin-top: 20px;
+}
+.yotpo-widget-hero-section .yotpo-text-on-background.yotpo-is-mobile .yotpo-text-container .yotpo-text-and-buttons {
+    padding: 15px;
+}
+.yotpo-widget-my-rewards-widget .yotpo-tile-box {
+    padding: 25px 0 10px!important;
+}
+#rewards-for-you .yotpo-headline .yotpo-inner-text {
+    font-size: 30px!important;
+    
+}
+#rewards-for-you .yotpo-headline, #rewards-for-you .yotpo-title-text {
+    
+    margin-bottom: 10px !important;
+}
+.yotpo-widget-my-rewards-widget .yotpo-is-mobile .yotpo-info {
+    margin-bottom: 20px !important;
+}
+.yotpo-widget-my-rewards-widget .yotpo-is-mobile .yotpo-step-icons svg {
+    width: 35px!important;
+    height: auto!important;
+}
+#rewards-for-you .yotpo-reward-steps-title .yotpo-inner-text {
+    font-size: 22px!important;
+}
+.yotpo-widget-my-rewards-widget .yotpo-is-mobile .yotpo-reward-steps-item {
+   
+    column-gap: 10px !important;
+   
+}
+.yotpo-widget-campaign-widget .yotpo-widget-campaign-widget-container.yotpo-is-mobile {
+    padding: 25px 0 !important;
+}
+#rewards-for-you .yotpo-container-headline {
+    font-size: 30px!important;
+    font-weight: 700!important;
+    margin-bottom: 20px;
+}
+.yotpo-widget-campaign-widget .yotpo-outer-tile {
+    
+    max-width: 90%;
+    
+}
+#rewards-for-you .yotpo-headline, #rewards-for-you .yotpo-title-text {
+    font-size: 30px!important;
+   
+}
+.yotpo-coupons-redemption-widget .yotpo-coupons-redemption-widget-container {
+    padding: 0 0 35px!important;
+}
+#rewards-for-you .yotpo-email-view .yotpo-description-text {
+    font-size: 16px!important;
+    max-width: 550px;
+    margin: 0 auto;
+}
+.yotpo-widget-referral-widget .yotpo-email-view.yotpo-is-mobile .yotpo-referral-widget-form {
+    
+    margin-bottom: 40px !important;
+    
+}
+.yotpo-widget-my-rewards-widget .yotpo-is-mobile .yotpo-reward-steps-list {
+    row-gap: 15px !important;
+   
+}
+.yotpo-widget-my-rewards-widget .yotpo-tile-box {
+   
+    margin: 0 !important;
+    width: 100% !important;
+    
+}
+.yotpo-widget-my-rewards-widget .yotpo-rewards-guide-tile-wrapper {
+    
+    margin: 0 !important;
+     width: 100%  !important;
+             max-width: 100% !important;
+}
+.video-column__content-item {
+    width: 100% !important;
+    min-width: auto !important;
+    max-width: 367px !important;
+}
+.section-video-column .video-column__custom-video {
+  
+    min-height: 786px !important;
+    
+}
+.video-column__content-item-wrap {
+   
+    max-width: 100% !important;
+}
+.video-column__content-item {
+    width: 100%!important;
+    min-width: auto!important;
+    max-width: 100% !important;
+}
+}
+@media screen and (max-width: 480px){
+img.logo-banner__image.ls-is-cached.lazyloaded {
+    
+    max-width: 230px;
+    
+}
+.video-hero-banner {
+    max-height: 400px;
+    min-height: auto!important;
+    padding: 10px !important;
+}
+h1.video-hero__heading {
+    font-size: 22px!important;
+    margin-bottom: 10px !important;
+}
+a.video-hero__button {
+    font-size: 14px!important;
+    padding: 10px 20px !important;
+}
+.video-hero__description {
+    margin-bottom: 15px !important;
+}
+.video-hero-banner .video-hero__description p {
+    font-size: 15px !important;
+}
+img.logo-banner__image.ls-is-cached.lazyloaded {
+    max-width: 120px;
+}
+body .bal-logo-section h2 {
+    font-size: 20px !important;
+}
+.bal-feature-section h2.section-heading p {
+    font-size: 25px!important;
+}
+.bal-feature-section .section-description p {
+    font-size: 22px !important;
+}
+body .section-video-column h2 {
+    margin-bottom: 15px;
+    font-size: 25px;
+    line-height: 1.3;
+}
+body .section-video-column {
+    padding: 30px 10px;
+}
+.bal-feature-section .product-info {
+   
+    padding: 20px 0 0!important;
+}
+/* .section-video-column .video-column__content-item.scroll-animate.fade-in-up.scroll-animate-init {
+    max-height: 600px;
+} */
+.section-video-column .video-column__content-item-wrap {
+    
+    /* max-height: 600px; */
+    max-width: 100%;
+}
+/* .section-video-column .video-column__custom-video {
+    
+    max-height: 600px;
+} */
+/* .video-column__custom-video video {
+   
+    max-height: 600px;
+} */
+.video-column__content-item {
+    width: 100% !important;
+    /* min-width: 425px; */
+    /* max-width: 437px; */
+    min-width: auto !important;
+    max-width: 100% !important;
+}
+.bal-feature-section .section-description p:last-child {
+    margin-bottom: 0;
+    font-size: 23px!important;
+    padding-bottom: 0px;
+}
+.featured-products-grid {
+    
+    gap: 30px !important;
+}
+.collapsible-content .collapsible-content__header .rte p {
+    font-size: 23px;
+    font-weight: 600;
+}
+.collapsible-content .accordion__title.h4 {
+    text-transform: initial;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+.accordion__content .rte p {
+    font-size: 14px;
+}
+.section-video-hero .video-hero-banner .video-hero__content {
+    
+    padding-right: 0 !important;
+}
+.cst-product-shop h2 {
+    font-size: 30px!important;
+}
+/* .yotpo-widget-hero-section .yotpo-text-on-background.yotpo-is-mobile {
+    height: 100%!important;
+    min-height: 500px;
+    background-position: top!important;
+} */
+#rewards-for-you .yotpo-widget-loyalty-page .yotpo-title {
+    font-size: 25px!important;
+}
+#rewards-for-you .yotpo-description {
+    font-size: 14px!important;
+    margin-top: 5px;
+    margin-bottom: 20px !important;
+}
+.yotpo-widget-hero-section .yotpo-text-on-background.yotpo-is-mobile .yotpo-text-container .yotpo-text-and-buttons {
+    padding: 25px !important;
+}
+#rewards-for-you .yotpo-headline .yotpo-inner-text {
+    font-size: 25px!important;
+}
+.yotpo-widget-my-rewards-widget .yotpo-is-mobile .yotpo-info {
+    margin-bottom: 13px!important;
+}
+.yotpo-widget-my-rewards-widget .yotpo-is-mobile .yotpo-step-icons svg {
+    width: 30px!important;
+    height: auto!important;
+}
+#rewards-for-you .yotpo-reward-steps-title .yotpo-inner-text {
+    font-size: 20px!important;
+}
+#rewards-for-you .yotpo-inner-text {
+    font-size: 14px!important;
+    font-weight: 400;
+}
+.yotpo-widget-my-rewards-widget .yotpo-is-mobile .yotpo-reward-steps-item {
+    column-gap: 5px!important;
+}
+#rewards-for-you .yotpo-container-headline {
+    font-size: 25px!important;
+    font-weight: 700!important;
+    margin-bottom: 20px;
+}
+#rewards-for-you .yotpo-headline, #rewards-for-you .yotpo-title-text {
+    margin-bottom: 10px!important;
+}
+#rewards-for-you button.yotpo-widgets-action-button.yotpo-filled-button.yotpo-button-with-padding.yotpo-with-justify-items.yotpo-button-with-width-limits.yotpo-capsule-btn-type.yotpo-large-button {
+    font-size: 14px!important;
+    margin-top: 0px;
+}
+.yotpo-widget-referral-widget .yotpo-container-background.yotpo-is-mobile .yotpo-tile-wrapper {
+    padding: 28px 20px 0 20px;
+}
+#rewards-for-you .yotpo-email-view .yotpo-description-text {
+    font-size: 14px!important;
+    max-width: 550px;
+    margin: 0 auto;
+}
+#rewards-for-you .yotpo-widget-referral-widget .yotpo-input-container .yotpo-input {
+    
+    font-size: 12px;
+   
+}
+.yotpo-widget-referral-widget .yotpo-button-standard-size {
+    width: 140px;
+}
+#rewards-for-you .yotpo-headline, #rewards-for-you .yotpo-title-text {
+    font-size: 25px!important;
+}
+.yotpo-coupons-redemption-widget .swiper-container {
+    padding-bottom: 10px !important;
+}
+#rewards-for-you .yotpo-widget-hero-section .yotpo-description {
+    font-size: 16px!important;
+    max-width: 100%!important;
+    line-height: 1.3;
+    margin-bottom: 0 !important;
+}
+.section-video-column .video-column__custom-video {
+    min-height: 620px!important;
+}
+}
+
+
+.custom-faq h1.section-title {
+    display: none !important;
+}
+
+
+
+
+.customfaq h1.section-title
+
+{   
+    font-size: 48px;
+    font-weight: 600;
+	margin-bottom: 45px;
+}
+
+.customfaq h2.section-subtitle {
+    display: none !important;
+}
+
+
+
+
+ 

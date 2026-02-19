@@ -1,0 +1,1675 @@
+<div class="gives-back-section {{ section.settings.custom_class }}" style="background-color: {{ section.settings.background_color }};">
+  <div class="gives-back-container">
+    {% if section.settings.heading != blank %}
+      <h1 class="gives-back-heading" data-heading-font-family="{{ section.settings.heading_font_family }}" style="
+        {% if section.settings.heading_font_family != 'inherit' %}font-family: {{ section.settings.heading_font_family }} !important;{% endif %}
+        font-size: {{ section.settings.heading_font_size }}px;
+        font-weight: {{ section.settings.heading_font_weight }};
+        font-style: {{ section.settings.heading_font_style }};
+        color: {{ section.settings.heading_color }};
+        text-align: {{ section.settings.heading_alignment }};
+      ">{{ section.settings.heading }}</h1>
+    {% endif %}
+
+    <div class="gives-back-content">
+      <div class="gives-back-image-wrapper">
+        {%- assign product_image_blocks = section.blocks | where: 'type', 'product_image' -%}
+        
+        {% if product_image_blocks.size > 0 %}
+          <div class="product-images-gallery" style="
+            gap: {{ section.settings.product_images_gap }}px;
+          ">
+            {% for block in product_image_blocks %}
+              <div class="product-image-item" {{ block.shopify_attributes }}>
+                {% if block.settings.product_image != blank %}
+                  <div class="product-image-container">
+                    {% if block.settings.product_image_link != blank %}
+                      <a href="{{ block.settings.product_image_link }}" class="product-image-link">
+                        <img 
+                          src="{{ block.settings.product_image | img_url: '800x800' }}" 
+                          alt="{{ block.settings.product_image_alt | default: block.settings.product_image.alt | escape }}"
+                          class="product-image"
+                          loading="lazy"
+                        >
+                      </a>
+                    {% else %}
+                      <img 
+                        src="{{ block.settings.product_image | img_url: '800x800' }}" 
+                        alt="{{ block.settings.product_image_alt | default: block.settings.product_image.alt | escape }}"
+                        class="product-image"
+                        loading="lazy"
+                      >
+                    {% endif %}
+                  </div>
+                {% endif %}
+              </div>
+            {% endfor %}
+          </div>
+        {% elsif section.settings.product_image != blank %}
+          <div class="product-image-container">
+            {% if section.settings.product_image_link != blank %}
+              <a href="{{ section.settings.product_image_link }}" class="product-image-link">
+                <img 
+                  src="{{ section.settings.product_image | img_url: '800x800' }}" 
+                  alt="{{ section.settings.product_image_alt | default: section.settings.product_image.alt | escape }}"
+                  class="product-image"
+                  loading="lazy"
+                >
+              </a>
+            {% else %}
+              <img 
+                src="{{ section.settings.product_image | img_url: '800x800' }}" 
+                alt="{{ section.settings.product_image_alt | default: section.settings.product_image.alt | escape }}"
+                class="product-image"
+                loading="lazy"
+              >
+            {% endif %}
+          </div>
+        {% else %}
+          <div class="product-image-placeholder">
+            {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="gives-back-text-wrapper">
+        {% if section.settings.subtitle != blank %}
+          <h2 class="gives-back-subtitle" style="
+            font-family: {{ section.settings.subtitle_font_family }};
+            font-size: {{ section.settings.subtitle_font_size }}px;
+            font-weight: {{ section.settings.subtitle_font_weight }};
+            font-style: {{ section.settings.subtitle_font_style }};
+            color: {{ section.settings.subtitle_color }};
+            text-align: {{ section.settings.subtitle_alignment }};
+          ">{{ section.settings.subtitle }}</h2>
+        {% endif %}
+
+        {% if section.settings.paragraph_1 != blank %}
+          <div class="gives-back-paragraph paragraph-1" style="
+            font-family: {{ section.settings.paragraph_font_family }};
+            font-size: {{ section.settings.paragraph_font_size }}px;
+            font-weight: {{ section.settings.paragraph_font_weight }};
+            font-style: {{ section.settings.paragraph_font_style }};
+            color: {{ section.settings.paragraph_color }};
+            text-align: {{ section.settings.paragraph_alignment }};
+            line-height: {{ section.settings.paragraph_line_height }};
+          ">{{ section.settings.paragraph_1 }}</div>
+        {% endif %}
+
+        {% if section.settings.paragraph_2 != blank %}
+          <div class="gives-back-paragraph paragraph-2" style="
+            font-family: {{ section.settings.paragraph_font_family }};
+            font-size: {{ section.settings.paragraph_font_size }}px;
+            font-weight: {{ section.settings.paragraph_font_weight }};
+            font-style: {{ section.settings.paragraph_font_style }};
+            color: {{ section.settings.paragraph_color }};
+            text-align: {{ section.settings.paragraph_alignment }};
+            line-height: {{ section.settings.paragraph_line_height }};
+          ">{{ section.settings.paragraph_2 }}</div>
+        {% endif %}
+
+        {%- assign ribbon_blocks = section.blocks | where: 'type', 'ribbon_image' -%}
+        {%- assign has_ribbon_settings = false -%}
+        {%- if section.settings.ribbon_image != blank or section.settings.ribbon_image_1 != blank or section.settings.ribbon_image_2 != blank or section.settings.ribbon_image_3 != blank -%}
+          {%- assign has_ribbon_settings = true -%}
+        {%- endif -%}
+        
+        {% if ribbon_blocks.size > 0 or has_ribbon_settings %}
+          <div class="ribbon-images-wrapper" style="
+            justify-content: {{ section.settings.ribbons_alignment }};
+            gap: {{ section.settings.ribbons_spacing }}px;
+            margin-top: {{ section.settings.ribbons_margin_top }}px;
+          ">
+            {% if ribbon_blocks.size == 0 %}
+              {% if section.settings.ribbon_image != blank %}
+                <div class="ribbon-image-item">
+                  {% if section.settings.ribbon_link != blank %}
+                    <a href="{{ section.settings.ribbon_link }}" target="_blank" rel="noopener noreferrer" class="ribbon-image-link">
+                      <img 
+                        src="{{ section.settings.ribbon_image | img_url: '400x400' }}" 
+                        alt="{{ section.settings.ribbon_alt | default: section.settings.ribbon_image.alt | escape }}"
+                        class="ribbon-image"
+                        loading="lazy"
+                      >
+                    </a>
+                  {% else %}
+                    <img 
+                      src="{{ section.settings.ribbon_image | img_url: '400x400' }}" 
+                      alt="{{ section.settings.ribbon_alt | default: section.settings.ribbon_image.alt | escape }}"
+                      class="ribbon-image"
+                      loading="lazy"
+                    >
+                  {% endif %}
+                </div>
+              {% endif %}
+              
+              {% if section.settings.ribbon_image_1 != blank %}
+                <div class="ribbon-image-item">
+                  {% if section.settings.ribbon_link_1 != blank %}
+                    <a href="{{ section.settings.ribbon_link_1 }}" target="_blank" rel="noopener noreferrer" class="ribbon-image-link">
+                      <img 
+                        src="{{ section.settings.ribbon_image_1 | img_url: '400x400' }}" 
+                        alt="{{ section.settings.ribbon_alt_1 | default: section.settings.ribbon_image_1.alt | escape }}"
+                        class="ribbon-image"
+                        loading="lazy"
+                      >
+                    </a>
+                  {% else %}
+                    <img 
+                      src="{{ section.settings.ribbon_image_1 | img_url: '400x400' }}" 
+                      alt="{{ section.settings.ribbon_alt_1 | default: section.settings.ribbon_image_1.alt | escape }}"
+                      class="ribbon-image"
+                      loading="lazy"
+                    >
+                  {% endif %}
+                </div>
+              {% endif %}
+              
+              {% if section.settings.ribbon_image_2 != blank %}
+                <div class="ribbon-image-item">
+                  {% if section.settings.ribbon_link_2 != blank %}
+                    <a href="{{ section.settings.ribbon_link_2 }}" target="_blank" rel="noopener noreferrer" class="ribbon-image-link">
+                      <img 
+                        src="{{ section.settings.ribbon_image_2 | img_url: '400x400' }}" 
+                        alt="{{ section.settings.ribbon_alt_2 | default: section.settings.ribbon_image_2.alt | escape }}"
+                        class="ribbon-image"
+                        loading="lazy"
+                      >
+                    </a>
+                  {% else %}
+                    <img 
+                      src="{{ section.settings.ribbon_image_2 | img_url: '400x400' }}" 
+                      alt="{{ section.settings.ribbon_alt_2 | default: section.settings.ribbon_image_2.alt | escape }}"
+                      class="ribbon-image"
+                      loading="lazy"
+                    >
+                  {% endif %}
+                </div>
+              {% endif %}
+              
+              {% if section.settings.ribbon_image_3 != blank %}
+                <div class="ribbon-image-item">
+                  {% if section.settings.ribbon_link_3 != blank %}
+                    <a href="{{ section.settings.ribbon_link_3 }}" target="_blank" rel="noopener noreferrer" class="ribbon-image-link">
+                      <img 
+                        src="{{ section.settings.ribbon_image_3 | img_url: '400x400' }}" 
+                        alt="{{ section.settings.ribbon_alt_3 | default: section.settings.ribbon_image_3.alt | escape }}"
+                        class="ribbon-image"
+                        loading="lazy"
+                      >
+                    </a>
+                  {% else %}
+                    <img 
+                      src="{{ section.settings.ribbon_image_3 | img_url: '400x400' }}" 
+                      alt="{{ section.settings.ribbon_alt_3 | default: section.settings.ribbon_image_3.alt | escape }}"
+                      class="ribbon-image"
+                      loading="lazy"
+                    >
+                  {% endif %}
+                </div>
+              {% endif %}
+            {% endif %}
+            {% for block in ribbon_blocks %}
+              <div class="ribbon-image-item" {{ block.shopify_attributes }}>
+                {% if block.settings.ribbon_image != blank %}
+                  {% if block.settings.ribbon_link != blank %}
+                    <a href="{{ block.settings.ribbon_link }}" target="_blank" rel="noopener noreferrer" class="ribbon-image-link">
+                      <img 
+                        src="{{ block.settings.ribbon_image | img_url: '400x400' }}" 
+                        alt="{{ block.settings.ribbon_alt | default: block.settings.ribbon_image.alt | escape }}"
+                        class="ribbon-image"
+                        loading="lazy"
+                      >
+                    </a>
+                  {% else %}
+                    <img 
+                      src="{{ block.settings.ribbon_image | img_url: '400x400' }}" 
+                      alt="{{ block.settings.ribbon_alt | default: block.settings.ribbon_image.alt | escape }}"
+                      class="ribbon-image"
+                      loading="lazy"
+                    >
+                  {% endif %}
+                {% endif %}
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        {%- assign logo_blocks = section.blocks | where: 'type', 'partner_logo' -%}
+        {% if logo_blocks.size > 0 %}
+          <div class="partner-logos-wrapper" style="
+            justify-content: {{ section.settings.logos_alignment }};
+            gap: {{ section.settings.logos_spacing }}px;
+            margin-top: {{ section.settings.logos_margin_top }}px;
+          ">
+            {% for block in logo_blocks %}
+              <div class="partner-logo-item" {{ block.shopify_attributes }}>
+                {% if block.settings.logo_image != blank %}
+                  {% if block.settings.logo_link != blank %}
+                    <a href="{{ block.settings.logo_link }}" target="_blank" rel="noopener noreferrer" class="partner-logo-link">
+                      <img 
+                        src="{{ block.settings.logo_image | img_url: '300x300' }}" 
+                        alt="{{ block.settings.logo_alt | default: block.settings.logo_image.alt | escape }}"
+                        class="partner-logo"
+                        loading="lazy"
+                      >
+                    </a>
+                  {% else %}
+                    <img 
+                      src="{{ block.settings.logo_image | img_url: '300x300' }}" 
+                      alt="{{ block.settings.logo_alt | default: block.settings.logo_image.alt | escape }}"
+                      class="partner-logo"
+                      loading="lazy"
+                    >
+                  {% endif %}
+                {% endif %}
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .gives-back-section {
+    padding: {{ section.settings.section_padding_top }}px {{ section.settings.section_padding_sides }}px {{ section.settings.section_padding_bottom }}px;
+    width: 100%;
+  }
+
+  .gives-back-container {
+    max-width: {{ section.settings.container_max_width }}px;
+    margin: 0 auto;
+  }
+
+  .gives-back-heading {
+    margin: 0 0 {{ section.settings.heading_spacing }}px 0;
+    line-height: 1.2;
+  }
+
+  .gives-back-heading p {
+    margin: 0;
+  }
+
+  /* Ensure richtext content inherits font-family and font-size from parent */
+  .gives-back-heading *,
+  .gives-back-heading p,
+  .gives-back-heading span,
+  .gives-back-heading strong,
+  .gives-back-heading b,
+  .gives-back-heading em,
+  .gives-back-heading i,
+  .gives-back-heading a,
+  .gives-back-heading div,
+  .gives-back-heading h1,
+  .gives-back-heading h2,
+  .gives-back-heading h3,
+  .gives-back-heading h4,
+  .gives-back-heading h5,
+  .gives-back-heading h6 {
+    font-family: inherit !important;
+    font-size: inherit !important;
+  }
+
+  /* Override richtext editor inline styles for font-family and font-size */
+  .gives-back-heading [style*="font-family"],
+  .gives-back-heading [style*="font-size"] {
+    font-family: inherit !important;
+    font-size: inherit !important;
+  }
+
+  .gives-back-heading strong,
+  .gives-back-heading b {
+    font-weight: bold;
+  }
+
+  .gives-back-heading em,
+  .gives-back-heading i {
+    font-style: italic;
+  }
+
+  .gives-back-content {
+    display: grid;
+    grid-template-columns: {{ section.settings.image_width }}fr {{ section.settings.text_width }}fr;
+    gap: {{ section.settings.content_gap }}px;
+    align-items: {{ section.settings.content_alignment }};
+  }
+
+  .gives-back-image-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .product-images-gallery {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .product-image-item {
+    width: 100%;
+    margin-bottom: 0;
+  }
+
+  .product-image-item:last-child {
+    margin-bottom: 0;
+  }
+
+  .product-image-container {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .product-image-link {
+    display: block;
+    text-decoration: none;
+    transition: opacity 0.3s ease;
+    width: 100%;
+  }
+
+  .product-image-link:hover {
+    opacity: 0.9;
+  }
+
+  .product-image {
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    max-height: {{ section.settings.product_image_max_height }}px;
+    object-fit: contain;
+    display: block;
+  }
+
+  .ribbon-images-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: {{ section.settings.ribbons_margin_top }}px;
+    width: 100%;
+  }
+
+  .ribbon-image-item {
+    flex: 0 0 auto;
+  }
+
+  .ribbon-image-link {
+    display: block;
+    text-decoration: none;
+    transition: opacity 0.3s ease;
+  }
+
+  .ribbon-image-link:hover {
+    opacity: 0.8;
+  }
+
+  .ribbon-image {
+    max-width: {{ section.settings.ribbon_max_width }}px;
+    height: auto;
+    object-fit: contain;
+    display: block;
+  }
+
+  .product-image-placeholder {
+    width: 100%;
+    min-height: 400px;
+    background-color: #f0f0f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .placeholder-svg {
+    width: 100%;
+    height: 400px;
+  }
+
+  .gives-back-text-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: {{ section.settings.paragraph_spacing }}px;
+  }
+
+  .gives-back-subtitle {
+    margin: 0 0 {{ section.settings.subtitle_spacing }}px 0;
+    line-height: 1.3;
+  }
+
+  .gives-back-paragraph {
+    margin: 0;
+  }
+
+  .partner-logos-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: {{ section.settings.logos_margin_top }}px;
+    width: 100%;
+  }
+
+  .partner-logo-item {
+    flex: 0 0 auto;
+  }
+
+  .partner-logo-link {
+    display: block;
+    text-decoration: none;
+    transition: opacity 0.3s ease;
+  }
+
+  .partner-logo-link:hover {
+    opacity: 0.8;
+  }
+
+  .partner-logo {
+    max-width: {{ section.settings.logo_max_width }}px;
+    height: auto;
+    object-fit: contain;
+    display: block;
+  }
+
+  /* Responsive Design */
+  @media screen and (max-width: 768px) {
+    .gives-back-section {
+      padding: {{ section.settings.section_padding_top_mobile }}px {{ section.settings.section_padding_sides_mobile }}px {{ section.settings.section_padding_bottom_mobile }}px !important;
+    }
+
+    .gives-back-heading {
+      font-size: {{ section.settings.heading_font_size_mobile }}px !important;
+      margin-bottom: {{ section.settings.heading_spacing_mobile }}px !important;
+    }
+
+    .gives-back-content {
+      grid-template-columns: 1fr !important;
+      gap: {{ section.settings.content_gap_mobile }}px !important;
+    }
+
+    .product-image {
+      max-height: {{ section.settings.product_image_max_height_mobile }}px !important;
+    }
+
+    .product-images-gallery {
+      gap: {{ section.settings.product_images_gap_mobile }}px !important;
+    }
+
+    .gives-back-subtitle {
+      font-size: {{ section.settings.subtitle_font_size_mobile }}px !important;
+      margin-bottom: {{ section.settings.subtitle_spacing_mobile }}px !important;
+    }
+
+    .gives-back-paragraph {
+      font-size: {{ section.settings.paragraph_font_size_mobile }}px !important;
+    }
+
+    .partner-logos-wrapper {
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: {{ section.settings.logos_spacing_mobile }}px !important;
+    }
+
+    .partner-logo {
+      max-width: {{ section.settings.logo_max_width_mobile }}px !important;
+    }
+
+    .ribbon-images-wrapper {
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: {{ section.settings.ribbons_spacing_mobile }}px !important;
+      margin-top: {{ section.settings.ribbons_margin_top_mobile }}px !important;
+    }
+
+    .ribbon-image {
+      max-width: {{ section.settings.ribbon_max_width_mobile }}px !important;
+    }
+  }
+
+  @media screen and (min-width: 769px) and (max-width: 1024px) {
+    .gives-back-content {
+      grid-template-columns: 1fr 1fr !important;
+      gap: {{ section.settings.content_gap_tablet }}px !important;
+    }
+
+    .gives-back-heading {
+      font-size: {{ section.settings.heading_font_size_tablet }}px !important;
+    }
+
+    .gives-back-subtitle {
+      font-size: {{ section.settings.subtitle_font_size_tablet }}px !important;
+    }
+
+    .gives-back-paragraph {
+      font-size: {{ section.settings.paragraph_font_size_tablet }}px !important;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Gives Back",
+  "tag": "section",
+  "class": "section-gives-back",
+  "settings": [
+      { 
+      "type":"text",
+      "id":"custom_class",
+      "label": "Custom class"
+  },
+    {
+      "type": "header",
+      "content": "Section Layout"
+    },
+    {
+      "type": "range",
+      "id": "container_max_width",
+      "label": "Container max width (px)",
+      "min": 800,
+      "max": 1600,
+      "step": 50,
+      "default": 1200
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top",
+      "label": "Section padding top (px)",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom",
+      "label": "Section padding bottom (px)",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "section_padding_sides",
+      "label": "Section padding sides (px)",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top_mobile",
+      "label": "Section padding top - Mobile (px)",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom_mobile",
+      "label": "Section padding bottom - Mobile (px)",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "section_padding_sides_mobile",
+      "label": "Section padding sides - Mobile (px)",
+      "min": 0,
+      "max": 50,
+      "step": 5,
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#E0F2F7"
+    },
+    {
+      "type": "header",
+      "content": "Heading Settings"
+    },
+    {
+      "type": "richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "<p>BALAEYON Gives Back</p>",
+      "info": "You can select text and format it (bold, italic, color, etc.)"
+    },
+    {
+      "type": "select",
+      "id": "heading_font_family",
+      "label": "Heading font family",
+      "options": [
+        {
+          "value": "inherit",
+          "label": "Theme default"
+        },
+        {
+          "value": "Arial, sans-serif",
+          "label": "Arial"
+        },
+        {
+          "value": "Georgia, serif",
+          "label": "Georgia"
+        },
+        {
+          "value": "'Times New Roman', serif",
+          "label": "Times New Roman"
+        },
+        {
+          "value": "'Helvetica Neue', Helvetica, sans-serif",
+          "label": "Helvetica"
+        },
+        {
+          "value": "'Roboto', sans-serif",
+          "label": "Roboto"
+        },
+        {
+          "value": "'Open Sans', sans-serif",
+          "label": "Open Sans"
+        },
+        {
+          "value": "'Montserrat', sans-serif",
+          "label": "Montserrat"
+        },
+        {
+          "value": "'Poppins', sans-serif",
+          "label": "Poppins"
+        }
+      ],
+      "default": "inherit"
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size",
+      "label": "Heading font size (px)",
+      "min": 24,
+      "max": 80,
+      "step": 2,
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size_mobile",
+      "label": "Heading font size - Mobile (px)",
+      "min": 20,
+      "max": 50,
+      "step": 2,
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size_tablet",
+      "label": "Heading font size - Tablet (px)",
+      "min": 24,
+      "max": 60,
+      "step": 2,
+      "default": 40
+    },
+    {
+      "type": "select",
+      "id": "heading_font_weight",
+      "label": "Heading font weight",
+      "options": [
+        {
+          "value": "300",
+          "label": "Light"
+        },
+        {
+          "value": "400",
+          "label": "Regular"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semi-bold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        },
+        {
+          "value": "800",
+          "label": "Extra bold"
+        }
+      ],
+      "default": "700"
+    },
+    {
+      "type": "select",
+      "id": "heading_font_style",
+      "label": "Heading font style",
+      "options": [
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "italic",
+          "label": "Italic"
+        },
+        {
+          "value": "oblique",
+          "label": "Oblique"
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#000000"
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment",
+      "label": "Heading alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "range",
+      "id": "heading_spacing",
+      "label": "Heading bottom spacing (px)",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "heading_spacing_mobile",
+      "label": "Heading bottom spacing - Mobile (px)",
+      "min": 0,
+      "max": 60,
+      "step": 5,
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Product Image Settings"
+    },
+    {
+      "type": "paragraph",
+      "content": "Option 1: Upload a single product image using the setting below, OR Option 2: Use 'Add block' → 'Product Image' to add multiple product images. If you add product image blocks, they will be used instead of the single image setting."
+    },
+    {
+      "type": "image_picker",
+      "id": "product_image",
+      "label": "Product image",
+      "info": "Upload your product image (recommended size: 800x800px or larger)"
+    },
+    {
+      "type": "text",
+      "id": "product_image_alt",
+      "label": "Product image alt text",
+      "info": "Describe the image for accessibility (optional)"
+    },
+    {
+      "type": "url",
+      "id": "product_image_link",
+      "label": "Product image link (optional)",
+      "info": "Make the product image clickable by adding a URL"
+    },
+    {
+      "type": "range",
+      "id": "product_image_max_height",
+      "label": "Product image max height (px)",
+      "min": 200,
+      "max": 800,
+      "step": 50,
+      "default": 500,
+      "info": "Controls the maximum height of the product image"
+    },
+    {
+      "type": "range",
+      "id": "product_image_max_height_mobile",
+      "label": "Product image max height - Mobile (px)",
+      "min": 200,
+      "max": 600,
+      "step": 50,
+      "default": 350
+    },
+    {
+      "type": "range",
+      "id": "product_images_gap",
+      "label": "Gap between multiple product images (px)",
+      "min": 10,
+      "max": 50,
+      "step": 5,
+      "default": 20,
+      "info": "Only applies when using product image blocks"
+    },
+    {
+      "type": "range",
+      "id": "product_images_gap_mobile",
+      "label": "Gap between multiple product images - Mobile (px)",
+      "min": 10,
+      "max": 40,
+      "step": 5,
+      "default": 15,
+      "info": "Only applies when using product image blocks"
+    },
+    {
+      "type": "range",
+      "id": "image_width",
+      "label": "Image column width ratio",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 1,
+      "info": "Controls the width of the image column relative to text column"
+    },
+    {
+      "type": "header",
+      "content": "Ribbon Images Settings"
+    },
+    {
+      "type": "paragraph",
+      "content": "Three ways to add ribbon images: Option 1: Single ribbon image setting below, Option 2: Multiple ribbon images (Ribbon 1, 2, 3) below, OR Option 3: Use 'Add block' → 'Ribbon Image' for unlimited ribbon images. Blocks take priority over settings."
+    },
+    {
+      "type": "header",
+      "content": "Single Ribbon Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "ribbon_image",
+      "label": "Ribbon image",
+      "info": "Upload a ribbon image (recommended size: 400x400px or larger)"
+    },
+    {
+      "type": "text",
+      "id": "ribbon_alt",
+      "label": "Ribbon image alt text (optional)",
+      "info": "Describe the image for accessibility"
+    },
+    {
+      "type": "url",
+      "id": "ribbon_link",
+      "label": "Ribbon image link (optional)",
+      "info": "Make the ribbon image clickable by adding a URL"
+    },
+    {
+      "type": "header",
+      "content": "Multiple Ribbon Images (Quick Add)"
+    },
+    {
+      "type": "paragraph",
+      "content": "Quick way to add up to 3 ribbon images without using blocks."
+    },
+    {
+      "type": "image_picker",
+      "id": "ribbon_image_1",
+      "label": "Ribbon image 1",
+      "info": "Upload first ribbon image"
+    },
+    {
+      "type": "text",
+      "id": "ribbon_alt_1",
+      "label": "Ribbon image 1 alt text (optional)"
+    },
+    {
+      "type": "url",
+      "id": "ribbon_link_1",
+      "label": "Ribbon image 1 link (optional)"
+    },
+    {
+      "type": "image_picker",
+      "id": "ribbon_image_2",
+      "label": "Ribbon image 2",
+      "info": "Upload second ribbon image"
+    },
+    {
+      "type": "text",
+      "id": "ribbon_alt_2",
+      "label": "Ribbon image 2 alt text (optional)"
+    },
+    {
+      "type": "url",
+      "id": "ribbon_link_2",
+      "label": "Ribbon image 2 link (optional)"
+    },
+    {
+      "type": "image_picker",
+      "id": "ribbon_image_3",
+      "label": "Ribbon image 3",
+      "info": "Upload third ribbon image"
+    },
+    {
+      "type": "text",
+      "id": "ribbon_alt_3",
+      "label": "Ribbon image 3 alt text (optional)"
+    },
+    {
+      "type": "url",
+      "id": "ribbon_link_3",
+      "label": "Ribbon image 3 link (optional)"
+    },
+    {
+      "type": "range",
+      "id": "ribbon_max_width",
+      "label": "Ribbon image max width (px)",
+      "min": 100,
+      "max": 400,
+      "step": 10,
+      "default": 200
+    },
+    {
+      "type": "range",
+      "id": "ribbon_max_width_mobile",
+      "label": "Ribbon image max width - Mobile (px)",
+      "min": 100,
+      "max": 300,
+      "step": 10,
+      "default": 150
+    },
+    {
+      "type": "range",
+      "id": "ribbons_spacing",
+      "label": "Spacing between ribbon images (px)",
+      "min": 10,
+      "max": 50,
+      "step": 5,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "ribbons_spacing_mobile",
+      "label": "Spacing between ribbon images - Mobile (px)",
+      "min": 10,
+      "max": 40,
+      "step": 5,
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "ribbons_margin_top",
+      "label": "Ribbon images top margin (px)",
+      "min": 0,
+      "max": 60,
+      "step": 5,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "ribbons_margin_top_mobile",
+      "label": "Ribbon images top margin - Mobile (px)",
+      "min": 0,
+      "max": 40,
+      "step": 5,
+      "default": 15
+    },
+    {
+      "type": "select",
+      "id": "ribbons_alignment",
+      "label": "Ribbon images alignment",
+      "options": [
+        {
+          "value": "flex-start",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "flex-end",
+          "label": "Right"
+        },
+        {
+          "value": "space-between",
+          "label": "Space between"
+        }
+      ],
+      "default": "flex-start"
+    },
+    {
+      "type": "header",
+      "content": "Subtitle Settings"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Giving Back Is in Our DNA."
+    },
+    {
+      "type": "select",
+      "id": "subtitle_font_family",
+      "label": "Subtitle font family",
+      "options": [
+        {
+          "value": "inherit",
+          "label": "Theme default"
+        },
+        {
+          "value": "Arial, sans-serif",
+          "label": "Arial"
+        },
+        {
+          "value": "Georgia, serif",
+          "label": "Georgia"
+        },
+        {
+          "value": "'Times New Roman', serif",
+          "label": "Times New Roman"
+        },
+        {
+          "value": "'Helvetica Neue', Helvetica, sans-serif",
+          "label": "Helvetica"
+        },
+        {
+          "value": "'Roboto', sans-serif",
+          "label": "Roboto"
+        },
+        {
+          "value": "'Open Sans', sans-serif",
+          "label": "Open Sans"
+        },
+        {
+          "value": "'Montserrat', sans-serif",
+          "label": "Montserrat"
+        },
+        {
+          "value": "'Poppins', sans-serif",
+          "label": "Poppins"
+        }
+      ],
+      "default": "inherit"
+    },
+    {
+      "type": "range",
+      "id": "subtitle_font_size",
+      "label": "Subtitle font size (px)",
+      "min": 16,
+      "max": 48,
+      "step": 2,
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "subtitle_font_size_mobile",
+      "label": "Subtitle font size - Mobile (px)",
+      "min": 14,
+      "max": 32,
+      "step": 2,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "subtitle_font_size_tablet",
+      "label": "Subtitle font size - Tablet (px)",
+      "min": 16,
+      "max": 40,
+      "step": 2,
+      "default": 22
+    },
+    {
+      "type": "select",
+      "id": "subtitle_font_weight",
+      "label": "Subtitle font weight",
+      "options": [
+        {
+          "value": "300",
+          "label": "Light"
+        },
+        {
+          "value": "400",
+          "label": "Regular"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semi-bold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        }
+      ],
+      "default": "700"
+    },
+    {
+      "type": "select",
+      "id": "subtitle_font_style",
+      "label": "Subtitle font style",
+      "options": [
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "italic",
+          "label": "Italic"
+        },
+        {
+          "value": "oblique",
+          "label": "Oblique"
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "color",
+      "id": "subtitle_color",
+      "label": "Subtitle color",
+      "default": "#000000"
+    },
+    {
+      "type": "select",
+      "id": "subtitle_alignment",
+      "label": "Subtitle alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "range",
+      "id": "subtitle_spacing",
+      "label": "Subtitle bottom spacing (px)",
+      "min": 0,
+      "max": 60,
+      "step": 5,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "subtitle_spacing_mobile",
+      "label": "Subtitle bottom spacing - Mobile (px)",
+      "min": 0,
+      "max": 40,
+      "step": 5,
+      "default": 15
+    },
+    {
+      "type": "header",
+      "content": "Paragraph Settings"
+    },
+    {
+      "type": "textarea",
+      "id": "paragraph_1",
+      "label": "Paragraph 1",
+      "default": "BALAEYON was born from founder RaeDawn's passion for self-care, inspired by her father's battle with cancer and the radiation burns he endured during treatment. From the very beginning, our hero product and our brand has carried a mission to support those impacted by cancer."
+    },
+    {
+      "type": "textarea",
+      "id": "paragraph_2",
+      "label": "Paragraph 2",
+      "default": "We are proud to give back to organizations making a difference, including Unite for HER, The University of Texas MD Anderson Cancer Center, and Painted Pink and we look forward to expanding our impact as we grow."
+    },
+    {
+      "type": "select",
+      "id": "paragraph_font_family",
+      "label": "Paragraph font family",
+      "options": [
+        {
+          "value": "inherit",
+          "label": "Theme default"
+        },
+        {
+          "value": "Arial, sans-serif",
+          "label": "Arial"
+        },
+        {
+          "value": "Georgia, serif",
+          "label": "Georgia"
+        },
+        {
+          "value": "'Times New Roman', serif",
+          "label": "Times New Roman"
+        },
+        {
+          "value": "'Helvetica Neue', Helvetica, sans-serif",
+          "label": "Helvetica"
+        },
+        {
+          "value": "'Roboto', sans-serif",
+          "label": "Roboto"
+        },
+        {
+          "value": "'Open Sans', sans-serif",
+          "label": "Open Sans"
+        },
+        {
+          "value": "'Lato', sans-serif",
+          "label": "Lato"
+        },
+        {
+          "value": "'Montserrat', sans-serif",
+          "label": "Montserrat"
+        }
+      ],
+      "default": "inherit"
+    },
+    {
+      "type": "range",
+      "id": "paragraph_font_size",
+      "label": "Paragraph font size (px)",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "paragraph_font_size_mobile",
+      "label": "Paragraph font size - Mobile (px)",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "paragraph_font_size_tablet",
+      "label": "Paragraph font size - Tablet (px)",
+      "min": 12,
+      "max": 22,
+      "step": 1,
+      "default": 15
+    },
+    {
+      "type": "select",
+      "id": "paragraph_font_weight",
+      "label": "Paragraph font weight",
+      "options": [
+        {
+          "value": "300",
+          "label": "Light"
+        },
+        {
+          "value": "400",
+          "label": "Regular"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semi-bold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        }
+      ],
+      "default": "400"
+    },
+    {
+      "type": "select",
+      "id": "paragraph_font_style",
+      "label": "Paragraph font style",
+      "options": [
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "italic",
+          "label": "Italic"
+        },
+        {
+          "value": "oblique",
+          "label": "Oblique"
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "color",
+      "id": "paragraph_color",
+      "label": "Paragraph color",
+      "default": "#000000"
+    },
+    {
+      "type": "select",
+      "id": "paragraph_alignment",
+      "label": "Paragraph alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "justify",
+          "label": "Justify"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "range",
+      "id": "paragraph_line_height",
+      "label": "Paragraph line height",
+      "min": 1.2,
+      "max": 2.0,
+      "step": 0.1,
+      "default": 1.6
+    },
+    {
+      "type": "range",
+      "id": "paragraph_spacing",
+      "label": "Spacing between paragraphs (px)",
+      "min": 0,
+      "max": 40,
+      "step": 5,
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Layout Settings"
+    },
+    {
+      "type": "range",
+      "id": "text_width",
+      "label": "Text column width ratio",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 1,
+      "info": "Controls the width of the text column relative to image column"
+    },
+    {
+      "type": "range",
+      "id": "content_gap",
+      "label": "Gap between image and text (px)",
+      "min": 20,
+      "max": 100,
+      "step": 5,
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "content_gap_mobile",
+      "label": "Gap between image and text - Mobile (px)",
+      "min": 20,
+      "max": 60,
+      "step": 5,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "content_gap_tablet",
+      "label": "Gap between image and text - Tablet (px)",
+      "min": 20,
+      "max": 80,
+      "step": 5,
+      "default": 50
+    },
+    {
+      "type": "select",
+      "id": "content_alignment",
+      "label": "Content vertical alignment",
+      "options": [
+        {
+          "value": "start",
+          "label": "Top"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "end",
+          "label": "Bottom"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "Partner Logos Settings"
+    },
+    {
+      "type": "paragraph",
+      "content": "To add partner logos, click the 'Add block' button below and select 'Partner Logo'. You can add multiple logos by adding multiple blocks."
+    },
+    {
+      "type": "range",
+      "id": "logo_max_width",
+      "label": "Logo max width (px)",
+      "min": 100,
+      "max": 400,
+      "step": 10,
+      "default": 200
+    },
+    {
+      "type": "range",
+      "id": "logo_max_width_mobile",
+      "label": "Logo max width - Mobile (px)",
+      "min": 100,
+      "max": 300,
+      "step": 10,
+      "default": 150
+    },
+    {
+      "type": "range",
+      "id": "logos_spacing",
+      "label": "Spacing between logos (px)",
+      "min": 20,
+      "max": 100,
+      "step": 5,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "logos_spacing_mobile",
+      "label": "Spacing between logos - Mobile (px)",
+      "min": 20,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "logos_spacing_top",
+      "label": "Logos top spacing (px)",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "logos_margin_top",
+      "label": "Logos margin top (px)",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "default": 20
+    },
+    {
+      "type": "select",
+      "id": "logos_alignment",
+      "label": "Logos alignment",
+      "options": [
+        {
+          "value": "flex-start",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "flex-end",
+          "label": "Right"
+        },
+        {
+          "value": "space-between",
+          "label": "Space between"
+        },
+        {
+          "value": "space-around",
+          "label": "Space around"
+        }
+      ],
+      "default": "center"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product_image",
+      "name": "Product Image",
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Add product images that will appear on the left side of the section. You can add multiple product images - they will be displayed vertically."
+        },
+        {
+          "type": "image_picker",
+          "id": "product_image",
+          "label": "Product image",
+          "info": "Upload a product image (recommended size: 800x800px or larger)"
+        },
+        {
+          "type": "text",
+          "id": "product_image_alt",
+          "label": "Image alt text (optional)",
+          "info": "Describe the image for accessibility"
+        },
+        {
+          "type": "url",
+          "id": "product_image_link",
+          "label": "Product image link (optional)",
+          "info": "Make the product image clickable by adding a URL"
+        }
+      ]
+    },
+    {
+      "type": "ribbon_image",
+      "name": "Ribbon Image",
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Add ribbon images that will appear below the description text. You can add multiple ribbon images."
+        },
+        {
+          "type": "image_picker",
+          "id": "ribbon_image",
+          "label": "Ribbon image",
+          "info": "Upload a ribbon image (recommended size: 400x400px or larger)"
+        },
+        {
+          "type": "text",
+          "id": "ribbon_alt",
+          "label": "Image alt text (optional)",
+          "info": "Describe the image for accessibility"
+        },
+        {
+          "type": "url",
+          "id": "ribbon_link",
+          "label": "Ribbon link (optional)",
+          "info": "Add a URL to make the ribbon image clickable"
+        }
+      ]
+    },
+    {
+      "type": "partner_logo",
+      "name": "Partner Logo",
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Add partner organization logos that will appear below the ribbon images. You can add multiple logos."
+        },
+        {
+          "type": "image_picker",
+          "id": "logo_image",
+          "label": "Logo image",
+          "info": "Upload a partner logo (recommended size: 300x300px or larger)"
+        },
+        {
+          "type": "text",
+          "id": "logo_alt",
+          "label": "Image alt text (optional)",
+          "info": "Describe the logo for accessibility"
+        },
+        {
+          "type": "url",
+          "id": "logo_link",
+          "label": "Logo link (optional)",
+          "info": "Add a URL to make the logo clickable"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Gives Back",
+      "blocks": [
+        {
+          "type": "partner_logo"
+        },
+        {
+          "type": "partner_logo"
+        },
+        {
+          "type": "partner_logo"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+

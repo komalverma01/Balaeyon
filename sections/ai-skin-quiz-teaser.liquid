@@ -1,0 +1,1337 @@
+{% comment %}
+  AI Skin Match Quiz - Teaser Section
+  Premium conversion-focused teaser matching the exact design
+  Layout: Header (full width) -> Two columns (quiz cards left, phone right) -> Footer button (centered)
+{% endcomment %}
+
+{%- liquid
+  assign section_id = 'ai-skin-quiz-' | append: section.id
+  
+  assign heading_text = section.settings.heading_text
+  assign heading_font_size_desktop = section.settings.heading_font_size_desktop
+  assign heading_font_size_tablet = section.settings.heading_font_size_tablet
+  assign heading_font_size_mobile = section.settings.heading_font_size_mobile
+  assign heading_font_family = section.settings.heading_font_family
+  assign heading_font_weight = section.settings.heading_font_weight
+  assign heading_color = section.settings.heading_color
+  assign heading_alignment = section.settings.heading_alignment
+  
+  assign description_text = section.settings.description_text
+  assign description_font_size_desktop = section.settings.description_font_size_desktop
+  assign description_font_size_mobile = section.settings.description_font_size_mobile
+  assign description_font_family = section.settings.description_font_family
+  assign description_font_weight = section.settings.description_font_weight
+  assign description_color = section.settings.description_color
+  
+  assign button_text = section.settings.button_text
+  assign button_url = section.settings.button_url
+  assign button_bg_color = section.settings.button_bg_color
+  assign button_text_color = section.settings.button_text_color
+  assign button_hover_color = section.settings.button_hover_color
+  assign button_border_radius = section.settings.button_border_radius
+  assign button_padding_vertical = section.settings.button_padding_vertical
+  assign button_padding_horizontal = section.settings.button_padding_horizontal
+  assign button_font_size = section.settings.button_font_size
+  assign button_font_weight = section.settings.button_font_weight
+  
+  assign section_bg_color = section.settings.section_bg_color
+  assign section_bg_image_left = section.settings.section_bg_image_left
+  assign section_bg_image_right = section.settings.section_bg_image_right
+  assign section_bg_overlay_color = section.settings.section_bg_overlay_color
+  assign section_bg_overlay_opacity = section.settings.section_bg_overlay_opacity | divided_by: 100.0
+  assign section_padding_desktop = section.settings.section_padding_desktop
+  assign section_padding_mobile = section.settings.section_padding_mobile
+  
+  assign phone_image = section.settings.phone_image
+  assign show_phone_mockup = section.settings.show_phone_mockup
+  assign phone_mockup_color = section.settings.phone_mockup_color
+  
+  assign show_quiz_cards = section.settings.show_quiz_cards
+  assign quiz_card_bg_color = section.settings.quiz_card_bg_color
+  assign quiz_card_text_color = section.settings.quiz_card_text_color
+  assign quiz_card_border_color = section.settings.quiz_card_border_color
+  assign quiz_card_selected_color = section.settings.quiz_card_selected_color
+  assign quiz_card_selected_text_color = section.settings.quiz_card_selected_text_color
+  
+  assign animations_enabled = section.settings.animations_enabled
+-%}
+
+<style>
+  /* AI Skin Quiz Teaser Section Styles */
+  #{{ section_id }} {
+    background-color: {{ section_bg_color }};
+    padding: {{ section_padding_mobile }}px 20px;
+    position: relative;
+    overflow: hidden;
+    min-height: 600px;
+  }
+
+  @media (min-width: 768px) {
+    #{{ section_id }} {
+      padding: {{ section_padding_desktop }}px 40px;
+      min-height: 700px;
+    }
+  }
+
+  /* Split Background Images */
+  #{{ section_id }}::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 50%;
+    height: 100%;
+    {% if section_bg_image_left != blank %}
+      background-image: url('{{ section_bg_image_left | image_url: width: 960 }}');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    {% else %}
+      background-color: {{ section_bg_color }};
+    {% endif %}
+    z-index: 1;
+  }
+
+  #{{ section_id }}::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 50%;
+    height: 100%;
+    {% if section_bg_image_right != blank %}
+      background-image: url('{{ section_bg_image_right | image_url: width: 960 }}');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    {% else %}
+      background-color: {{ section_bg_color }};
+    {% endif %}
+    z-index: 1;
+  }
+
+  /* Background Overlay */
+  #{{ section_id }} .quiz-teaser__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: {{ section_bg_overlay_color }};
+    opacity: {{ section_bg_overlay_opacity }};
+    z-index: 2;
+  }
+
+  #{{ section_id }} .quiz-teaser__wrapper {
+    max-width: 1400px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    gap: 60px;
+  }
+
+  @media (max-width: 767px) {
+    #{{ section_id }} .quiz-teaser__wrapper {
+      gap: 40px;
+    }
+  }
+
+  /* Header Section - Full Width */
+  #{{ section_id }} .quiz-teaser__header {
+    text-align: {{ heading_alignment }};
+    width: 100%;
+  }
+
+  /* Heading Styles */
+  #{{ section_id }} .quiz-teaser__heading {
+    font-family: {{ heading_font_family }};
+    font-size: {{ heading_font_size_mobile }}px;
+    font-weight: {{ heading_font_weight }};
+    color: {{ heading_color }};
+    line-height: 1.2;
+    margin: 0 0 16px 0;
+    {% if animations_enabled %}
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUpIn 0.8s ease-out 0s forwards;
+    {% else %}
+      opacity: 1;
+    {% endif %}
+  }
+
+  @media (min-width: 768px) {
+    #{{ section_id }} .quiz-teaser__heading {
+      font-size: {{ heading_font_size_tablet }}px;
+      margin-bottom: 20px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    #{{ section_id }} .quiz-teaser__heading {
+      font-size: {{ heading_font_size_desktop }}px;
+      margin-bottom: 24px;
+    }
+  }
+
+  /* Description Styles */
+  #{{ section_id }} .quiz-teaser__description {
+    font-family: {{ description_font_family }};
+    font-size: {{ description_font_size_mobile }}px;
+    font-weight: {{ description_font_weight }};
+    color: {{ description_color }};
+    line-height: 1.6;
+    margin: 0;
+    {% if animations_enabled %}
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUpIn 0.8s ease-out 0.2s forwards;
+    {% else %}
+      opacity: 1;
+    {% endif %}
+  }
+
+  @media (min-width: 1024px) {
+    #{{ section_id }} .quiz-teaser__description {
+      font-size: {{ description_font_size_desktop }}px;
+    }
+  }
+
+  #{{ section_id }} .quiz-teaser__description p {
+    margin: 0;
+    color: {{ description_color }} !important;
+    font-size: inherit !important;
+    font-family: inherit !important;
+  }
+
+  #{{ section_id }} .quiz-teaser__description * {
+    color: {{ description_color }} !important;
+    font-size: inherit !important;
+    font-family: inherit !important;
+  }
+
+  /* Content Area - Two Columns */
+  #{{ section_id }} .quiz-teaser__content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+    align-items: flex-start;
+    position: relative;
+    min-height: 400px;
+  }
+
+  @media (min-width: 768px) {
+    #{{ section_id }} .quiz-teaser__content {
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      min-height: 500px;
+      align-items: flex-start;
+    }
+  }
+
+  /* Left Column - Quiz Cards Area */
+  #{{ section_id }} .quiz-teaser__left {
+    position: relative;
+    min-height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    width: 100%;
+    {% if animations_enabled %}
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUpIn 0.8s ease-out 0.3s forwards;
+    {% else %}
+      opacity: 1;
+    {% endif %}
+  }
+
+  /* Floating Quiz Cards */
+  #{{ section_id }} .quiz-teaser__cards {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: {% if show_quiz_cards %}block{% else %}none{% endif %};
+    min-height: 500px;
+  }
+
+  #{{ section_id }} .quiz-teaser__card {
+    position: absolute;
+    background-color: {{ quiz_card_bg_color }};
+    border: 1px solid {{ quiz_card_border_color }};
+    border-radius: 16px;
+    padding: 20px 24px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+    backdrop-filter: blur(10px);
+    max-width: 320px;
+    width: 100%;
+  }
+
+  @media (max-width: 767px) {
+    #{{ section_id }} .quiz-teaser__card {
+      position: relative;
+      max-width: 100%;
+      margin-bottom: 20px;
+      {% if animations_enabled %}
+        animation: cardFloatIn 0.6s ease-out forwards;
+      {% else %}
+        opacity: 1;
+        transform: none;
+      {% endif %}
+    }
+  }
+
+  #{{ section_id }} .quiz-teaser__card:nth-child(1) {
+    top: 0;
+    left: 50%;
+    z-index: 3;
+    {% if animations_enabled %}
+      transform: translateX(calc(-50% - 100px)) translateY(20px) scale(0.95);
+      opacity: 0;
+      animation: cardFloatIn1 0.6s ease-out 0.5s forwards;
+    {% else %}
+      transform: translateX(calc(-50% - 100px));
+      opacity: 1;
+    {% endif %}
+  }
+
+  @media (min-width: 768px) {
+    #{{ section_id }} .quiz-teaser__card:nth-child(2) {
+      top: 110px;
+      left: 50%;
+      z-index: 2;
+      {% if animations_enabled %}
+        transform: translateX(calc(-50% - 0px)) translateY(20px) scale(0.95);
+        opacity: 0;
+        animation: cardFloatIn2 0.6s ease-out 0.7s forwards;
+      {% else %}
+        transform: translateX(calc(-50% - 0px));
+        opacity: 1;
+      {% endif %}
+    }
+
+    #{{ section_id }} .quiz-teaser__card:nth-child(3) {
+      top: 220px;
+      left: 50%;
+      z-index: 1;
+      {% if animations_enabled %}
+        transform: translateX(calc(-50% + 100px)) translateY(20px) scale(0.95);
+        opacity: 0;
+        animation: cardFloatIn3 0.6s ease-out 0.9s forwards;
+      {% else %}
+        transform: translateX(calc(-50% + 100px));
+        opacity: 1;
+      {% endif %}
+    }
+  }
+
+  #{{ section_id }} .quiz-teaser__card-question {
+    font-size: 15px;
+    font-weight: 600;
+    color: {{ quiz_card_text_color }};
+    margin: 0 0 16px 0;
+    line-height: 1.4;
+  }
+
+  #{{ section_id }} .quiz-teaser__card-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  #{{ section_id }} .quiz-teaser__card-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    color: {{ quiz_card_text_color }};
+    background-color: transparent;
+    transition: all 0.2s ease;
+    cursor: default;
+  }
+
+  #{{ section_id }} .quiz-teaser__card-option.selected {
+    background-color: {{ quiz_card_selected_color }};
+    color: {{ quiz_card_selected_text_color }};
+  }
+
+  #{{ section_id }} .quiz-teaser__card-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    stroke: currentColor;
+    fill: none;
+  }
+
+  /* Right Column - Phone Mockup */
+  #{{ section_id }} .quiz-teaser__right {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    {% if animations_enabled %}
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUpIn 0.8s ease-out 0.4s forwards;
+    {% else %}
+      opacity: 1;
+    {% endif %}
+  }
+
+  #{{ section_id }} .quiz-teaser__phone-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 320px;
+  }
+
+  @media (min-width: 768px) {
+    #{{ section_id }} .quiz-teaser__phone-wrapper {
+      max-width: 380px;
+    }
+  }
+
+  {% if show_phone_mockup %}
+    #{{ section_id }} .quiz-teaser__phone-frame {
+      background-color: {{ phone_mockup_color }};
+      padding: 12px;
+      border-radius: 40px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      position: relative;
+    }
+
+    @media (min-width: 768px) {
+      #{{ section_id }} .quiz-teaser__phone-frame {
+        padding: 16px;
+        border-radius: 50px;
+      }
+    }
+
+    #{{ section_id }} .quiz-teaser__phone-frame::before {
+      content: '';
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 6px;
+      background-color: rgba(255, 255, 255, 0.3);
+      border-radius: 3px;
+      z-index: 2;
+    }
+
+    #{{ section_id }} .quiz-teaser__phone-image {
+      border-radius: 32px;
+      overflow: hidden;
+      display: block;
+    }
+
+    @media (min-width: 768px) {
+      #{{ section_id }} .quiz-teaser__phone-image {
+        border-radius: 40px;
+      }
+    }
+  {% else %}
+    #{{ section_id }} .quiz-teaser__phone-frame {
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    #{{ section_id }} .quiz-teaser__phone-image {
+      border-radius: 12px;
+    }
+  {% endif %}
+
+  #{{ section_id }} .quiz-teaser__phone-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    aspect-ratio: 9 / 16;
+    object-fit: cover;
+  }
+
+  /* Footer Section - Centered Button */
+  #{{ section_id }} .quiz-teaser__footer {
+    text-align: center;
+    width: 100%;
+  }
+
+  #{{ section_id }} .quiz-teaser__button-wrapper {
+    display: inline-block;
+    {% if animations_enabled %}
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUpIn 0.8s ease-out 0.6s forwards;
+    {% else %}
+      opacity: 1;
+    {% endif %}
+  }
+
+  #{{ section_id }} .quiz-teaser__button {
+    display: inline-block;
+    padding: {{ button_padding_vertical }}px {{ button_padding_horizontal }}px;
+    background-color: {{ button_bg_color }};
+    color: {{ button_text_color }};
+    text-decoration: none;
+    border-radius: {{ button_border_radius }}px;
+    font-weight: {{ button_font_weight }};
+    font-size: {{ button_font_size }}px;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    line-height: 1.5;
+    text-align: center;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    min-width: 280px;
+  }
+
+  @media (max-width: 767px) {
+    #{{ section_id }} .quiz-teaser__button {
+      width: 100%;
+      min-width: auto;
+    }
+  }
+
+  #{{ section_id }} .quiz-teaser__button:hover {
+    background-color: {{ button_hover_color }};
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  }
+
+  #{{ section_id }} .quiz-teaser__button:active {
+    transform: translateY(0);
+  }
+
+  /* Animation Keyframes */
+  @keyframes fadeUpIn {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes cardFloatIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px) scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes cardFloatIn1 {
+    from {
+      opacity: 0;
+      transform: translateX(calc(-50% - 100px)) translateY(20px) scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(calc(-50% - 100px)) translateY(0) scale(1);
+    }
+  }
+
+  @keyframes cardFloatIn2 {
+    from {
+      opacity: 0;
+      transform: translateX(calc(-50% - 0px)) translateY(20px) scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(calc(-50% - 0px)) translateY(0) scale(1);
+    }
+  }
+
+  @keyframes cardFloatIn3 {
+    from {
+      opacity: 0;
+      transform: translateX(calc(-50% + 100px)) translateY(20px) scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(calc(-50% + 100px)) translateY(0) scale(1);
+    }
+  }
+
+  /* Mobile Optimizations */
+  @media (max-width: 767px) {
+    #{{ section_id }} {
+      min-height: auto;
+    }
+
+    #{{ section_id }}::before,
+    #{{ section_id }}::after {
+      width: 100%;
+      height: 50%;
+    }
+
+    #{{ section_id }}::before {
+      top: 0;
+      left: 0;
+    }
+
+    #{{ section_id }}::after {
+      top: 50%;
+      right: 0;
+    }
+
+    #{{ section_id }} .quiz-teaser__content {
+      min-height: auto;
+      gap: 30px;
+    }
+
+    #{{ section_id }} .quiz-teaser__left {
+      min-height: auto;
+    }
+  }
+</style>
+
+<div id="{{ section_id }}" class="ai-skin-quiz-teaser">
+  {% if section_bg_overlay_color != blank %}
+    <div class="quiz-teaser__overlay"></div>
+  {% endif %}
+
+  <div class="quiz-teaser__wrapper">
+    <!-- Header Section - Full Width -->
+    <div class="quiz-teaser__header">
+      {% if heading_text != blank %}
+        <h2 class="quiz-teaser__heading">{{ heading_text }}</h2>
+      {% endif %}
+
+      {% if description_text != blank %}
+        <div class="quiz-teaser__description">
+          {{ description_text }}
+        </div>
+      {% endif %}
+    </div>
+
+    <!-- Content Area - Two Columns -->
+    <div class="quiz-teaser__content">
+      <!-- Left Column - Quiz Cards -->
+      <div class="quiz-teaser__left">
+        {% if show_quiz_cards %}
+          <div class="quiz-teaser__cards">
+            <div class="quiz-teaser__card">
+              <div class="quiz-teaser__card-question">How often do you travel?</div>
+              <div class="quiz-teaser__card-options">
+                <div class="quiz-teaser__card-option">
+                  <svg class="quiz-teaser__card-icon" viewBox="0 0 24 24" stroke-width="2">
+                    <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+                  </svg>
+                  <span>Occasionally</span>
+                </div>
+                <div class="quiz-teaser__card-option selected">
+                  <svg class="quiz-teaser__card-icon" viewBox="0 0 24 24" stroke-width="2">
+                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                  </svg>
+                  <span>Frequently</span>
+                </div>
+                <div class="quiz-teaser__card-option">
+                  <svg class="quiz-teaser__card-icon" viewBox="0 0 24 24" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                    <line x1="16" y1="2" x2="16" y2="6"/>
+                    <line x1="8" y1="2" x2="8" y2="6"/>
+                    <line x1="3" y1="10" x2="21" y2="10"/>
+                  </svg>
+                  <span>Always</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="quiz-teaser__card">
+              <div class="quiz-teaser__card-question">What's your current climate?</div>
+              <div class="quiz-teaser__card-options">
+                <div class="quiz-teaser__card-option selected">
+                  <svg class="quiz-teaser__card-icon" viewBox="0 0 24 24" stroke-width="2">
+                    <circle cx="12" cy="12" r="5"/>
+                    <line x1="12" y1="1" x2="12" y2="3"/>
+                    <line x1="12" y1="21" x2="12" y2="23"/>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                    <line x1="1" y1="12" x2="3" y2="12"/>
+                    <line x1="21" y1="12" x2="23" y2="12"/>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                  </svg>
+                  <span>Tropical</span>
+                </div>
+                <div class="quiz-teaser__card-option">
+                  <svg class="quiz-teaser__card-icon" viewBox="0 0 24 24" stroke-width="2">
+                    <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/>
+                  </svg>
+                  <span>Cold</span>
+                </div>
+                <div class="quiz-teaser__card-option">
+                  <svg class="quiz-teaser__card-icon" viewBox="0 0 24 24" stroke-width="2">
+                    <line x1="8" y1="2" x2="8" y2="6"/>
+                    <line x1="16" y1="2" x2="16" y2="6"/>
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                    <line x1="3" y1="10" x2="21" y2="10"/>
+                  </svg>
+                  <span>Dry</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="quiz-teaser__card">
+              <div class="quiz-teaser__card-question">What are your skin concerns?</div>
+              <div class="quiz-teaser__card-options">
+                <div class="quiz-teaser__card-option selected">
+                  <svg class="quiz-teaser__card-icon" viewBox="0 0 24 24" stroke-width="2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                    <circle cx="12" cy="10" r="3"/>
+                  </svg>
+                  <span>Dehydration</span>
+                </div>
+                <div class="quiz-teaser__card-option">
+                  <svg class="quiz-teaser__card-icon" viewBox="0 0 24 24" stroke-width="2">
+                    <path d="M1 4v6h6M23 20v-6h-6M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+                  </svg>
+                  <span>Sensitivity</span>
+                </div>
+                <div class="quiz-teaser__card-option">
+                  <svg class="quiz-teaser__card-icon" viewBox="0 0 24 24" stroke-width="2">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                    <line x1="9" y1="3" x2="9" y2="21"/>
+                  </svg>
+                  <span>Post-Treatment</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        {% endif %}
+      </div>
+
+      <!-- Right Column - Phone Mockup -->
+      {% if phone_image != blank %}
+        <div class="quiz-teaser__right">
+          <div class="quiz-teaser__phone-wrapper">
+            {% if show_phone_mockup %}
+              <div class="quiz-teaser__phone-frame">
+                <img
+                  src="{{ phone_image | image_url: width: 400 }}"
+                  srcset="{{ phone_image | image_url: width: 300 }} 300w,
+                          {{ phone_image | image_url: width: 400 }} 400w,
+                          {{ phone_image | image_url: width: 600 }} 600w"
+                  sizes="(max-width: 767px) 100vw, 50vw"
+                  alt="{{ phone_image.alt | escape }}"
+                  class="quiz-teaser__phone-image"
+                  loading="lazy"
+                  width="{{ phone_image.width }}"
+                  height="{{ phone_image.height }}"
+                >
+              </div>
+            {% else %}
+              <img
+                src="{{ phone_image | image_url: width: 400 }}"
+                srcset="{{ phone_image | image_url: width: 300 }} 300w,
+                        {{ phone_image | image_url: width: 400 }} 400w,
+                        {{ phone_image | image_url: width: 600 }} 600w"
+                sizes="(max-width: 767px) 100vw, 50vw"
+                alt="{{ phone_image.alt | escape }}"
+                class="quiz-teaser__phone-image"
+                loading="lazy"
+                width="{{ phone_image.width }}"
+                height="{{ phone_image.height }}"
+              >
+            {% endif %}
+          </div>
+        </div>
+      {% endif %}
+    </div>
+
+    <!-- Footer Section - Centered Button -->
+    <div class="quiz-teaser__footer">
+      {% if button_text != blank %}
+        <div class="quiz-teaser__button-wrapper">
+          {% if button_url != blank %}
+            <a href="{{ button_url }}" class="quiz-teaser__button">
+              {{ button_text }}
+            </a>
+          {% else %}
+            <span class="quiz-teaser__button">
+              {{ button_text }}
+            </span>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    // Intersection Observer for animations
+    const section = document.getElementById('{{ section_id }}');
+    if (!section) return;
+
+    {% if animations_enabled %}
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '50px'
+      };
+
+      const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('quiz-teaser--animated');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+
+      observer.observe(section);
+    {% endif %}
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "AI Skin Quiz Teaser",
+  "tag": "section",
+  "class": "section-ai-skin-quiz-teaser",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Header Text Settings"
+    },
+    {
+      "type": "text",
+      "id": "heading_text",
+      "label": "Heading Text",
+      "default": "Your Skin, Anywhere"
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size_desktop",
+      "label": "Heading Font Size (Desktop)",
+      "min": 32,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size_tablet",
+      "label": "Heading Font Size (Tablet)",
+      "min": 28,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 52
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size_mobile",
+      "label": "Heading Font Size (Mobile)",
+      "min": 24,
+      "max": 56,
+      "step": 2,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "select",
+      "id": "heading_font_family",
+      "label": "Heading Font Family",
+      "options": [
+        {
+          "value": "inherit",
+          "label": "Inherit Theme Font"
+        },
+        {
+          "value": "Georgia, serif",
+          "label": "Georgia (Serif)"
+        },
+        {
+          "value": "'Times New Roman', serif",
+          "label": "Times New Roman (Serif)"
+        },
+        {
+          "value": "'Playfair Display', serif",
+          "label": "Playfair Display (Serif)"
+        },
+        {
+          "value": "'Merriweather', serif",
+          "label": "Merriweather (Serif)"
+        },
+        {
+          "value": "'Lora', serif",
+          "label": "Lora (Serif)"
+        },
+        {
+          "value": "Arial, sans-serif",
+          "label": "Arial (Sans-serif)"
+        },
+        {
+          "value": "'Helvetica Neue', Helvetica, sans-serif",
+          "label": "Helvetica (Sans-serif)"
+        },
+        {
+          "value": "'Roboto', sans-serif",
+          "label": "Roboto (Sans-serif)"
+        },
+        {
+          "value": "'Open Sans', sans-serif",
+          "label": "Open Sans (Sans-serif)"
+        },
+        {
+          "value": "'Montserrat', sans-serif",
+          "label": "Montserrat (Sans-serif)"
+        },
+        {
+          "value": "'Poppins', sans-serif",
+          "label": "Poppins (Sans-serif)"
+        },
+        {
+          "value": "'Raleway', sans-serif",
+          "label": "Raleway (Sans-serif)"
+        },
+        {
+          "value": "'Lato', sans-serif",
+          "label": "Lato (Sans-serif)"
+        },
+        {
+          "value": "'Nunito', sans-serif",
+          "label": "Nunito (Sans-serif)"
+        },
+        {
+          "value": "'Oswald', sans-serif",
+          "label": "Oswald (Sans-serif)"
+        }
+      ],
+      "default": "'Playfair Display', serif"
+    },
+    {
+      "type": "select",
+      "id": "heading_font_weight",
+      "label": "Heading Font Weight",
+      "options": [
+        {
+          "value": "400",
+          "label": "Regular (400)"
+        },
+        {
+          "value": "500",
+          "label": "Medium (500)"
+        },
+        {
+          "value": "600",
+          "label": "Semi-bold (600)"
+        },
+        {
+          "value": "700",
+          "label": "Bold (700)"
+        },
+        {
+          "value": "800",
+          "label": "Extra-bold (800)"
+        }
+      ],
+      "default": "700"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#8B7355"
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment",
+      "label": "Heading Alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "richtext",
+      "id": "description_text",
+      "label": "Description Text",
+      "default": "<p>Find the right products based on your travel habits, climate, and skin needs.</p>"
+    },
+    {
+      "type": "range",
+      "id": "description_font_size_desktop",
+      "label": "Description Font Size (Desktop)",
+      "min": 14,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "description_font_size_mobile",
+      "label": "Description Font Size (Mobile)",
+      "min": 14,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "select",
+      "id": "description_font_family",
+      "label": "Description Font Family",
+      "options": [
+        {
+          "value": "inherit",
+          "label": "Inherit Theme Font"
+        },
+        {
+          "value": "Georgia, serif",
+          "label": "Georgia (Serif)"
+        },
+        {
+          "value": "'Times New Roman', serif",
+          "label": "Times New Roman (Serif)"
+        },
+        {
+          "value": "'Playfair Display', serif",
+          "label": "Playfair Display (Serif)"
+        },
+        {
+          "value": "'Merriweather', serif",
+          "label": "Merriweather (Serif)"
+        },
+        {
+          "value": "'Lora', serif",
+          "label": "Lora (Serif)"
+        },
+        {
+          "value": "Arial, sans-serif",
+          "label": "Arial (Sans-serif)"
+        },
+        {
+          "value": "'Helvetica Neue', Helvetica, sans-serif",
+          "label": "Helvetica (Sans-serif)"
+        },
+        {
+          "value": "'Roboto', sans-serif",
+          "label": "Roboto (Sans-serif)"
+        },
+        {
+          "value": "'Open Sans', sans-serif",
+          "label": "Open Sans (Sans-serif)"
+        },
+        {
+          "value": "'Montserrat', sans-serif",
+          "label": "Montserrat (Sans-serif)"
+        },
+        {
+          "value": "'Poppins', sans-serif",
+          "label": "Poppins (Sans-serif)"
+        },
+        {
+          "value": "'Raleway', sans-serif",
+          "label": "Raleway (Sans-serif)"
+        },
+        {
+          "value": "'Lato', sans-serif",
+          "label": "Lato (Sans-serif)"
+        },
+        {
+          "value": "'Nunito', sans-serif",
+          "label": "Nunito (Sans-serif)"
+        },
+        {
+          "value": "'Oswald', sans-serif",
+          "label": "Oswald (Sans-serif)"
+        }
+      ],
+      "default": "inherit"
+    },
+    {
+      "type": "select",
+      "id": "description_font_weight",
+      "label": "Description Font Weight",
+      "options": [
+        {
+          "value": "300",
+          "label": "Light (300)"
+        },
+        {
+          "value": "400",
+          "label": "Regular (400)"
+        },
+        {
+          "value": "500",
+          "label": "Medium (500)"
+        },
+        {
+          "value": "600",
+          "label": "Semi-bold (600)"
+        }
+      ],
+      "default": "400"
+    },
+    {
+      "type": "color",
+      "id": "description_color",
+      "label": "Description Color",
+      "default": "#F5F5F0"
+    },
+    {
+      "type": "header",
+      "content": "Quiz Cards Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quiz_cards",
+      "label": "Show Floating Quiz Cards",
+      "default": true,
+      "info": "Display mock quiz cards on the left side"
+    },
+    {
+      "type": "color",
+      "id": "quiz_card_bg_color",
+      "label": "Quiz Card Background Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "quiz_card_text_color",
+      "label": "Quiz Card Text Color",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "quiz_card_border_color",
+      "label": "Quiz Card Border Color",
+      "default": "#E5E5E5"
+    },
+    {
+      "type": "color",
+      "id": "quiz_card_selected_color",
+      "label": "Selected Option Background",
+      "default": "#F5E6D3",
+      "info": "Background color for selected quiz options"
+    },
+    {
+      "type": "color",
+      "id": "quiz_card_selected_text_color",
+      "label": "Selected Option Text Color",
+      "default": "#8B7355",
+      "info": "Text color for selected quiz options"
+    },
+    {
+      "type": "header",
+      "content": "Phone Image Settings"
+    },
+    {
+      "type": "image_picker",
+      "id": "phone_image",
+      "label": "Phone Screen Image",
+      "info": "Image showing quiz results or product on phone screen. Recommended: 9:16 ratio (portrait)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_phone_mockup",
+      "label": "Show Phone Frame",
+      "default": true,
+      "info": "Add phone frame styling around the image"
+    },
+    {
+      "type": "color",
+      "id": "phone_mockup_color",
+      "label": "Phone Frame Color",
+      "default": "#1a1a1a",
+      "info": "Color of the phone frame"
+    },
+    {
+      "type": "header",
+      "content": "Button Settings"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Take the Skin Match Quiz"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Button URL",
+      "info": "Link to the quiz page"
+    },
+    {
+      "type": "color",
+      "id": "button_bg_color",
+      "label": "Button Background Color",
+      "default": "#D4A574"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button Text Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_color",
+      "label": "Button Hover Color",
+      "default": "#C49564",
+      "info": "Background color when button is hovered"
+    },
+    {
+      "type": "range",
+      "id": "button_border_radius",
+      "label": "Button Border Radius",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "button_padding_vertical",
+      "label": "Button Padding (Top/Bottom)",
+      "min": 12,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "button_padding_horizontal",
+      "label": "Button Padding (Left/Right)",
+      "min": 24,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "button_font_size",
+      "label": "Button Font Size",
+      "min": 14,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "select",
+      "id": "button_font_weight",
+      "label": "Button Font Weight",
+      "options": [
+        {
+          "value": "500",
+          "label": "Medium (500)"
+        },
+        {
+          "value": "600",
+          "label": "Semi-bold (600)"
+        },
+        {
+          "value": "700",
+          "label": "Bold (700)"
+        }
+      ],
+      "default": "600"
+    },
+    {
+      "type": "header",
+      "content": "Background Settings"
+    },
+    {
+      "type": "color",
+      "id": "section_bg_color",
+      "label": "Section Background Color",
+      "default": "#F5F5F0",
+      "info": "Base background color (used if no background images)"
+    },
+    {
+      "type": "image_picker",
+      "id": "section_bg_image_left",
+      "label": "Left Background Image",
+      "info": "Background image for left side (e.g., beach scene, warm climate)"
+    },
+    {
+      "type": "image_picker",
+      "id": "section_bg_image_right",
+      "label": "Right Background Image",
+      "info": "Background image for right side (e.g., mountains, cold climate)"
+    },
+    {
+      "type": "color",
+      "id": "section_bg_overlay_color",
+      "label": "Background Overlay Color",
+      "default": "#000000",
+      "info": "Color overlay on top of background images"
+    },
+    {
+      "type": "range",
+      "id": "section_bg_overlay_opacity",
+      "label": "Background Overlay Opacity",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 0,
+      "info": "Opacity of the overlay (0% = transparent, 100% = fully opaque)"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_desktop",
+      "label": "Section Padding (Desktop)",
+      "min": 40,
+      "max": 120,
+      "step": 10,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "section_padding_mobile",
+      "label": "Section Padding (Mobile)",
+      "min": 30,
+      "max": 80,
+      "step": 10,
+      "unit": "px",
+      "default": 50
+    },
+    {
+      "type": "header",
+      "content": "Animation Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "animations_enabled",
+      "label": "Enable Animations",
+      "default": true,
+      "info": "Smooth fade-up animations for all elements"
+    }
+  ],
+  "presets": [
+    {
+      "name": "AI Skin Quiz Teaser"
+    }
+  ]
+}
+{% endschema %}

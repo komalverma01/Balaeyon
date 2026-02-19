@@ -1,0 +1,2114 @@
+<div class="featured-products-section {{ section.settings.custom_class }}" style="background-color: {{ section.settings.background_color }};">
+  <div class="featured-products-container">
+    {% if section.settings.heading != blank or section.settings.description != blank %}
+      <div class="section-heading-wrapper" style="margin-bottom: {{ section.settings.header_spacing }}px;">
+        {% if section.settings.heading != blank %}
+          <h2 class="section-heading" data-heading-font-family="{{ section.settings.heading_font_family }}" style="
+            {% if section.settings.heading_font_family != 'inherit' %}font-family: {{ section.settings.heading_font_family }};{% endif %}
+            font-size: {{ section.settings.heading_font_size }}px;
+            font-weight: {{ section.settings.heading_font_weight }};
+            font-style: {{ section.settings.heading_font_style }};
+            color: {{ section.settings.heading_color }};
+            text-align: {{ section.settings.heading_alignment }};
+          ">{{ section.settings.heading }}</h2>
+        {% endif %}
+        {% if section.settings.description != blank %}
+          <div class="section-description" data-description-font-family="{{ section.settings.description_font_family }}" style="
+            {% if section.settings.description_font_family != 'inherit' %}font-family: {{ section.settings.description_font_family }};{% endif %}
+            font-size: {{ section.settings.description_font_size }}px;
+            font-weight: {{ section.settings.description_font_weight }};
+            font-style: {{ section.settings.description_font_style }};
+            color: {{ section.settings.description_color }};
+            text-align: {{ section.settings.description_alignment }};
+          ">{{ section.settings.description }}</div>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    {% if section.settings.title != blank %}
+      <div class="featured-products-header" style="text-align: {{ section.settings.header_alignment }};">
+        <h2 class="featured-products-title" style="
+          font-family: {{ section.settings.title_font_family }};
+          font-size: {{ section.settings.title_font_size }}px;
+          font-weight: {{ section.settings.title_font_weight }};
+          color: {{ section.settings.title_color }};
+        ">
+          <span class="title-part-1">{{ section.settings.title_part_1 }}</span>
+          <span class="title-part-2" style="color: {{ section.settings.title_accent_color }};">{{ section.settings.title_part_2 }}</span>
+        </h2>
+      </div>
+    {% endif %}
+
+    {%- assign products_to_show = section.settings.products_to_show | default: 3 -%}
+    {%- assign collection = collections[section.settings.collection] -%}
+    
+    {% if section.settings.product_list != blank and section.settings.product_list.size > 0 %}
+      {%- assign products = section.settings.product_list -%}
+    {% elsif collection != blank %}
+      {%- assign products = collection.products -%}
+    {% else %}
+      {%- assign products = collections.all.products -%}
+    {% endif %}
+
+    {% if products.size > 0 %}
+      <div class="featured-products-grid" style="
+        grid-template-columns: repeat({{ section.settings.products_per_row }}, 1fr);
+        gap: {{ section.settings.product_spacing }}px;
+      ">
+        {% for product in products limit: products_to_show %}
+          <div class="featured-product-card" style="
+            background-color: {{ section.settings.card_background_color }};
+            border-radius: {{ section.settings.card_border_radius }}px;
+            padding: {{ section.settings.card_padding }}px;
+          ">
+            <div class="product-image-wrapper">
+              <a href="{{ product.url }}">
+                {% if product.featured_image %}
+                  <img 
+                    src="{{ product.featured_image | img_url: '500x500' }}" 
+                    alt="{{ product.featured_image.alt | escape }}"
+                    loading="lazy"
+                    class="product-image"
+                  >
+                {% else %}
+                  {{ 'product-1' | placeholder_svg_tag: 'product-image placeholder-image' }}
+                {% endif %}
+              </a>
+            </div>
+
+            {% if section.settings.show_product_title == 'above_image' %}
+              <div class="product-title-wrapper" style="order: -1;">
+                <a href="{{ product.url }}" class="product-title" style="
+                  font-family: {{ section.settings.product_title_font_family }};
+                  font-size: {{ section.settings.product_title_font_size }}px;
+                  font-weight: {{ section.settings.product_title_font_weight }};
+                  color: {{ section.settings.product_title_color }};
+                  text-align: {{ section.settings.product_title_alignment }};
+                ">
+                  {{ product.title }}
+                </a>
+              </div>
+            {% endif %}
+
+            <div class="product-info">
+              {% if section.settings.show_product_title == 'below_image' or section.settings.show_product_title == 'default' %}
+                <a href="{{ product.url }}" class="product-title" style="
+                  font-family: {{ section.settings.product_title_font_family }};
+                  font-size: {{ section.settings.product_title_font_size }}px;
+                  font-weight: {{ section.settings.product_title_font_weight }};
+                  color: {{ section.settings.product_title_color }};
+                  text-align: {{ section.settings.product_title_alignment }};
+                ">
+                  {{ product.title }}
+                </a>
+              {% endif %}
+
+              {% if section.settings.show_price %}
+                <div class="product-price" style="
+                  font-family: {{ section.settings.price_font_family }};
+                  font-size: {{ section.settings.price_font_size }}px;
+                  font-weight: {{ section.settings.price_font_weight }};
+                  color: {{ section.settings.price_color }};
+                  text-align: {{ section.settings.price_alignment }};
+                ">
+                  {{ product.price | money }}
+                </div>
+              {% endif %}
+
+              {% if section.settings.show_add_to_cart_button %}
+                <form action="/cart/add" method="post" enctype="multipart/form-data" class="product-form">
+                  <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+                  <button type="submit" class="add-to-cart-button" style="
+                    background-color: {{ section.settings.button_background_color }};
+                    color: {{ section.settings.button_text_color }};
+                    font-family: {{ section.settings.button_font_family }};
+                    font-size: {{ section.settings.button_font_size }}px;
+                    font-weight: {{ section.settings.button_font_weight }};
+                    border-radius: {{ section.settings.button_border_radius }}px;
+                    padding: {{ section.settings.button_padding_top }}px {{ section.settings.button_padding_sides }}px;
+                    width: {{ section.settings.button_width }};
+                  ">
+                    {{ section.settings.button_text }}
+                  </button>
+                </form>
+              {% endif %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+      {% if section.settings.show_view_all_link %}
+        <div class="featured-products-footer" style="text-align: {{ section.settings.footer_alignment }};">
+          <a href="{{ collection.url | default: '/collections/all' }}" class="view-all-link" style="
+            font-family: {{ section.settings.link_font_family }};
+            font-size: {{ section.settings.link_font_size }}px;
+            font-weight: {{ section.settings.link_font_weight }};
+            color: {{ section.settings.link_text_color }};
+          ">
+            {{ section.settings.view_all_text }}
+            <span class="link-arrow" style="color: {{ section.settings.link_arrow_color }};">→</span>
+          </a>
+        </div>
+      {% endif %}
+    {% else %}
+      <p class="no-products-message">No products found.</p>
+    {% endif %}
+  </div>
+</div>
+
+<style>
+  .featured-products-section {
+    padding: {{ section.settings.section_padding_top }}px {{ section.settings.section_padding_sides }}px {{ section.settings.section_padding_bottom }}px;
+  }
+
+  .featured-products-container {
+    max-width: {{ section.settings.container_max_width }}px;
+    margin: 0 auto;
+  }
+
+  .section-heading-wrapper {
+    margin-bottom: {{ section.settings.header_spacing }}px;
+  }
+
+  .section-heading {
+    margin: 0 0 15px 0;
+    line-height: 1.2;
+  }
+
+  .section-heading p {
+    margin: 0;
+  }
+
+  .section-heading *,
+  .section-heading p,
+  .section-heading span,
+  .section-heading strong,
+  .section-heading b,
+  .section-heading em,
+  .section-heading i,
+  .section-heading a,
+  .section-heading div,
+  .section-heading h1,
+  .section-heading h2,
+  .section-heading h3,
+  .section-heading h4,
+  .section-heading h5,
+  .section-heading h6 {
+    font-family: inherit !important;
+    font-size: inherit !important;
+  }
+
+  /* Override any inline styles from richtext editor */
+  .section-heading [style*="font-family"],
+  .section-heading [style*="font-size"] {
+    font-family: inherit !important;
+    font-size: inherit !important;
+  }
+
+  .section-heading strong,
+  .section-heading b {
+    font-weight: bold;
+  }
+
+  .section-heading em,
+  .section-heading i {
+    font-style: italic;
+  }
+
+  .section-description {
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  .section-description p {
+    margin: 0 0 10px 0;
+  }
+
+  .section-description *,
+  .section-description p,
+  .section-description span,
+  .section-description strong,
+  .section-description b,
+  .section-description em,
+  .section-description i,
+  .section-description a,
+  .section-description div,
+  .section-description h1,
+  .section-description h2,
+  .section-description h3,
+  .section-description h4,
+  .section-description h5,
+  .section-description h6 {
+    font-family: inherit !important;
+    font-size: inherit !important;
+  }
+
+  /* Override any inline styles from richtext editor */
+  .section-description [style*="font-family"],
+  .section-description [style*="font-size"] {
+    font-family: inherit !important;
+    font-size: inherit !important;
+  }
+
+  .section-description p:last-child {
+    margin-bottom: 0;
+  }
+
+  .section-description strong,
+  .section-description b {
+    font-weight: bold;
+  }
+
+  .section-description em,
+  .section-description i {
+    font-style: italic;
+  }
+
+  .featured-products-header {
+    margin-bottom: {{ section.settings.header_spacing }}px;
+  }
+
+  .featured-products-title {
+    margin: 0 0 10px 0;
+    line-height: 1.2;
+  }
+
+  .featured-products-grid {
+    display: grid;
+    margin-bottom: {{ section.settings.footer_spacing }}px;
+  }
+
+  .featured-product-card {
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .featured-product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  }
+
+  .product-image-wrapper {
+    width: 100%;
+    margin-bottom: 15px;
+    text-align: center;
+  }
+
+  .product-image {
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    object-fit: contain;
+  }
+
+  .placeholder-image {
+    width: 100%;
+    height: 300px;
+    background-color: #f0f0f0;
+  }
+
+  .product-info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+  }
+
+  .product-title {
+    text-decoration: none;
+    display: block;
+    margin-bottom: 5px;
+  }
+
+  .product-title:hover {
+    text-decoration: underline;
+  }
+
+  .product-price {
+    margin-bottom: 5px;
+  }
+
+  .product-form {
+    margin-top: auto;
+  }
+
+  .add-to-cart-button {
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    display: block;
+    margin: 0 auto;
+  }
+
+  .add-to-cart-button:hover {
+    opacity: 0.9;
+    transform: scale(1.05);
+  }
+
+  .featured-products-footer {
+    margin-top: {{ section.settings.footer_margin_top }}px;
+  }
+
+  .view-all-link {
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;
+  }
+
+  .view-all-link:hover {
+    text-decoration: underline;
+  }
+
+  .no-products-message {
+    text-align: center;
+    padding: 40px;
+    color: #666;
+  }
+
+  /* Responsive Design */
+  @media screen and (max-width: 768px) {
+    .featured-products-grid {
+      grid-template-columns: 1fr !important;
+      gap: {{ section.settings.mobile_product_spacing }}px !important;
+    }
+
+    .section-heading {
+      font-size: {{ section.settings.heading_font_size_mobile }}px !important;
+    }
+
+    .section-heading *,
+    .section-heading p,
+    .section-heading span {
+      font-size: inherit !important;
+    }
+
+    .section-description {
+      font-size: {{ section.settings.description_font_size_mobile }}px !important;
+    }
+
+    .section-description *,
+    .section-description p,
+    .section-description span {
+      font-size: inherit !important;
+    }
+
+    .featured-products-title {
+      font-size: {{ section.settings.title_font_size_mobile }}px !important;
+    }
+
+    .product-title {
+      font-size: {{ section.settings.product_title_font_size_mobile }}px !important;
+    }
+
+    .product-price {
+      font-size: {{ section.settings.price_font_size_mobile }}px !important;
+    }
+
+    .add-to-cart-button {
+      font-size: {{ section.settings.button_font_size_mobile }}px !important;
+      padding: {{ section.settings.button_padding_top_mobile }}px {{ section.settings.button_padding_sides_mobile }}px !important;
+    }
+
+    .view-all-link {
+      font-size: {{ section.settings.link_font_size_mobile }}px !important;
+    }
+
+    .featured-products-section {
+      padding: {{ section.settings.section_padding_top_mobile }}px {{ section.settings.section_padding_sides_mobile }}px {{ section.settings.section_padding_bottom_mobile }}px !important;
+    }
+  }
+
+  @media screen and (min-width: 769px) and (max-width: 1024px) {
+    .featured-products-grid {
+      grid-template-columns: repeat(2, 1fr) !important;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Featured Products",
+  "tag": "section",
+  "class": "section-featured-products",
+  "settings": [
+      { 
+      "type":"text",
+      "id":"custom_class",
+      "label": "Custom class"
+  },
+    {
+      "type": "richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "<p>Featured Products</p>",
+      "info": "You can select text and format it (bold, italic, color, etc.)"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "info": "Optional description text. You can select text and format it (bold, italic, color, etc.)"
+    },
+    {
+      "type": "header",
+      "content": "Heading Font Settings"
+    },
+    {
+      "type": "select",
+      "id": "heading_font_family",
+      "label": "Heading font family",
+      "options": [
+        {
+          "value": "inherit",
+          "label": "Theme default"
+        },
+        {
+          "value": "Arial, sans-serif",
+          "label": "Arial"
+        },
+        {
+          "value": "Georgia, serif",
+          "label": "Georgia"
+        },
+        {
+          "value": "'Times New Roman', serif",
+          "label": "Times New Roman"
+        },
+        {
+          "value": "'Helvetica Neue', Helvetica, sans-serif",
+          "label": "Helvetica"
+        },
+        {
+          "value": "'Courier New', monospace",
+          "label": "Courier New"
+        },
+        {
+          "value": "Verdana, sans-serif",
+          "label": "Verdana"
+        },
+        {
+          "value": "Tahoma, sans-serif",
+          "label": "Tahoma"
+        },
+        {
+          "value": "'Trebuchet MS', sans-serif",
+          "label": "Trebuchet MS"
+        },
+        {
+          "value": "Impact, sans-serif",
+          "label": "Impact"
+        },
+        {
+          "value": "'Roboto', sans-serif",
+          "label": "Roboto"
+        },
+        {
+          "value": "'Open Sans', sans-serif",
+          "label": "Open Sans"
+        },
+        {
+          "value": "'Lato', sans-serif",
+          "label": "Lato"
+        },
+        {
+          "value": "'Montserrat', sans-serif",
+          "label": "Montserrat"
+        },
+        {
+          "value": "'Poppins', sans-serif",
+          "label": "Poppins"
+        },
+        {
+          "value": "'Raleway', sans-serif",
+          "label": "Raleway"
+        },
+        {
+          "value": "'Source Sans Pro', sans-serif",
+          "label": "Source Sans Pro"
+        },
+        {
+          "value": "'Playfair Display', serif",
+          "label": "Playfair Display"
+        },
+        {
+          "value": "'Merriweather', serif",
+          "label": "Merriweather"
+        },
+        {
+          "value": "'PT Sans', sans-serif",
+          "label": "PT Sans"
+        },
+        {
+          "value": "'Oswald', sans-serif",
+          "label": "Oswald"
+        },
+        {
+          "value": "'Ubuntu', sans-serif",
+          "label": "Ubuntu"
+        },
+        {
+          "value": "'Nunito', sans-serif",
+          "label": "Nunito"
+        },
+        {
+          "value": "'Dancing Script', cursive",
+          "label": "Dancing Script"
+        },
+        {
+          "value": "'Pacifico', cursive",
+          "label": "Pacifico"
+        }
+      ],
+      "default": "inherit"
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size",
+      "label": "Heading font size (px)",
+      "min": 20,
+      "max": 80,
+      "step": 2,
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size_mobile",
+      "label": "Heading font size - Mobile (px)",
+      "min": 18,
+      "max": 50,
+      "step": 2,
+      "default": 32
+    },
+    {
+      "type": "select",
+      "id": "heading_font_weight",
+      "label": "Heading font weight",
+      "options": [
+        {
+          "value": "300",
+          "label": "Light"
+        },
+        {
+          "value": "400",
+          "label": "Regular"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semi-bold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        },
+        {
+          "value": "800",
+          "label": "Extra bold"
+        }
+      ],
+      "default": "700"
+    },
+    {
+      "type": "select",
+      "id": "heading_font_style",
+      "label": "Heading font style",
+      "options": [
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "italic",
+          "label": "Italic"
+        },
+        {
+          "value": "oblique",
+          "label": "Oblique"
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading base color",
+      "default": "#333333",
+      "info": "Base color for heading text. You can change individual text colors using the rich text editor."
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment",
+      "label": "Heading alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "Description Font Settings"
+    },
+    {
+      "type": "select",
+      "id": "description_font_family",
+      "label": "Description font family",
+      "options": [
+        {
+          "value": "inherit",
+          "label": "Theme default"
+        },
+        {
+          "value": "Arial, sans-serif",
+          "label": "Arial"
+        },
+        {
+          "value": "Georgia, serif",
+          "label": "Georgia"
+        },
+        {
+          "value": "'Times New Roman', serif",
+          "label": "Times New Roman"
+        },
+        {
+          "value": "'Helvetica Neue', Helvetica, sans-serif",
+          "label": "Helvetica"
+        },
+        {
+          "value": "'Courier New', monospace",
+          "label": "Courier New"
+        },
+        {
+          "value": "Verdana, sans-serif",
+          "label": "Verdana"
+        },
+        {
+          "value": "Tahoma, sans-serif",
+          "label": "Tahoma"
+        },
+        {
+          "value": "'Trebuchet MS', sans-serif",
+          "label": "Trebuchet MS"
+        },
+        {
+          "value": "Impact, sans-serif",
+          "label": "Impact"
+        },
+        {
+          "value": "'Roboto', sans-serif",
+          "label": "Roboto"
+        },
+        {
+          "value": "'Open Sans', sans-serif",
+          "label": "Open Sans"
+        },
+        {
+          "value": "'Lato', sans-serif",
+          "label": "Lato"
+        },
+        {
+          "value": "'Montserrat', sans-serif",
+          "label": "Montserrat"
+        },
+        {
+          "value": "'Poppins', sans-serif",
+          "label": "Poppins"
+        },
+        {
+          "value": "'Raleway', sans-serif",
+          "label": "Raleway"
+        },
+        {
+          "value": "'Source Sans Pro', sans-serif",
+          "label": "Source Sans Pro"
+        },
+        {
+          "value": "'Playfair Display', serif",
+          "label": "Playfair Display"
+        },
+        {
+          "value": "'Merriweather', serif",
+          "label": "Merriweather"
+        },
+        {
+          "value": "'PT Sans', sans-serif",
+          "label": "PT Sans"
+        },
+        {
+          "value": "'Oswald', sans-serif",
+          "label": "Oswald"
+        },
+        {
+          "value": "'Ubuntu', sans-serif",
+          "label": "Ubuntu"
+        },
+        {
+          "value": "'Nunito', sans-serif",
+          "label": "Nunito"
+        },
+        {
+          "value": "'Dancing Script', cursive",
+          "label": "Dancing Script"
+        },
+        {
+          "value": "'Pacifico', cursive",
+          "label": "Pacifico"
+        }
+      ],
+      "default": "inherit"
+    },
+    {
+      "type": "range",
+      "id": "description_font_size",
+      "label": "Description font size (px)",
+      "min": 12,
+      "max": 40,
+      "step": 1,
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "description_font_size_mobile",
+      "label": "Description font size - Mobile (px)",
+      "min": 12,
+      "max": 30,
+      "step": 1,
+      "default": 14
+    },
+    {
+      "type": "select",
+      "id": "description_font_weight",
+      "label": "Description font weight",
+      "options": [
+        {
+          "value": "300",
+          "label": "Light"
+        },
+        {
+          "value": "400",
+          "label": "Regular"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semi-bold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        }
+      ],
+      "default": "400"
+    },
+    {
+      "type": "select",
+      "id": "description_font_style",
+      "label": "Description font style",
+      "options": [
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "italic",
+          "label": "Italic"
+        },
+        {
+          "value": "oblique",
+          "label": "Oblique"
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "color",
+      "id": "description_color",
+      "label": "Description base color",
+      "default": "#666666",
+      "info": "Base color for description text. You can change individual text colors using the rich text editor."
+    },
+    {
+      "type": "select",
+      "id": "description_alignment",
+      "label": "Description alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "Product Selection"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection",
+      "info": "Select a collection to display products from"
+    },
+    {
+      "type": "product_list",
+      "id": "product_list",
+      "label": "Products",
+      "limit": 12,
+      "info": "Select specific products (overrides collection selection)"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Products to show",
+      "min": 1,
+      "max": 12,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "products_per_row",
+      "label": "Products per row (Desktop)",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "header",
+      "content": "Section Layout"
+    },
+    {
+      "type": "range",
+      "id": "container_max_width",
+      "label": "Container max width (px)",
+      "min": 800,
+      "max": 1600,
+      "step": 50,
+      "default": 1200
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top",
+      "label": "Section padding top (px)",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom",
+      "label": "Section padding bottom (px)",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "section_padding_sides",
+      "label": "Section padding sides (px)",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top_mobile",
+      "label": "Section padding top - Mobile (px)",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom_mobile",
+      "label": "Section padding bottom - Mobile (px)",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "section_padding_sides_mobile",
+      "label": "Section padding sides - Mobile (px)",
+      "min": 0,
+      "max": 50,
+      "step": 5,
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "product_spacing",
+      "label": "Product spacing (px)",
+      "min": 10,
+      "max": 50,
+      "step": 5,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "mobile_product_spacing",
+      "label": "Product spacing - Mobile (px)",
+      "min": 10,
+      "max": 40,
+      "step": 5,
+      "default": 15
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#E8F4F8"
+    },
+    {
+      "type": "color",
+      "id": "card_background_color",
+      "label": "Card background color",
+      "default": "#F0F8FA"
+    },
+    {
+      "type": "header",
+      "content": "Title Settings"
+    },
+    {
+      "type": "text",
+      "id": "title_part_1",
+      "label": "Title part 1",
+      "default": "Featured"
+    },
+    {
+      "type": "text",
+      "id": "title_part_2",
+      "label": "Title part 2",
+      "default": "Products"
+    },
+    {
+      "type": "select",
+      "id": "title_font_family",
+      "label": "Title font family",
+      "options": [
+        {
+          "value": "inherit",
+          "label": "Theme default"
+        },
+        {
+          "value": "Arial, sans-serif",
+          "label": "Arial"
+        },
+        {
+          "value": "Georgia, serif",
+          "label": "Georgia"
+        },
+        {
+          "value": "'Times New Roman', serif",
+          "label": "Times New Roman"
+        },
+        {
+          "value": "'Helvetica Neue', Helvetica, sans-serif",
+          "label": "Helvetica"
+        },
+        {
+          "value": "'Courier New', monospace",
+          "label": "Courier New"
+        },
+        {
+          "value": "Verdana, sans-serif",
+          "label": "Verdana"
+        },
+        {
+          "value": "Tahoma, sans-serif",
+          "label": "Tahoma"
+        },
+        {
+          "value": "'Trebuchet MS', sans-serif",
+          "label": "Trebuchet MS"
+        },
+        {
+          "value": "Impact, sans-serif",
+          "label": "Impact"
+        },
+        {
+          "value": "'Roboto', sans-serif",
+          "label": "Roboto"
+        },
+        {
+          "value": "'Open Sans', sans-serif",
+          "label": "Open Sans"
+        },
+        {
+          "value": "'Lato', sans-serif",
+          "label": "Lato"
+        },
+        {
+          "value": "'Montserrat', sans-serif",
+          "label": "Montserrat"
+        },
+        {
+          "value": "'Poppins', sans-serif",
+          "label": "Poppins"
+        },
+        {
+          "value": "'Raleway', sans-serif",
+          "label": "Raleway"
+        },
+        {
+          "value": "'Source Sans Pro', sans-serif",
+          "label": "Source Sans Pro"
+        },
+        {
+          "value": "'Playfair Display', serif",
+          "label": "Playfair Display"
+        },
+        {
+          "value": "'Merriweather', serif",
+          "label": "Merriweather"
+        },
+        {
+          "value": "'PT Sans', sans-serif",
+          "label": "PT Sans"
+        },
+        {
+          "value": "'Oswald', sans-serif",
+          "label": "Oswald"
+        },
+        {
+          "value": "'Ubuntu', sans-serif",
+          "label": "Ubuntu"
+        },
+        {
+          "value": "'Nunito', sans-serif",
+          "label": "Nunito"
+        },
+        {
+          "value": "'Dancing Script', cursive",
+          "label": "Dancing Script"
+        },
+        {
+          "value": "'Pacifico', cursive",
+          "label": "Pacifico"
+        }
+      ],
+      "default": "inherit"
+    },
+    {
+      "type": "range",
+      "id": "title_font_size",
+      "label": "Title font size (px)",
+      "min": 20,
+      "max": 80,
+      "step": 2,
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "title_font_size_mobile",
+      "label": "Title font size - Mobile (px)",
+      "min": 18,
+      "max": 50,
+      "step": 2,
+      "default": 32
+    },
+    {
+      "type": "select",
+      "id": "title_font_weight",
+      "label": "Title font weight",
+      "options": [
+        {
+          "value": "300",
+          "label": "Light"
+        },
+        {
+          "value": "400",
+          "label": "Regular"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semi-bold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        },
+        {
+          "value": "800",
+          "label": "Extra bold"
+        }
+      ],
+      "default": "700"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title color",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "title_accent_color",
+      "label": "Title accent color",
+      "default": "#00B4A6"
+    },
+    {
+      "type": "select",
+      "id": "header_alignment",
+      "label": "Header alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "header_spacing",
+      "label": "Header spacing (px)",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "default": 30
+    },
+    {
+      "type": "header",
+      "content": "Product Card Settings"
+    },
+    {
+      "type": "range",
+      "id": "card_border_radius",
+      "label": "Card border radius (px)",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "card_padding",
+      "label": "Card padding (px)",
+      "min": 10,
+      "max": 50,
+      "step": 5,
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Product Title Settings"
+    },
+    {
+      "type": "select",
+      "id": "show_product_title",
+      "label": "Product title position",
+      "options": [
+        {
+          "value": "default",
+          "label": "Default (below image)"
+        },
+        {
+          "value": "below_image",
+          "label": "Below image"
+        },
+        {
+          "value": "above_image",
+          "label": "Above image"
+        }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "select",
+      "id": "product_title_font_family",
+      "label": "Product title font family",
+      "options": [
+        {
+          "value": "inherit",
+          "label": "Theme default"
+        },
+        {
+          "value": "Arial, sans-serif",
+          "label": "Arial"
+        },
+        {
+          "value": "Georgia, serif",
+          "label": "Georgia"
+        },
+        {
+          "value": "'Times New Roman', serif",
+          "label": "Times New Roman"
+        },
+        {
+          "value": "'Helvetica Neue', Helvetica, sans-serif",
+          "label": "Helvetica"
+        },
+        {
+          "value": "'Courier New', monospace",
+          "label": "Courier New"
+        },
+        {
+          "value": "Verdana, sans-serif",
+          "label": "Verdana"
+        },
+        {
+          "value": "Tahoma, sans-serif",
+          "label": "Tahoma"
+        },
+        {
+          "value": "'Trebuchet MS', sans-serif",
+          "label": "Trebuchet MS"
+        },
+        {
+          "value": "Impact, sans-serif",
+          "label": "Impact"
+        },
+        {
+          "value": "'Roboto', sans-serif",
+          "label": "Roboto"
+        },
+        {
+          "value": "'Open Sans', sans-serif",
+          "label": "Open Sans"
+        },
+        {
+          "value": "'Lato', sans-serif",
+          "label": "Lato"
+        },
+        {
+          "value": "'Montserrat', sans-serif",
+          "label": "Montserrat"
+        },
+        {
+          "value": "'Poppins', sans-serif",
+          "label": "Poppins"
+        },
+        {
+          "value": "'Raleway', sans-serif",
+          "label": "Raleway"
+        },
+        {
+          "value": "'Source Sans Pro', sans-serif",
+          "label": "Source Sans Pro"
+        },
+        {
+          "value": "'Playfair Display', serif",
+          "label": "Playfair Display"
+        },
+        {
+          "value": "'Merriweather', serif",
+          "label": "Merriweather"
+        },
+        {
+          "value": "'PT Sans', sans-serif",
+          "label": "PT Sans"
+        },
+        {
+          "value": "'Oswald', sans-serif",
+          "label": "Oswald"
+        },
+        {
+          "value": "'Ubuntu', sans-serif",
+          "label": "Ubuntu"
+        },
+        {
+          "value": "'Nunito', sans-serif",
+          "label": "Nunito"
+        },
+        {
+          "value": "'Dancing Script', cursive",
+          "label": "Dancing Script"
+        },
+        {
+          "value": "'Pacifico', cursive",
+          "label": "Pacifico"
+        }
+      ],
+      "default": "inherit"
+    },
+    {
+      "type": "range",
+      "id": "product_title_font_size",
+      "label": "Product title font size (px)",
+      "min": 12,
+      "max": 40,
+      "step": 1,
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "product_title_font_size_mobile",
+      "label": "Product title font size - Mobile (px)",
+      "min": 12,
+      "max": 30,
+      "step": 1,
+      "default": 16
+    },
+    {
+      "type": "select",
+      "id": "product_title_font_weight",
+      "label": "Product title font weight",
+      "options": [
+        {
+          "value": "300",
+          "label": "Light"
+        },
+        {
+          "value": "400",
+          "label": "Regular"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semi-bold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        },
+        {
+          "value": "800",
+          "label": "Extra bold"
+        }
+      ],
+      "default": "400"
+    },
+    {
+      "type": "color",
+      "id": "product_title_color",
+      "label": "Product title color",
+      "default": "#333333"
+    },
+    {
+      "type": "select",
+      "id": "product_title_alignment",
+      "label": "Product title alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "header",
+      "content": "Price Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_price",
+      "label": "Show price",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "price_font_family",
+      "label": "Price font family",
+      "options": [
+        {
+          "value": "inherit",
+          "label": "Theme default"
+        },
+        {
+          "value": "Arial, sans-serif",
+          "label": "Arial"
+        },
+        {
+          "value": "Georgia, serif",
+          "label": "Georgia"
+        },
+        {
+          "value": "'Times New Roman', serif",
+          "label": "Times New Roman"
+        },
+        {
+          "value": "'Helvetica Neue', Helvetica, sans-serif",
+          "label": "Helvetica"
+        },
+        {
+          "value": "'Courier New', monospace",
+          "label": "Courier New"
+        },
+        {
+          "value": "Verdana, sans-serif",
+          "label": "Verdana"
+        },
+        {
+          "value": "Tahoma, sans-serif",
+          "label": "Tahoma"
+        },
+        {
+          "value": "'Trebuchet MS', sans-serif",
+          "label": "Trebuchet MS"
+        },
+        {
+          "value": "Impact, sans-serif",
+          "label": "Impact"
+        },
+        {
+          "value": "'Roboto', sans-serif",
+          "label": "Roboto"
+        },
+        {
+          "value": "'Open Sans', sans-serif",
+          "label": "Open Sans"
+        },
+        {
+          "value": "'Lato', sans-serif",
+          "label": "Lato"
+        },
+        {
+          "value": "'Montserrat', sans-serif",
+          "label": "Montserrat"
+        },
+        {
+          "value": "'Poppins', sans-serif",
+          "label": "Poppins"
+        },
+        {
+          "value": "'Raleway', sans-serif",
+          "label": "Raleway"
+        },
+        {
+          "value": "'Source Sans Pro', sans-serif",
+          "label": "Source Sans Pro"
+        },
+        {
+          "value": "'Playfair Display', serif",
+          "label": "Playfair Display"
+        },
+        {
+          "value": "'Merriweather', serif",
+          "label": "Merriweather"
+        },
+        {
+          "value": "'PT Sans', sans-serif",
+          "label": "PT Sans"
+        },
+        {
+          "value": "'Oswald', sans-serif",
+          "label": "Oswald"
+        },
+        {
+          "value": "'Ubuntu', sans-serif",
+          "label": "Ubuntu"
+        },
+        {
+          "value": "'Nunito', sans-serif",
+          "label": "Nunito"
+        },
+        {
+          "value": "'Dancing Script', cursive",
+          "label": "Dancing Script"
+        },
+        {
+          "value": "'Pacifico', cursive",
+          "label": "Pacifico"
+        }
+      ],
+      "default": "inherit"
+    },
+    {
+      "type": "range",
+      "id": "price_font_size",
+      "label": "Price font size (px)",
+      "min": 12,
+      "max": 40,
+      "step": 1,
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "price_font_size_mobile",
+      "label": "Price font size - Mobile (px)",
+      "min": 12,
+      "max": 30,
+      "step": 1,
+      "default": 16
+    },
+    {
+      "type": "select",
+      "id": "price_font_weight",
+      "label": "Price font weight",
+      "options": [
+        {
+          "value": "300",
+          "label": "Light"
+        },
+        {
+          "value": "400",
+          "label": "Regular"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semi-bold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        },
+        {
+          "value": "800",
+          "label": "Extra bold"
+        }
+      ],
+      "default": "400"
+    },
+    {
+      "type": "color",
+      "id": "price_color",
+      "label": "Price color",
+      "default": "#333333"
+    },
+    {
+      "type": "select",
+      "id": "price_alignment",
+      "label": "Price alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "header",
+      "content": "Button Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_add_to_cart_button",
+      "label": "Show add to cart button",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "ADD TO CART"
+    },
+    {
+      "type": "select",
+      "id": "button_font_family",
+      "label": "Button font family",
+      "options": [
+        {
+          "value": "inherit",
+          "label": "Theme default"
+        },
+        {
+          "value": "Arial, sans-serif",
+          "label": "Arial"
+        },
+        {
+          "value": "Georgia, serif",
+          "label": "Georgia"
+        },
+        {
+          "value": "'Times New Roman', serif",
+          "label": "Times New Roman"
+        },
+        {
+          "value": "'Helvetica Neue', Helvetica, sans-serif",
+          "label": "Helvetica"
+        },
+        {
+          "value": "'Courier New', monospace",
+          "label": "Courier New"
+        },
+        {
+          "value": "Verdana, sans-serif",
+          "label": "Verdana"
+        },
+        {
+          "value": "Tahoma, sans-serif",
+          "label": "Tahoma"
+        },
+        {
+          "value": "'Trebuchet MS', sans-serif",
+          "label": "Trebuchet MS"
+        },
+        {
+          "value": "Impact, sans-serif",
+          "label": "Impact"
+        },
+        {
+          "value": "'Roboto', sans-serif",
+          "label": "Roboto"
+        },
+        {
+          "value": "'Open Sans', sans-serif",
+          "label": "Open Sans"
+        },
+        {
+          "value": "'Lato', sans-serif",
+          "label": "Lato"
+        },
+        {
+          "value": "'Montserrat', sans-serif",
+          "label": "Montserrat"
+        },
+        {
+          "value": "'Poppins', sans-serif",
+          "label": "Poppins"
+        },
+        {
+          "value": "'Raleway', sans-serif",
+          "label": "Raleway"
+        },
+        {
+          "value": "'Source Sans Pro', sans-serif",
+          "label": "Source Sans Pro"
+        },
+        {
+          "value": "'Playfair Display', serif",
+          "label": "Playfair Display"
+        },
+        {
+          "value": "'Merriweather', serif",
+          "label": "Merriweather"
+        },
+        {
+          "value": "'PT Sans', sans-serif",
+          "label": "PT Sans"
+        },
+        {
+          "value": "'Oswald', sans-serif",
+          "label": "Oswald"
+        },
+        {
+          "value": "'Ubuntu', sans-serif",
+          "label": "Ubuntu"
+        },
+        {
+          "value": "'Nunito', sans-serif",
+          "label": "Nunito"
+        },
+        {
+          "value": "'Dancing Script', cursive",
+          "label": "Dancing Script"
+        },
+        {
+          "value": "'Pacifico', cursive",
+          "label": "Pacifico"
+        }
+      ],
+      "default": "inherit"
+    },
+    {
+      "type": "range",
+      "id": "button_font_size",
+      "label": "Button font size (px)",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "button_font_size_mobile",
+      "label": "Button font size - Mobile (px)",
+      "min": 10,
+      "max": 20,
+      "step": 1,
+      "default": 12
+    },
+    {
+      "type": "select",
+      "id": "button_font_weight",
+      "label": "Button font weight",
+      "options": [
+        {
+          "value": "300",
+          "label": "Light"
+        },
+        {
+          "value": "400",
+          "label": "Regular"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semi-bold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        }
+      ],
+      "default": "600"
+    },
+    {
+      "type": "color",
+      "id": "button_background_color",
+      "label": "Button background color",
+      "default": "#00B4A6"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button text color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "range",
+      "id": "button_border_radius",
+      "label": "Button border radius (px)",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "default": 6
+    },
+    {
+      "type": "range",
+      "id": "button_padding_top",
+      "label": "Button padding top/bottom (px)",
+      "min": 8,
+      "max": 30,
+      "step": 2,
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "button_padding_sides",
+      "label": "Button padding left/right (px)",
+      "min": 15,
+      "max": 50,
+      "step": 5,
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "button_padding_top_mobile",
+      "label": "Button padding top/bottom - Mobile (px)",
+      "min": 8,
+      "max": 25,
+      "step": 1,
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "button_padding_sides_mobile",
+      "label": "Button padding left/right - Mobile (px)",
+      "min": 15,
+      "max": 40,
+      "step": 5,
+      "default": 25
+    },
+    {
+      "type": "select",
+      "id": "button_width",
+      "label": "Button width",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Auto"
+        },
+        {
+          "value": "100%",
+          "label": "Full width"
+        }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "header",
+      "content": "Footer Link Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all_link",
+      "label": "Show view all link",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "view_all_text",
+      "label": "View all text",
+      "default": "View All Products"
+    },
+    {
+      "type": "select",
+      "id": "link_font_family",
+      "label": "Link font family",
+      "options": [
+        {
+          "value": "inherit",
+          "label": "Theme default"
+        },
+        {
+          "value": "Arial, sans-serif",
+          "label": "Arial"
+        },
+        {
+          "value": "Georgia, serif",
+          "label": "Georgia"
+        },
+        {
+          "value": "'Times New Roman', serif",
+          "label": "Times New Roman"
+        },
+        {
+          "value": "'Helvetica Neue', Helvetica, sans-serif",
+          "label": "Helvetica"
+        },
+        {
+          "value": "'Courier New', monospace",
+          "label": "Courier New"
+        },
+        {
+          "value": "Verdana, sans-serif",
+          "label": "Verdana"
+        },
+        {
+          "value": "Tahoma, sans-serif",
+          "label": "Tahoma"
+        },
+        {
+          "value": "'Trebuchet MS', sans-serif",
+          "label": "Trebuchet MS"
+        },
+        {
+          "value": "Impact, sans-serif",
+          "label": "Impact"
+        },
+        {
+          "value": "'Roboto', sans-serif",
+          "label": "Roboto"
+        },
+        {
+          "value": "'Open Sans', sans-serif",
+          "label": "Open Sans"
+        },
+        {
+          "value": "'Lato', sans-serif",
+          "label": "Lato"
+        },
+        {
+          "value": "'Montserrat', sans-serif",
+          "label": "Montserrat"
+        },
+        {
+          "value": "'Poppins', sans-serif",
+          "label": "Poppins"
+        },
+        {
+          "value": "'Raleway', sans-serif",
+          "label": "Raleway"
+        },
+        {
+          "value": "'Source Sans Pro', sans-serif",
+          "label": "Source Sans Pro"
+        },
+        {
+          "value": "'Playfair Display', serif",
+          "label": "Playfair Display"
+        },
+        {
+          "value": "'Merriweather', serif",
+          "label": "Merriweather"
+        },
+        {
+          "value": "'PT Sans', sans-serif",
+          "label": "PT Sans"
+        },
+        {
+          "value": "'Oswald', sans-serif",
+          "label": "Oswald"
+        },
+        {
+          "value": "'Ubuntu', sans-serif",
+          "label": "Ubuntu"
+        },
+        {
+          "value": "'Nunito', sans-serif",
+          "label": "Nunito"
+        },
+        {
+          "value": "'Dancing Script', cursive",
+          "label": "Dancing Script"
+        },
+        {
+          "value": "'Pacifico', cursive",
+          "label": "Pacifico"
+        }
+      ],
+      "default": "inherit"
+    },
+    {
+      "type": "range",
+      "id": "link_font_size",
+      "label": "Link font size (px)",
+      "min": 12,
+      "max": 30,
+      "step": 1,
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "link_font_size_mobile",
+      "label": "Link font size - Mobile (px)",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 14
+    },
+    {
+      "type": "select",
+      "id": "link_font_weight",
+      "label": "Link font weight",
+      "options": [
+        {
+          "value": "300",
+          "label": "Light"
+        },
+        {
+          "value": "400",
+          "label": "Regular"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semi-bold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        }
+      ],
+      "default": "400"
+    },
+    {
+      "type": "color",
+      "id": "link_text_color",
+      "label": "Link text color",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "link_arrow_color",
+      "label": "Link arrow color",
+      "default": "#00B4A6"
+    },
+    {
+      "type": "select",
+      "id": "footer_alignment",
+      "label": "Footer alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "footer_spacing",
+      "label": "Footer spacing (px)",
+      "min": 0,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "footer_margin_top",
+      "label": "Footer margin top (px)",
+      "min": 0,
+      "max": 60,
+      "step": 5,
+      "default": 20
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Products"
+    }
+  ]
+}
+{% endschema %}
+

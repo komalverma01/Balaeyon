@@ -1,0 +1,1290 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "video_hero_banner_dwBDUC": {
+      "type": "video-hero-banner",
+      "custom_css": [
+        ".video-hero__video-wrapper {background-image: url(https://cdn.shopify.com/s/files/1/0535/4956/4101/files/videoframe_1713.png?v=1769145443); background-position: center; background-repeat: no-repeat; background-size: cover; width: 100%; height: 100%;}"
+      ],
+      "name": "Video Hero Banner",
+      "settings": {
+        "video": "shopify://files/videos/compressed-video.mp4",
+        "poster_image": "shopify://shop_images/videoframe_1713.png",
+        "overlay_color": "#000000",
+        "overlay_opacity": 30,
+        "heading_text": "Self-Care That Moves With You",
+        "heading_font_family": "'Montserrat', sans-serif",
+        "heading_font_size_desktop": 62,
+        "heading_font_size_tablet": 48,
+        "heading_font_size_mobile": 32,
+        "heading_font_weight": "700",
+        "heading_text_color": "#ffffff",
+        "heading_alignment": "left",
+        "description_text": "",
+        "description_font_family": "'Montserrat', sans-serif",
+        "description_font_size_desktop": 20,
+        "description_font_size_tablet": 18,
+        "description_font_size_mobile": 16,
+        "description_font_weight": "400",
+        "description_text_color": "#ffffff",
+        "description_alignment": "left",
+        "description_max_width": 800,
+        "button_text": "Buy Now",
+        "button_link": "shopify://products/dew-away",
+        "button_bg_color": "#ffffff",
+        "button_text_color": "#000000",
+        "button_hover_color": "#f5f5f5",
+        "button_border_radius": 4,
+        "button_padding_vertical": 16,
+        "button_padding_horizontal": 32,
+        "button_alignment": "left",
+        "content_vertical_alignment": "flex-end",
+        "content_horizontal_alignment": "flex-start",
+        "section_height": "custom",
+        "section_height_custom": 750,
+        "padding_desktop": 20,
+        "padding_mobile": 20,
+        "animations_enabled": true,
+        "animation_duration": 800,
+        "animation_delay_heading": 0,
+        "animation_delay_description": 200,
+        "animation_delay_button": 400
+      }
+    },
+    "hero_video_wxWF7N": {
+      "type": "hero-video",
+      "disabled": true,
+      "settings": {
+        "image_height": 70,
+        "media_position": "center",
+        "video_url": "https://youtu.be/D3sflAf16Wo",
+        "autoplay_video": true,
+        "description": "",
+        "content_aligment": "center",
+        "container_width": 375,
+        "vertical_position": 50,
+        "horizontal_position": 50,
+        "show_scrim": true,
+        "scrim_lightness": 0,
+        "video_animation": "slide-in",
+        "transparent_header": false,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "featured_products_hAKd7G": {
+      "type": "featured-products",
+      "name": "Featured Products",
+      "settings": {
+        "custom_class": "bal-feature-section",
+        "heading": "<p>Discover Our Products</p>",
+        "description": "<p>Balance Beyond Self-Care</p>",
+        "heading_font_family": "'Montserrat', sans-serif",
+        "heading_font_size": 66,
+        "heading_font_size_mobile": 26,
+        "heading_font_weight": "700",
+        "heading_font_style": "normal",
+        "heading_color": "#333333",
+        "heading_alignment": "center",
+        "description_font_family": "'Montserrat', sans-serif",
+        "description_font_size": 16,
+        "description_font_size_mobile": 14,
+        "description_font_weight": "500",
+        "description_font_style": "normal",
+        "description_color": "#666666",
+        "description_alignment": "center",
+        "collection": "dew-revive",
+        "product_list": [
+          "dew-revive",
+          "dew-away",
+          "balaeyon-petite",
+          "dew-better-bundle",
+          "balaeyon-combo"
+        ],
+        "products_to_show": 3,
+        "products_per_row": 3,
+        "container_max_width": 1200,
+        "section_padding_top": 60,
+        "section_padding_bottom": 60,
+        "section_padding_sides": 20,
+        "section_padding_top_mobile": 40,
+        "section_padding_bottom_mobile": 40,
+        "section_padding_sides_mobile": 15,
+        "product_spacing": 20,
+        "mobile_product_spacing": 15,
+        "background_color": "#ffffff",
+        "card_background_color": "#ebf6f4",
+        "title_part_1": "Featured",
+        "title_part_2": "Products",
+        "title_font_family": "'Montserrat', sans-serif",
+        "title_font_size": 48,
+        "title_font_size_mobile": 32,
+        "title_font_weight": "600",
+        "title_color": "#333333",
+        "title_accent_color": "#00b4a6",
+        "header_alignment": "center",
+        "header_spacing": 30,
+        "card_border_radius": 12,
+        "card_padding": 20,
+        "show_product_title": "default",
+        "product_title_font_family": "'Montserrat', sans-serif",
+        "product_title_font_size": 18,
+        "product_title_font_size_mobile": 16,
+        "product_title_font_weight": "600",
+        "product_title_color": "#333333",
+        "product_title_alignment": "center",
+        "show_price": true,
+        "price_font_family": "'Montserrat', sans-serif",
+        "price_font_size": 18,
+        "price_font_size_mobile": 16,
+        "price_font_weight": "400",
+        "price_color": "#333333",
+        "price_alignment": "center",
+        "show_add_to_cart_button": true,
+        "button_text": "ADD TO CART",
+        "button_font_family": "'Montserrat', sans-serif",
+        "button_font_size": 14,
+        "button_font_size_mobile": 12,
+        "button_font_weight": "600",
+        "button_background_color": "#00b4a6",
+        "button_text_color": "#ffffff",
+        "button_border_radius": 6,
+        "button_padding_top": 12,
+        "button_padding_sides": 30,
+        "button_padding_top_mobile": 10,
+        "button_padding_sides_mobile": 25,
+        "button_width": "auto",
+        "show_view_all_link": true,
+        "view_all_text": "View All Products",
+        "link_font_family": "'Montserrat', sans-serif",
+        "link_font_size": 16,
+        "link_font_size_mobile": 14,
+        "link_font_weight": "400",
+        "link_text_color": "#333333",
+        "link_arrow_color": "#00b4a6",
+        "footer_alignment": "center",
+        "footer_spacing": 30,
+        "footer_margin_top": 20
+      }
+    },
+    "logo_banner": {
+      "type": "logo-banner",
+      "blocks": {
+        "logo_image_DRjxr7": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify://shop_images/OFT2023.png",
+            "svg_image": "",
+            "link": ""
+          }
+        },
+        "logo_image_8z3M7b": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify://shop_images/OFT_Logo_20241.png",
+            "svg_image": "",
+            "link": ""
+          }
+        },
+        "logo_image_mY7pmn": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify://shop_images/Gemini_Generated_Image_p6vc28p6vc28p6vc__1_-removebg-preview.png",
+            "svg_image": "",
+            "link": ""
+          }
+        },
+        "logo_image_WVwipm": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify://shop_images/Gemini_Generated_Image_curfsycurfsycurf__1_-removebg-preview.png",
+            "svg_image": "",
+            "link": ""
+          }
+        },
+        "logo3": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify://shop_images/HGTV_Banner_-_Montserrat.png",
+            "svg_image": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"218\" height=\"78.897\" viewbox=\"0 0 218 78.897\">\n  <g id=\"Group_370\" data-name=\"Group 370\" transform=\"translate(-3034.611 -1154.458)\">\n    <text id=\"Oprah_s\" data-name=\"Oprah's\" transform=\"translate(3143.611 1208.458)\" fill=\"#fff\" font-size=\"50\" font-family=\"SegoeUI-Bold, Segoe UI\" font-weight=\"700\"><tspan x=\"-108.704\" y=\"0\">OPRAH'S</tspan></text>\n    <text id=\"Favorite_Things_2023\" data-name=\"Favorite Things 2023\" transform=\"translate(3137.453 1230.355)\" fill=\"#fff\" font-size=\"13\" font-family=\"Quicksand-Regular, Quicksand\"><tspan x=\"-62.283\" y=\"0\">Favorite Things 2023</tspan></text>\n    <text id=\"Oprah_s-2\" data-name=\"Oprah's\" transform=\"translate(3143.611 1208.458)\" fill=\"#fff\" font-size=\"50\" font-family=\"SegoeUI-Bold, Segoe UI\" font-weight=\"700\"><tspan x=\"-108.704\" y=\"0\">OPRAH'S</tspan></text>\n  </g>\n</svg>",
+            "link": ""
+          }
+        },
+        "logo_image_7K4W6A": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify://shop_images/CBS_Mornings__Wordmark_d060b832-ccc7-46ca-b8b1-c0b1f741f371.svg",
+            "svg_image": "",
+            "link": ""
+          }
+        },
+        "logo_image_tcppcf": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify://shop_images/bi-logotype-full.svg",
+            "svg_image": "",
+            "link": ""
+          }
+        },
+        "logo2": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify://shop_images/HGTV_Banner.png",
+            "svg_image": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"122.011\" height=\"62.883\" viewbox=\"0 0 122.011 62.883\">\n  <g id=\"Group_289\" data-name=\"Group 289\" transform=\"translate(-99.798)\">\n    <g id=\"Symbols\" transform=\"translate(99.798)\">\n      <g id=\"Network-Logo_Centered_Color_HGTV\" data-name=\"Network-Logo/Centered/Color/HGTV\">\n        <g id=\"HGTV\">\n          <rect id=\"Rectangle\" width=\"122.011\" height=\"62.883\" fill=\"#fff\" opacity=\"0\"></rect>\n          <path id=\"Fill-1\" d=\"M84.469,28.124,42.235,0,0,28.124H84.469\" fill=\"#fff\" fill-rule=\"evenodd\"></path>\n          <path id=\"Fill-2\" d=\"M0,206.805H10.643v11.571h10V206.805H31.285v32.811H20.64v-11.78h-10v11.78H0V206.805\" transform=\"translate(0 -177.118)\" fill=\"#fff\" fill-rule=\"evenodd\"></path>\n          <path id=\"Fill-3\" d=\"M228.837,223.3v-.091c0-9.393,7.647-16.406,17.893-16.406a21.338,21.338,0,0,1,13.889,4.763l-6.073,7.1a10.789,10.789,0,0,0-7.183-2.442c-4.218,0-6.97,2.848-6.97,7.117v.09c0,4.453,3.393,7.21,7.433,7.21a7.144,7.144,0,0,0,3.708-.869v-2.113h-5.563v-7.329h15.715V234.9a23.849,23.849,0,0,1-14.632,4.72c-10.106,0-18.217-6.562-18.217-16.315\" transform=\"translate(-195.988 -177.118)\" fill=\"#fff\" fill-rule=\"evenodd\"></path>\n          <path id=\"Fill-4\" d=\"M502.273,206.805,496.1,225.24l-6.177-18.435H457.675V216h8.45v23.613h10.626V216h4.892l9.276,23.613H501.09l12.9-32.811H502.273\" transform=\"translate(-391.976 -177.118)\" fill=\"#fff\" fill-rule=\"evenodd\"></path>\n        </g>\n      </g>\n    </g>\n  </g>\n</svg>",
+            "link": ""
+          }
+        },
+        "logo_image_cYqMx7": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify://shop_images/shape-magazine-logos-idFeCAuEb.svg",
+            "svg_image": "",
+            "link": ""
+          }
+        },
+        "logo_image_CEfiFb": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify://shop_images/5f1ac4c8-5f93-4a63-8607-23d3b07cb027.png",
+            "svg_image": "",
+            "link": ""
+          }
+        },
+        "logo_image_7DbUdK": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify://shop_images/8da8d45a-1f0c-475c-b91d-a9f1cdf58b79.png",
+            "svg_image": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "logo_image_DRjxr7",
+        "logo_image_8z3M7b",
+        "logo_image_mY7pmn",
+        "logo_image_WVwipm",
+        "logo3",
+        "logo_image_7K4W6A",
+        "logo_image_tcppcf",
+        "logo2",
+        "logo_image_cYqMx7",
+        "logo_image_CEfiFb",
+        "logo_image_7DbUdK"
+      ],
+      "custom_css": [
+        "svg {fill: white !important;}"
+      ],
+      "settings": {
+        "custom_class": "bal-logo-section",
+        "title": "AS SEEN ON",
+        "text": "",
+        "font_size": 80,
+        "logo_height": 60,
+        "background": "alt-background",
+        "height_top": 50,
+        "height_top_mobile": 0,
+        "height_bottom": 50,
+        "height_bottom_mobile": 35,
+        "title_font_family": "Montserrat, sans-serif",
+        "title_font_size_desktop": 32,
+        "title_font_size_mobile": 24,
+        "title_font_weight": "600",
+        "text_font_family": "",
+        "text_font_size_desktop": 16,
+        "text_font_size_mobile": 14,
+        "text_font_weight": "400"
+      }
+    },
+    "shop_the_look_bmVix9": {
+      "type": "shop-the-look",
+      "blocks": {
+        "focal_product_NR9V6y": {
+          "type": "focal_product",
+          "disabled": true,
+          "settings": {
+            "product": "dew-away",
+            "picker_type": "button",
+            "color_swatch_type": "none",
+            "color_swatch_shape": "circle",
+            "swatch_size": 30,
+            "horizontal_position": 46,
+            "vertical_position": 24
+          }
+        },
+        "focal_product_xkKEjb": {
+          "type": "focal_product",
+          "disabled": true,
+          "settings": {
+            "product": "",
+            "picker_type": "button",
+            "color_swatch_type": "none",
+            "color_swatch_shape": "circle",
+            "swatch_size": 36,
+            "horizontal_position": 95,
+            "vertical_position": 95
+          }
+        },
+        "focal_product_XEbEnq": {
+          "type": "focal_product",
+          "disabled": true,
+          "settings": {
+            "product": "balaeyon-petite",
+            "picker_type": "button",
+            "color_swatch_type": "image_thumbnail",
+            "color_swatch_shape": "circle",
+            "swatch_size": 39,
+            "horizontal_position": 60,
+            "vertical_position": 91
+          }
+        },
+        "focal_product_3HRqYd": {
+          "type": "focal_product",
+          "disabled": true,
+          "settings": {
+            "product": "dew-revive",
+            "picker_type": "button",
+            "color_swatch_type": "none",
+            "color_swatch_shape": "circle",
+            "swatch_size": 64,
+            "horizontal_position": 71,
+            "vertical_position": 32
+          }
+        }
+      },
+      "block_order": [
+        "focal_product_NR9V6y",
+        "focal_product_xkKEjb",
+        "focal_product_XEbEnq",
+        "focal_product_3HRqYd"
+      ],
+      "disabled": true,
+      "custom_css": [
+        ".product-form__cart-submit:after {background: #9fd8d3;}"
+      ],
+      "settings": {
+        "title": "",
+        "font_size": 100,
+        "image": "shopify://shop_images/oft_product_logo.png",
+        "full_width": true,
+        "dot_color": "background-modal",
+        "background": "background-modal",
+        "frosted_glass": true,
+        "padding_top": 40,
+        "padding_bottom": 0
+      }
+    },
+    "large_media_with_text_box_gcn87N": {
+      "type": "large-media-with-text-box",
+      "blocks": {
+        "heading_83haiq": {
+          "type": "heading",
+          "settings": {
+            "title": "Dew Away",
+            "font_size": 80
+          }
+        },
+        "text_TiqnYf": {
+          "type": "text",
+          "settings": {
+            "text": "<h3><strong>OPRAH'S FAVORITE THINGS 2024!</strong></h3><h5>3-In-1 Cleansing Gel Makeup Remover</h5><h5>*safe for sensitive skin*</h5>",
+            "font_size": 93
+          }
+        }
+      },
+      "block_order": [
+        "heading_83haiq",
+        "text_TiqnYf"
+      ],
+      "disabled": true,
+      "custom_css": [
+        ".section-full-image .section-full-image__background {border-radius: 0;}",
+        ".section-full-image__inner {padding: 0;}",
+        "a.btn.btn--secondary {background: #cceee3; border: none; border-radius: 5px; padding: 15px 30px;}",
+        ".btn--secondary:after {border: none;}",
+        ".media--16-9 {padding-bottom: 37%;}",
+        ".img-parallax {object-fit: !important;}",
+        "h2 {font-size: 2.5em;}"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/08_18_24_Balaeyon_2006_d8e66a8b-1538-48ed-8fa0-c1195b7a1807.jpg",
+        "autoplay_video": false,
+        "full_width": true,
+        "text_position": "top-center",
+        "container_width": 635,
+        "container_height": 0,
+        "inner_spacing": 47,
+        "vertical_position": 50,
+        "horizontal_position": 50,
+        "background": "alt-background-3",
+        "frosted_glass": false,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "multicolor_cards_PhbPgE": {
+      "type": "multicolor-cards",
+      "blocks": {
+        "card_wAwCqx": {
+          "type": "card",
+          "settings": {
+            "card_image": "shopify://shop_images/Category_2.png",
+            "card_title": "Sets",
+            "link": "shopify://collections/sets",
+            "background": "#eee5ce",
+            "text_color": "#ffffff"
+          }
+        },
+        "card_HTEEEf": {
+          "type": "card",
+          "settings": {
+            "card_image": "shopify://shop_images/RaeDawn_J_Brooks_Makeup_Artist_3.png",
+            "card-bg-image": "shopify://shop_images/RaeDawn_J_Brooks_Makeup_Artist_9.png",
+            "card_title": "Dew Revive",
+            "link": "shopify://collections/dew-revive-collection",
+            "background": "#468078",
+            "text_color": "#ffffff"
+          }
+        },
+        "card_T6CNCE": {
+          "type": "card",
+          "settings": {
+            "card_image": "shopify://shop_images/Dew_Away_Website_1.png",
+            "card_title": "Dew Away",
+            "link": "shopify://products/dew-away",
+            "background": "#eee5ce",
+            "text_color": "#ffffff"
+          }
+        },
+        "card_YGW4MM": {
+          "type": "card",
+          "disabled": true,
+          "settings": {
+            "card_image": "shopify://shop_images/Dew_Away_Transparent_Website_1.png",
+            "card_title": "Accessories",
+            "link": "shopify://products/face-pads",
+            "background": "#468078",
+            "text_color": "#ffffff"
+          }
+        },
+        "card_rhNzKj": {
+          "type": "card",
+          "settings": {
+            "card_image": "shopify://shop_images/two_hoodies_1.png",
+            "card_title": "Apparel",
+            "link": "shopify://collections/balaeyon-hoodies",
+            "background": "#eee5ce",
+            "text_color": "#ffffff"
+          }
+        },
+        "card_FMznJj": {
+          "type": "card",
+          "settings": {
+            "card_image": "shopify://shop_images/Untitled_design_5.png",
+            "card_title": "Gift Cards",
+            "link": "shopify://products/balaeyon-gift-card",
+            "background": "#468078",
+            "text_color": "#ffffff"
+          }
+        }
+      },
+      "block_order": [
+        "card_wAwCqx",
+        "card_HTEEEf",
+        "card_T6CNCE",
+        "card_YGW4MM",
+        "card_rhNzKj",
+        "card_FMznJj"
+      ],
+      "disabled": true,
+      "custom_css": [
+        ".multicolors-cards__item:hover .multicolors-cards__image {transform: none;}",
+        ".multicolors-cards__item:hover .multicolors-cards__box:before {transform: none;}",
+        ".multicolor-bg-image {/* object-fit: contain; */}"
+      ],
+      "settings": {
+        "columns": 4,
+        "image_height": 100,
+        "font_size": 100,
+        "font_type": "heading-font",
+        "padding_top": 44,
+        "padding_bottom": 44
+      }
+    },
+    "featured_product_KkzEqw": {
+      "type": "featured-product",
+      "blocks": {
+        "selling_features_6K97wn": {
+          "type": "selling_features",
+          "settings": {
+            "show_rating": false,
+            "font_size": 100
+          }
+        },
+        "text_4eX3Xe": {
+          "type": "text",
+          "settings": {
+            "show_vendor": false,
+            "vendor_link": "",
+            "short_description": "",
+            "font_size": 100
+          }
+        },
+        "title_93PpJh": {
+          "type": "title",
+          "settings": {
+            "font_size": 100
+          }
+        },
+        "price_QdHBJG": {
+          "type": "price",
+          "settings": {
+            "font_size": 100
+          }
+        },
+        "countdown_HiGhtk": {
+          "type": "countdown",
+          "settings": {
+            "countdown_title": "Sales ends in:",
+            "font_size": 100,
+            "background": "alt-sale"
+          }
+        },
+        "variant_picker_pgfmLL": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "color_swatch_type": "none",
+            "color_swatch_shape": "circle",
+            "swatch_size": 36,
+            "font_size": 100
+          }
+        },
+        "buy_buttons_7VhhBp": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_inventory_notification": true,
+            "quantity_threshold": 5,
+            "notification_message": "",
+            "show_dynamic_checkout": true,
+            "show_quantity_selector": true
+          }
+        }
+      },
+      "block_order": [
+        "selling_features_6K97wn",
+        "text_4eX3Xe",
+        "title_93PpJh",
+        "price_QdHBJG",
+        "countdown_HiGhtk",
+        "variant_picker_pgfmLL",
+        "buy_buttons_7VhhBp"
+      ],
+      "disabled": true,
+      "custom_css": [
+        "a.btn.link.product__view-details.btn--secondary {border: 1px solid black; color: black;}",
+        "a.btn.link.product__view-details.btn--secondary:after {border: none; color: black;}",
+        ".selected-status--left-quantity .product-form__selected-status {background: #9ccdc6;}"
+      ],
+      "settings": {
+        "product": "dew-away",
+        "overlap_thumbnails": true,
+        "background": "alt-background-2",
+        "enable_image_zoom": true,
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    },
+    "customer-reviews": {
+      "type": "customer-reviews",
+      "blocks": {
+        "review1": {
+          "type": "review",
+          "settings": {
+            "image": "shopify://shop_images/Testimonials_2.jpg",
+            "autoplay_video": true,
+            "value_rating": 5,
+            "text": "<p><strong>Must have for my skincare routine!</strong></p><p>I’ve been using Dew Revive for two weeks now and I am amazed at how versatile this product is. I use it on my face to moisturize before I put my makeup on and I use it on my eczema on my hands. After a week of using Dew Revive , my eczema has significantly reduced and healed. The texture is non-greasy and absorbs quickly, leaving my skin soft and dewy. I love how compact it is to pack when l travel too. This is a definite must-have to add to your skincare routine.</p>",
+            "author": "Jasmine D",
+            "location": "",
+            "link": ""
+          }
+        },
+        "review_4W7giA": {
+          "type": "review",
+          "settings": {
+            "image": "shopify://shop_images/08_18_24_Balaeyon_1305_e7ed7a9d-3b16-4d18-8bc2-8dc7f1d68e8d.jpg",
+            "autoplay_video": true,
+            "value_rating": 5,
+            "text": "<h5>It Works!</h5><h5>I hate washing my makeup off because I’m usually in a rush and my mascara seemingly takes forever to remove. This product gets my makeup off fast, doesn’t dry out my skin, and easy to take with me when I travel. I usually don’t write reviews but wanted to share my experience because I love it!</h5>",
+            "author": "Core L",
+            "location": "",
+            "link": ""
+          }
+        },
+        "review2": {
+          "type": "review",
+          "settings": {
+            "image": "shopify://shop_images/Testimonials_1.jpg",
+            "autoplay_video": true,
+            "value_rating": 5,
+            "text": "<p><strong>Multipurpose grab and go</strong></p><p>I use it for my beard to stop razor bumps, and quick application when I’m on the run!</p>",
+            "author": "Roman",
+            "location": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "review1",
+        "review_4W7giA",
+        "review2"
+      ],
+      "disabled": true,
+      "custom_css": [
+        ".rating-star:before {-webkit-background-clip: text; -webkit-text-fill-color: #c7b48c;}",
+        ".customer-reviews-section {max-width: 1400px; /* padding: 10px; */ margin-bottom: 100px;}"
+      ],
+      "settings": {
+        "title": "Customer Reviews",
+        "subheading": "",
+        "color_text": "primary-text-1",
+        "font_size": 100,
+        "columns": 3,
+        "card_font_size": 100,
+        "background": "alt-background-2",
+        "padding_top": 50,
+        "padding_bottom": 100
+      }
+    },
+    "solo_image_YN9Beb": {
+      "type": "solo-image",
+      "disabled": true,
+      "custom_css": [],
+      "settings": {
+        "image": "shopify://shop_images/Who-We-are-black-text_2_cef06314-64b2-430e-b5cc-2de5168be013.png"
+      }
+    },
+    "hero_image_eDpAdx": {
+      "type": "hero-image",
+      "disabled": true,
+      "settings": {
+        "background_image": "none",
+        "custom_background_image": "shopify://shop_images/Who-We-are-black-text_2_cef06314-64b2-430e-b5cc-2de5168be013.png",
+        "image_height": 50,
+        "show_scrim": false,
+        "scrim_lightness_background": 0,
+        "image_animation": "none",
+        "transparent_header": false,
+        "image_size": 30,
+        "image_vertical_position": "center",
+        "image_below_position": 100,
+        "image_horizontal_position": 50,
+        "show_secondary_scrim": false,
+        "scrim_lightness": 0,
+        "content_aligment": "left",
+        "vertical_position": 50,
+        "horizontal_position": 50,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "media_with_signup_V86rNP": {
+      "type": "media-with-signup",
+      "blocks": {
+        "heading_fJ3Cpc": {
+          "type": "heading",
+          "settings": {
+            "title": "Dew Stay In the Know",
+            "font_size": 100,
+            "font_type": "heading-font"
+          }
+        },
+        "text_ikNPy9": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Sign up for our newsletter & receive10% off. In addition receive insiderskin care & makeup tips.</p><p>And don't worry we are spam free!</p>",
+            "font_size": 100,
+            "font_type": "body-font"
+          }
+        },
+        "button_CJfp4h": {
+          "type": "button",
+          "settings": {
+            "button_label": "Subscribe",
+            "button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "heading_fJ3Cpc",
+        "text_ikNPy9",
+        "button_CJfp4h"
+      ],
+      "disabled": true,
+      "custom_css": [
+        "input#NewsletterForm--template--16492677398725__media_with_signup_V86rNP {background: white;}",
+        "span.field-wrapper__label-name {background: white;}",
+        "button.btn.btn--secondary {border: 1px solid black; color: black; width: 100%;}",
+        ".btn--secondary:after {border: none;}"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/Instagram_3.jpg",
+        "autoplay_video": true,
+        "image_ratio": "16-9",
+        "media_width": 780,
+        "vertical_text_align": "top",
+        "layout": "right",
+        "section_align": "center",
+        "overlap_text": false,
+        "image_animation": "none",
+        "background": "alt-background-2",
+        "frosted_glass": false,
+        "padding_top": 100,
+        "padding_bottom": 100
+      }
+    },
+    "media_with_text_63qHEC": {
+      "type": "media-with-text",
+      "blocks": {
+        "heading_gYeVL8": {
+          "type": "heading",
+          "settings": {
+            "title": "Dew Stay In the Know",
+            "font_size": 100,
+            "font_type": "heading-font"
+          }
+        },
+        "text_nDGLDa": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Sign up for our newsletter & receive10% off. In addition receive insiderskin care & makeup tips.</p><p>And don't worry we are spam free!</p>",
+            "font_size": 100,
+            "font_type": "body-font"
+          }
+        },
+        "button_fjXhRr": {
+          "type": "button",
+          "settings": {
+            "button_label": "subscribe",
+            "button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "heading_gYeVL8",
+        "text_nDGLDa",
+        "button_fjXhRr"
+      ],
+      "disabled": true,
+      "settings": {
+        "custom_class": "",
+        "image": "shopify://shop_images/newsletter_image_1.jpg",
+        "autoplay_video": true,
+        "image_ratio": "16-9",
+        "media_width": 780,
+        "vertical_text_align": "center",
+        "layout": "right",
+        "section_align": "center",
+        "overlap_text": false,
+        "image_animation": "none",
+        "background": "alt-background-2",
+        "frosted_glass": false,
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    },
+    "social_media_banner_a4EXFP": {
+      "type": "social-media-banner",
+      "blocks": {
+        "media_wMUi8a": {
+          "type": "media",
+          "settings": {
+            "image": "shopify://shop_images/Instagram_1.jpg",
+            "autoplay_video": true,
+            "image_link": ""
+          }
+        },
+        "media_gQzfrb": {
+          "type": "media",
+          "settings": {
+            "image": "shopify://shop_images/Instagram_2.jpg",
+            "autoplay_video": true,
+            "image_link": ""
+          }
+        },
+        "media_WmHrY6": {
+          "type": "media",
+          "settings": {
+            "image": "shopify://shop_images/Instagram_3.jpg",
+            "autoplay_video": true,
+            "image_link": ""
+          }
+        },
+        "media_cB3Va7": {
+          "type": "media",
+          "settings": {
+            "image": "shopify://shop_images/Instagram_4.jpg",
+            "autoplay_video": true,
+            "image_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "media_wMUi8a",
+        "media_gQzfrb",
+        "media_WmHrY6",
+        "media_cB3Va7"
+      ],
+      "disabled": true,
+      "settings": {
+        "show_scrim": true,
+        "scrim_lightness": 0,
+        "title": "@balaeyon",
+        "subtitle": "Follow us on Instagram",
+        "social_link": "social_instagram_link",
+        "font_size": 100,
+        "background": "background-modal",
+        "frosted_glass": true,
+        "padding_top": 44,
+        "padding_bottom": 44
+      }
+    },
+    "contact_form_XCQ8nB": {
+      "type": "contact-form",
+      "disabled": true,
+      "custom_css": [
+        ".btn--small {padding: 1.125rem 1.875rem; font-size: calc(var(--font-button-scale) * 0.875rem); line-height: 1; width: 100%;}",
+        "input,textarea,select,.disclosure__toggle {background-color: white;}",
+        ".field-wrapper__label-name {background-color: white;}",
+        "button {border: 1px solid rgb(var(--color-foreground));}",
+        ".contact-template__box {max-width: 600px;}",
+        "label {text-transform: capitalize;}",
+        ".contact-template__header p {color: #1d4746;}"
+      ],
+      "settings": {
+        "heading": "Contact Us",
+        "side_image": "shopify://shop_images/DewRevivePetite_1.png",
+        "subtitle": "Email Contact@Balaeyon.com",
+        "show_email": false,
+        "show_phone": false,
+        "show_address": false,
+        "custom_address": "",
+        "show_facebook": false,
+        "handle_facebook": "Find us on Facebook",
+        "show_instagram": false,
+        "handle_instagram": "Find us on Instagram",
+        "show_twitter": false,
+        "handle_twitter": "Find us on Twitter",
+        "operation": "",
+        "response_time": "",
+        "font_size": 100,
+        "background": "alt-background-2",
+        "padding_top": 44,
+        "padding_bottom": 44
+      }
+    },
+    "custom_liquid_6hwan6": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "settings": {
+        "custom_liquid": "<tolstoy-bubble\n      data-tags=\"{% for tag in product.tags -%}{{ tag }},{%- endfor %}\"\n      class=\"tolstoy-bubble\"\n      data-publish-id=\"bff6kxnjpvp44\" \n      data-product-id=\"{{ product.id }}\">\n    </tolstoy-bubble>",
+        "padding_top": 44,
+        "padding_bottom": 44
+      }
+    },
+    "1763136244d36b9c2e": {
+      "type": "apps",
+      "blocks": {
+        "tolstoy_shoppable_video_quiz_carousel_block_KB8hxk": {
+          "type": "shopify://apps/tolstoy-shoppable-video-quiz/blocks/carousel-block/06fa8282-42ff-403e-b67c-1936776aed11",
+          "settings": {
+            "publishId": "publishId"
+          }
+        }
+      },
+      "block_order": [
+        "tolstoy_shoppable_video_quiz_carousel_block_KB8hxk"
+      ],
+      "settings": {
+        "include_margins": true
+      }
+    },
+    "featured_product_eW3iPR": {
+      "type": "featured-product",
+      "blocks": {
+        "selling_features_iQ4wjb": {
+          "type": "selling_features",
+          "settings": {
+            "show_rating": false,
+            "font_size": 100
+          }
+        },
+        "text_RNUXch": {
+          "type": "text",
+          "settings": {
+            "show_vendor": false,
+            "vendor_link": "",
+            "short_description": "Product short description",
+            "font_size": 100
+          }
+        },
+        "title_4mB36T": {
+          "type": "title",
+          "settings": {
+            "font_size": 100
+          }
+        },
+        "price_PaWwa9": {
+          "type": "price",
+          "settings": {
+            "font_size": 100
+          }
+        },
+        "countdown_UcP3Xn": {
+          "type": "countdown",
+          "settings": {
+            "countdown_title": "Sales ends in:",
+            "font_size": 100,
+            "background": "alt-sale"
+          }
+        },
+        "variant_picker_BtBGHX": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "color_swatch_type": "none",
+            "color_swatch_shape": "circle",
+            "swatch_size": 36,
+            "font_size": 100
+          }
+        },
+        "buy_buttons_77rbBw": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_inventory_notification": true,
+            "quantity_threshold": 5,
+            "notification_message": "Free 60 day returns",
+            "show_dynamic_checkout": true,
+            "show_quantity_selector": true
+          }
+        }
+      },
+      "block_order": [
+        "selling_features_iQ4wjb",
+        "text_RNUXch",
+        "title_4mB36T",
+        "price_PaWwa9",
+        "countdown_UcP3Xn",
+        "variant_picker_BtBGHX",
+        "buy_buttons_77rbBw"
+      ],
+      "disabled": true,
+      "name": "t:sections.featured-product.presets.name",
+      "settings": {
+        "product": "",
+        "overlap_thumbnails": true,
+        "background": "background-modal",
+        "enable_image_zoom": true,
+        "padding_top": 44,
+        "padding_bottom": 44
+      }
+    },
+    "gives_back_AjzeN8": {
+      "type": "gives-back",
+      "blocks": {
+        "partner_logo_z8bBBz": {
+          "type": "partner_logo",
+          "settings": {
+            "logo_alt": "",
+            "logo_link": ""
+          }
+        },
+        "partner_logo_Md6hDG": {
+          "type": "partner_logo",
+          "settings": {
+            "logo_alt": "",
+            "logo_link": ""
+          }
+        },
+        "partner_logo_FXL7Tk": {
+          "type": "partner_logo",
+          "settings": {
+            "logo_alt": "",
+            "logo_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "partner_logo_z8bBBz",
+        "partner_logo_Md6hDG",
+        "partner_logo_FXL7Tk"
+      ],
+      "disabled": true,
+      "name": "Gives Back",
+      "settings": {
+        "custom_class": "bal-ribbon-section",
+        "container_max_width": 1200,
+        "section_padding_top": 60,
+        "section_padding_bottom": 60,
+        "section_padding_sides": 40,
+        "section_padding_top_mobile": 40,
+        "section_padding_bottom_mobile": 40,
+        "section_padding_sides_mobile": 20,
+        "background_color": "#e0f2f7",
+        "heading": "<p><strong>BALAEYON</strong> Gives Back</p>",
+        "heading_font_family": "'Open Sans', sans-serif",
+        "heading_font_size": 50,
+        "heading_font_size_mobile": 32,
+        "heading_font_size_tablet": 40,
+        "heading_font_weight": "400",
+        "heading_font_style": "normal",
+        "heading_color": "#000000",
+        "heading_alignment": "center",
+        "heading_spacing": 30,
+        "heading_spacing_mobile": 20,
+        "product_image": "shopify://shop_images/product-image.png",
+        "product_image_alt": "",
+        "product_image_link": "",
+        "product_image_max_height": 500,
+        "product_image_max_height_mobile": 350,
+        "product_images_gap": 20,
+        "product_images_gap_mobile": 15,
+        "image_width": 1,
+        "ribbon_alt": "",
+        "ribbon_link": "",
+        "ribbon_alt_1": "",
+        "ribbon_link_1": "",
+        "ribbon_alt_2": "",
+        "ribbon_link_2": "",
+        "ribbon_alt_3": "",
+        "ribbon_link_3": "",
+        "ribbon_max_width": 200,
+        "ribbon_max_width_mobile": 150,
+        "ribbons_spacing": 20,
+        "ribbons_spacing_mobile": 15,
+        "ribbons_margin_top": 20,
+        "ribbons_margin_top_mobile": 15,
+        "ribbons_alignment": "flex-start",
+        "subtitle": "Giving Back Is in Our DNA.",
+        "subtitle_font_family": "Arial, sans-serif",
+        "subtitle_font_size": 26,
+        "subtitle_font_size_mobile": 20,
+        "subtitle_font_size_tablet": 22,
+        "subtitle_font_weight": "400",
+        "subtitle_font_style": "normal",
+        "subtitle_color": "#000000",
+        "subtitle_alignment": "left",
+        "subtitle_spacing": 20,
+        "subtitle_spacing_mobile": 15,
+        "paragraph_1": "BALAEYON was born from founder RaeDawn's passion for self-care, inspired by her father's battle with cancer and the radiation burns he endured during treatment. From the very beginning, our hero product and our brand has carried a mission to support those impacted by cancer.",
+        "paragraph_2": "We are proud to give back to organizations making a difference, including Unite for HER, The University of Texas MD Anderson Cancer Center, and Painted Pink and we look forward to expanding our impact as we grow.",
+        "paragraph_font_family": "Arial, sans-serif",
+        "paragraph_font_size": 16,
+        "paragraph_font_size_mobile": 14,
+        "paragraph_font_size_tablet": 15,
+        "paragraph_font_weight": "400",
+        "paragraph_font_style": "normal",
+        "paragraph_color": "#000000",
+        "paragraph_alignment": "left",
+        "paragraph_line_height": 1.6,
+        "paragraph_spacing": 20,
+        "text_width": 1,
+        "content_gap": 60,
+        "content_gap_mobile": 40,
+        "content_gap_tablet": 50,
+        "content_alignment": "center",
+        "logo_max_width": 200,
+        "logo_max_width_mobile": 150,
+        "logos_spacing": 40,
+        "logos_spacing_mobile": 30,
+        "logos_spacing_top": 40,
+        "logos_margin_top": 20,
+        "logos_alignment": "center"
+      }
+    },
+    "logo_grid_MUVQjV": {
+      "type": "logo-grid",
+      "blocks": {
+        "logo_JftAGC": {
+          "type": "logo",
+          "settings": {}
+        },
+        "logo_H3KnKT": {
+          "type": "logo",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "logo_JftAGC",
+        "logo_H3KnKT"
+      ],
+      "disabled": true,
+      "name": "Logo Grid (2 Logos)",
+      "settings": {
+        "heading": "Featured In",
+        "background": "#ffffff"
+      }
+    },
+    "video_column_Wm7tHh": {
+      "type": "video-column",
+      "blocks": {
+        "column_6Y7Wt4": {
+          "type": "column",
+          "settings": {
+            "video": "shopify://files/videos/video-output-C3458056-5F70-4E00-91FE-283D08896661-1.MOV",
+            "video_embed": "",
+            "video_link": "",
+            "video-title": "How To Use Dew Revive",
+            "product": "balaeyon-petite"
+          }
+        },
+        "column_K7CVia": {
+          "type": "column",
+          "settings": {
+            "video": "shopify://files/videos/video-output-7EA9E405-B972-4B41-9D3D-72657D42EE3D-1.MOV",
+            "video_embed": "",
+            "video_link": "",
+            "video-title": "How To Use Petite",
+            "product": ""
+          }
+        },
+        "column_WacbbX": {
+          "type": "column",
+          "settings": {
+            "video": "shopify://files/videos/video-output-34D56544-03B8-4E1D-AB7B-5B5421C9C54C-1.MOV",
+            "video_embed": "",
+            "video_link": "",
+            "video-title": "How to Use Dew Away",
+            "product": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_6Y7Wt4",
+        "column_K7CVia",
+        "column_WacbbX"
+      ],
+      "name": "t:sections.video-column.presets.name",
+      "settings": {
+        "custom_class": "custom-faq",
+        "heading1": "Frequently Asked Questions",
+        "heading2": "Frequently Asked Questions",
+        "description": "",
+        "play_onload": true,
+        "social_handle": "",
+        "social_link": "social_instagram_link",
+        "font_size": 100,
+        "background": "main-background",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "17083579577db6486b": {
+      "type": "apps",
+      "blocks": {
+        "instafeed_app_block_x7jAyL": {
+          "type": "shopify://apps/instafeed/blocks/app-block/c447db20-095d-4a10-9725-b5977662c9d5",
+          "settings": {
+            "title": "Follow us on Instagram",
+            "title_color": "",
+            "title_size_v2": 0,
+            "alignment": "center",
+            "instafeed_margin_top": 0,
+            "instafeed_margin_bottom": 0,
+            "instafeed_margin_sides": 0,
+            "show_instagram_link": false,
+            "link_alignment": "left",
+            "link_color": "#000000",
+            "background_color": "",
+            "feed_id": "",
+            "html_area": ""
+          }
+        }
+      },
+      "block_order": [
+        "instafeed_app_block_x7jAyL"
+      ],
+      "settings": {
+        "include_margins": false
+      }
+    },
+    "collapsible_content_PmTBYq": {
+      "type": "collapsible-content",
+      "blocks": {
+        "collapsible_row_W7RWMn": {
+          "type": "collapsible_row",
+          "settings": {
+            "row_icon": "none",
+            "title": "Question Who Can Use Dew Revive?",
+            "row_content": "<p>Dew Revive is dermatologist tested. Made for sensitive, normal, and combo skin. </p><p>Women, men, and children will benefit from Dew Revive because it's all natural, soothes, and locks in moisture.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_C33Nww": {
+          "type": "collapsible_row",
+          "settings": {
+            "row_icon": "none",
+            "title": "What is Dew Away?",
+            "row_content": "<p>An all natural makeup remover gel. No water is required with this cleanser. </p><p>Simply massage into dry skin and gently wipe away all traces of makeup with a cloth or rag.</p><p>Watermelon, blueberry, and mango seed oils cleanse the skin while helping to maintain the moisture in skin.</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "collapsible_row_W7RWMn",
+        "collapsible_row_C33Nww"
+      ],
+      "disabled": true,
+      "name": "t:sections.collapsible_content.presets.name",
+      "settings": {
+        "show_information": false,
+        "title": "",
+        "description": "<p>Use this text to share more information about your store.</p>",
+        "email_label": "Email",
+        "email": "support@archercommerce.com",
+        "phone_label": "Phone",
+        "phone": "(212) 555-1000",
+        "hours_label": "Average response time",
+        "hours": "2 hours",
+        "font_size": 100,
+        "background": "alt-background-2",
+        "padding_top": 44,
+        "padding_bottom": 44
+      }
+    }
+  },
+  "order": [
+    "video_hero_banner_dwBDUC",
+    "hero_video_wxWF7N",
+    "featured_products_hAKd7G",
+    "logo_banner",
+    "shop_the_look_bmVix9",
+    "large_media_with_text_box_gcn87N",
+    "multicolor_cards_PhbPgE",
+    "featured_product_KkzEqw",
+    "customer-reviews",
+    "solo_image_YN9Beb",
+    "hero_image_eDpAdx",
+    "media_with_signup_V86rNP",
+    "media_with_text_63qHEC",
+    "social_media_banner_a4EXFP",
+    "contact_form_XCQ8nB",
+    "custom_liquid_6hwan6",
+    "1763136244d36b9c2e",
+    "featured_product_eW3iPR",
+    "gives_back_AjzeN8",
+    "logo_grid_MUVQjV",
+    "video_column_Wm7tHh",
+    "17083579577db6486b",
+    "collapsible_content_PmTBYq"
+  ]
+}

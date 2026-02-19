@@ -1,0 +1,470 @@
+{% comment %}
+  Simple Skin Match Quiz
+  Basic quiz with 4 questions that recommends a product
+{% endcomment %}
+
+{% layout 'theme' %}
+
+{%- liquid
+  assign product_dew_revive = all_products['dew-revive']
+  assign product_glow_essence = all_products['glow-essence']
+  assign product_soothe_serum = all_products['soothe-serum']
+-%}
+
+<!DOCTYPE html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  {% comment %} <title>Skin Match Quiz | {{ shop.name }}</title> {% endcomment %}
+  {{ content_for_header }}
+
+  <style>
+    /* --- Styles as before --- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        Arial, sans-serif;
+      background: #faf8f5;
+      padding: 40px 20px;
+      min-height: 100vh;
+    }
+
+    .quiz-wrapper {
+      max-width: 600px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 16px;
+      padding: 40px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
+    }
+
+    .progress {
+      text-align: center;
+      margin-bottom: 40px;
+      color: #8b8b8b;
+      font-size: 14px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 4px;
+      background: #e8e8e8;
+      border-radius: 2px;
+      margin-top: 10px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: #d4a574;
+      transition: width 0.3s;
+      width: 25%;
+    }
+
+    .question-box {
+      display: none;
+    }
+
+    .question-box.active {
+      display: block;
+    }
+
+    .question {
+      font-size: 28px;
+      font-weight: 600;
+      color: #1a1a1a;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .options {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .option {
+      background: white;
+      border: 2px solid #e8e8e8;
+      border-radius: 12px;
+      padding: 20px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: left;
+      width: 100%;
+    }
+
+    .option:hover {
+      border-color: #d4a574;
+    }
+
+    .option.selected {
+      background: #f5e6d3;
+      border-color: #d4a574;
+      color: #8b7355;
+    }
+
+    .next-btn {
+      width: 100%;
+      padding: 16px;
+      background: #d4a574;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .next-btn:hover:not(.disabled) {
+      background: #c49564;
+    }
+
+    .next-btn.disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .results-box {
+      display: none;
+      text-align: center;
+    }
+
+    .results-box.active {
+      display: block;
+    }
+
+    .results-title {
+      font-size: 32px;
+      font-weight: 600;
+      color: #1a1a1a;
+      margin-bottom: 20px;
+    }
+
+    .results-text {
+      font-size: 18px;
+      color: #666;
+      margin-bottom: 30px;
+    }
+
+    .product-card {
+      background: #faf8f5;
+      border-radius: 12px;
+      padding: 30px;
+    }
+
+    .product-img {
+      width: 200px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+
+    .product-name {
+      font-size: 24px;
+      font-weight: 600;
+      color: #1a1a1a;
+      margin-bottom: 10px;
+    }
+
+    .product-price {
+      font-size: 20px;
+      color: #d4a574;
+      margin-bottom: 20px;
+    }
+
+    .product-btn {
+      display: inline-block;
+      padding: 14px 40px;
+      background: #d4a574;
+      color: white;
+      text-decoration: none;
+      border-radius: 12px;
+      font-weight: 600;
+    }
+
+    .product-btn:hover {
+      background: #c49564;
+    }
+
+    @media (max-width: 767px) {
+      .quiz-wrapper {
+        padding: 30px 20px;
+      }
+      .question {
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="quiz-wrapper">
+    <div class="progress">
+      <span id="progress-text">Question 1 of 4</span>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-bar"></div>
+      </div>
+    </div>
+
+    <!-- Question 1 -->
+    <div class="question-box active" id="q1">
+      <h2 class="question">How often do you travel?</h2>
+      <div class="options">
+        <button type="button" class="option" data-answer="rarely">Rarely</button>
+        <button type="button" class="option" data-answer="monthly">Monthly</button>
+        <button type="button" class="option" data-answer="weekly">Weekly</button>
+        <button type="button" class="option" data-answer="constantly">Constantly</button>
+      </div>
+      <button type="button" class="next-btn disabled" id="btn1" disabled>Next</button>
+    </div>
+
+    <!-- Question 2 -->
+    <div class="question-box" id="q2">
+      <h2 class="question">What is your primary skin concern?</h2>
+      <div class="options">
+        <button type="button" class="option" data-answer="dehydration">Dehydration</button>
+        <button type="button" class="option" data-answer="sensitivity">Sensitivity</button>
+        <button type="button" class="option" data-answer="redness">Redness</button>
+        <button type="button" class="option" data-answer="post-treatment">Post-treatment care</button>
+      </div>
+      <button type="button" class="next-btn disabled" id="btn2" disabled>Next</button>
+    </div>
+
+    <!-- Question 3 -->
+    <div class="question-box" id="q3">
+      <h2 class="question">How would you describe your skin type?</h2>
+      <div class="options">
+        <button type="button" class="option" data-answer="dry">Dry</button>
+        <button type="button" class="option" data-answer="combination">Combination</button>
+        <button type="button" class="option" data-answer="oily">Oily</button>
+        <button type="button" class="option" data-answer="sensitive">Sensitive</button>
+      </div>
+      <button type="button" class="next-btn disabled" id="btn3" disabled>Next</button>
+    </div>
+
+    <!-- Question 4 -->
+    <div class="question-box" id="q4">
+      <h2 class="question">What texture do you prefer?</h2>
+      <div class="options">
+        <button type="button" class="option" data-answer="lightweight">Lightweight</button>
+        <button type="button" class="option" data-answer="rich">Rich &amp; nourishing</button>
+      </div>
+      <button type="button" class="next-btn disabled" id="btn4" disabled>See Results</button>
+    </div>
+
+    <!-- Results -->
+    <div class="results-box" id="results">
+      <h2 class="results-title">Your Perfect Match</h2>
+      <p class="results-text" id="result-text">Based on your answers, we recommend:</p>
+      <div class="product-card">
+        <img
+          class="product-img"
+          id="result-img"
+          src=""
+          alt="Product image"
+          style="display: none"
+        />
+        <h3 class="product-name" id="result-name"></h3>
+        <div class="product-price" id="result-price"></div>
+        <a href="#" class="product-btn" id="result-link">View Product</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var step = 1;
+      var answers = {};
+
+      // Products data from Liquid
+      var products = {};
+      {% if product_dew_revive and product_dew_revive.id %}
+      products["dew-revive"] = {
+        title: {{ product_dew_revive.title | json }},
+        price: {{ product_dew_revive.price | money | json }},
+        image: {% if product_dew_revive.featured_image %}{{ product_dew_revive.featured_image | image_url: width: 400 | json }}{% else %}""{% endif %},
+        url: {{ product_dew_revive.url | json }},
+      };
+      {% endif %}
+      {% if product_glow_essence and product_glow_essence.id %}
+      products["glow-essence"] = {
+        title: {{ product_glow_essence.title | json }},
+        price: {{ product_glow_essence.price | money | json }},
+        image: {% if product_glow_essence.featured_image %}{{ product_glow_essence.featured_image | image_url: width: 400 | json }}{% else %}""{% endif %},
+        url: {{ product_glow_essence.url | json }},
+      };
+      {% endif %}
+      {% if product_soothe_serum and product_soothe_serum.id %}
+      products["soothe-serum"] = {
+        title: {{ product_soothe_serum.title | json }},
+        price: {{ product_soothe_serum.price | money | json }},
+        image: {% if product_soothe_serum.featured_image %}{{ product_soothe_serum.featured_image | image_url: width: 400 | json }}{% else %}""{% endif %},
+        url: {{ product_soothe_serum.url | json }},
+      };
+      {% endif %}
+
+      // Update progress bar and text
+      function updateProgress() {
+        var percent = (step / 4) * 100;
+        var progressBar = document.getElementById("progress-bar");
+        var progressText = document.getElementById("progress-text");
+        if (progressBar && progressText) {
+          progressBar.style.width = percent + "%";
+          progressText.textContent = "Question " + step + " of 4";
+        }
+      }
+
+      // Enable next button for question
+      function enableButton(questionNum) {
+        var btn = document.getElementById("btn" + questionNum);
+        if (btn) {
+          btn.classList.remove("disabled");
+          btn.disabled = false; // remove disabled attribute
+        }
+      }
+
+      // Disable next button for question
+      function disableButton(questionNum) {
+        var btn = document.getElementById("btn" + questionNum);
+        if (btn) {
+          btn.classList.add("disabled");
+          btn.disabled = true; // add disabled attribute
+        }
+      }
+
+      // Select an option and enable next button
+      function selectOption(option, questionNum) {
+        var questionBox = option.closest(".question-box");
+        if (!questionBox) return;
+        questionBox.querySelectorAll(".option").forEach(function (opt) {
+          opt.classList.remove("selected");
+        });
+        option.classList.add("selected");
+        answers[questionNum] = option.getAttribute("data-answer");
+        enableButton(questionNum);
+        console.log("Option clicked for Q" + questionNum + ":", answers[questionNum]);
+      }
+
+      // Initialize: disable all next buttons
+      [1, 2, 3, 4].forEach(disableButton);
+
+      // Add click listeners on options
+      document.querySelectorAll(".option").forEach(function (option) {
+        option.addEventListener("click", function () {
+          var questionBox = this.closest(".question-box");
+          if (!questionBox) return;
+          var questionNum = parseInt(questionBox.id.replace("q", ""), 10);
+          selectOption(this, questionNum);
+        });
+      });
+
+      // Next button click handlers
+      document.getElementById("btn1").addEventListener("click", function () {
+        if (answers[1]) {
+          document.getElementById("q1").classList.remove("active");
+          document.getElementById("q2").classList.add("active");
+          step = 2;
+          updateProgress();
+          disableButton(2);
+        }
+      });
+
+      document.getElementById("btn2").addEventListener("click", function () {
+        if (answers[2]) {
+          document.getElementById("q2").classList.remove("active");
+          document.getElementById("q3").classList.add("active");
+          step = 3;
+          updateProgress();
+          disableButton(3);
+        }
+      });
+
+      document.getElementById("btn3").addEventListener("click", function () {
+        if (answers[3]) {
+          document.getElementById("q3").classList.remove("active");
+          document.getElementById("q4").classList.add("active");
+          step = 4;
+          updateProgress();
+          disableButton(4);
+        }
+      });
+
+      document.getElementById("btn4").addEventListener("click", function () {
+        if (answers[4]) {
+          showResults();
+        }
+      });
+
+      // Show result and recommended product
+      function showResults() {
+        document.querySelectorAll(".question-box").forEach(function (box) {
+          box.classList.remove("active");
+        });
+        var resultsBox = document.getElementById("results");
+        if (resultsBox) resultsBox.classList.add("active");
+
+        // Simple product recommendation logic
+        var productHandle = "dew-revive";
+
+        if (answers[1] === "constantly" || answers[1] === "weekly") {
+          if (answers[2] === "dehydration") {
+            productHandle = "dew-revive";
+          } else if (
+            ["sensitivity", "redness", "post-treatment"].includes(answers[2])
+          ) {
+            productHandle = "soothe-serum";
+          } else {
+            productHandle = "glow-essence";
+          }
+        } else if (["combination", "oily"].includes(answers[3])) {
+          productHandle = "glow-essence";
+        } else if (
+          ["sensitivity", "redness", "post-treatment"].includes(answers[2])
+        ) {
+          productHandle = "soothe-serum";
+        } else if (answers[2] === "dehydration") {
+          productHandle = "dew-revive";
+        }
+
+        var product = products[productHandle] || {
+          title: "Dew Revive",
+          price: "$0.00",
+          url: "/products/dew-revive",
+          image: "",
+        };
+
+        var resultName = document.getElementById("result-name");
+        var resultPrice = document.getElementById("result-price");
+        var resultLink = document.getElementById("result-link");
+        var resultImg = document.getElementById("result-img");
+
+        if (resultName) resultName.textContent = product.title;
+        if (resultPrice) resultPrice.textContent = product.price;
+        if (resultLink) resultLink.href = product.url;
+
+        if (resultImg) {
+          if (product.image) {
+            resultImg.src = product.image;
+            resultImg.style.display = "block";
+            resultImg.alt = product.title;
+          } else {
+            resultImg.style.display = "none";
+          }
+        }
+      }
+
+      updateProgress();
+    });
+  </script>
+</body>
+</html>

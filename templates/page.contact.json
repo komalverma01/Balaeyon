@@ -1,0 +1,39 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "form": {
+      "type": "contact-form",
+      "settings": {
+        "heading": "Can’t find what you need?",
+        "subtitle": "Contact our Customer Service Team",
+        "show_email": true,
+        "show_phone": false,
+        "show_address": false,
+        "custom_address": "",
+        "show_facebook": true,
+        "handle_facebook": "Find us on Facebook",
+        "show_instagram": true,
+        "handle_instagram": "Find us on Instagram",
+        "show_twitter": false,
+        "handle_twitter": "",
+        "operation": "",
+        "response_time": "We will reply within 1 business day.",
+        "font_size": 100,
+        "background": "background-modal",
+        "padding_top": 44,
+        "padding_bottom": 44
+      }
+    }
+  },
+  "order": [
+    "form"
+  ]
+}

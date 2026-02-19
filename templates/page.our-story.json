@@ -1,0 +1,373 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero_image_xFNKKp": {
+      "type": "hero-image",
+      "blocks": {
+        "heading_wYqAt7": {
+          "type": "heading",
+          "disabled": true,
+          "settings": {
+            "heading": "Our Story",
+            "subheading": "",
+            "font_size": 100,
+            "font_color": "#ffffff"
+          }
+        }
+      },
+      "block_order": [
+        "heading_wYqAt7"
+      ],
+      "settings": {
+        "background_image": "none",
+        "custom_background_image": "shopify://shop_images/model_pic_new2_1.webp",
+        "image_height": 13,
+        "show_scrim": false,
+        "scrim_lightness_background": 0,
+        "image_animation": "none",
+        "transparent_header": false,
+        "image_size": 50,
+        "image_vertical_position": "center",
+        "image_below_position": 5,
+        "image_horizontal_position": 100,
+        "show_secondary_scrim": false,
+        "scrim_lightness": 0,
+        "content_aligment": "left",
+        "vertical_position": 100,
+        "horizontal_position": 0,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "rich_text_q8pAab": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_zK6mKG": {
+          "type": "heading",
+          "settings": {
+            "heading": "<h1><strong>Our Story</strong></h1>",
+            "font_size": 100,
+            "font_type": "heading-font"
+          }
+        }
+      },
+      "block_order": [
+        "heading_zK6mKG"
+      ],
+      "custom_css": [
+        ".rich-text-section {padding: 2.75rem 0 0 0;}"
+      ],
+      "settings": {
+        "custom_class": "cst-storay-page",
+        "text_align": "center",
+        "background": "main-background",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "content_height": 100,
+        "background": "background-modal",
+        "parallax": false,
+        "show_scrim": true,
+        "scrim_lightness": 0
+      }
+    },
+    "collage_nfw4q6": {
+      "type": "collage",
+      "blocks": {
+        "media_3WwGjh": {
+          "type": "media",
+          "settings": {
+            "image": "shopify://shop_images/Our_Story_Collection_3_1.jpg",
+            "autoplay_video": true,
+            "link": ""
+          }
+        },
+        "media_dVdJmV": {
+          "type": "media",
+          "settings": {
+            "image": "shopify://shop_images/Our_Story_Collection_4.jpg",
+            "autoplay_video": true,
+            "link": ""
+          }
+        },
+        "media_efJYPn": {
+          "type": "media",
+          "settings": {
+            "image": "shopify://shop_images/Our_Story_Collection_2.jpg",
+            "autoplay_video": true,
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "media_3WwGjh",
+        "media_dVdJmV",
+        "media_efJYPn"
+      ],
+      "settings": {
+        "custom_class": "cst-story-page-sec-2",
+        "title": "",
+        "text": "Balaeyon is redefining luxury wellness with travel-friendly self-care solutions. More than just skincare, we are a movement—expanding into all things wellness to support the modern lifestyle. Woman-owned, Black-owned, and built for balance, Balaeyon delivers effortless luxury wherever life takes you.\n\nAs a brand featured on Oprah’s Favorite Things in both 2023 and 2024, we are setting the standard for self-care on the go.",
+        "button_label": "",
+        "button_link": "",
+        "font_size": 100,
+        "color_text": "primary-text-1",
+        "layout": "right",
+        "padding_top": 0,
+        "padding_bottom": 44
+      }
+    },
+    "media_with_text_p387Ux": {
+      "type": "media-with-text",
+      "blocks": {
+        "text_GnH38d": {
+          "type": "text",
+          "settings": {
+            "text": "",
+            "font_size": 88,
+            "font_type": "body-font"
+          }
+        },
+        "button_DhGJ4c": {
+          "type": "button",
+          "disabled": true,
+          "settings": {
+            "button_label": "",
+            "button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "text_GnH38d",
+        "button_DhGJ4c"
+      ],
+      "disabled": true,
+      "settings": {
+        "custom_class": "",
+        "image": "shopify://shop_images/Our_Story_Collection.png",
+        "autoplay_video": true,
+        "image_ratio": "square",
+        "media_width": 650,
+        "vertical_text_align": "top",
+        "layout": "right",
+        "section_align": "right",
+        "overlap_text": false,
+        "image_animation": "none",
+        "background": "background-modal",
+        "frosted_glass": false,
+        "padding_top": 44,
+        "padding_bottom": 44
+      }
+    },
+    "media_with_text_ALMAFt": {
+      "type": "media-with-text",
+      "blocks": {
+        "text_WNa9U7": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Balaeyon was created at the intersection of my personal experiences and my professional journey. As a celebrity makeup artist for over 17 years, I’ve spent my life on the go — backstage, on set, and traveling constantly. I saw firsthand that many of my clients needed travel-friendly, effective, multipurpose products that didn’t compromise on luxury or skin health.</p><p>But the deeper roots of Balaeyon come from home. I grew up watching my mother care for our family with natural remedies, and I witnessed my father endure the painful effects of radiation burns during cancer treatment. Those moments taught me that skincare is more than beauty — it’s relief, healing, confidence, and dignity.</p><p>I created Balaeyon to merge beauty and functionality in a way that serves everyone. Our products are designed for women and men getting ready for their day, children building healthy skin habits, and anyone managing chronic skin conditions who deserves soothing solutions that don’t look clinical or medicinal. Balaeyon products are meant to be used proudly — in a purse, a carry-on, a gym bag, or right at home.</p><p>Balaeyon stands for balance: between self and schedule, luxury and practicality, simplicity and results. We formulate clean, multipurpose products using natural, effective ingredients because real self-care should feel grounded, not performative — and always within reach.</p>",
+            "font_size": 88,
+            "font_type": "body-font"
+          }
+        },
+        "media_i6fdnY": {
+          "type": "media",
+          "settings": {
+            "media-image": "shopify://shop_images/Group_221_3e9efb6e-cf72-468f-9aa0-592297d356e8.png"
+          }
+        }
+      },
+      "block_order": [
+        "text_WNa9U7",
+        "media_i6fdnY"
+      ],
+      "custom_css": [
+        ".media-text-image-block {text-align: end;}",
+        ".media-text-image-block img {width: 50%;}"
+      ],
+      "settings": {
+        "custom_class": "cst-story-page-sec-3",
+        "image": "shopify://shop_images/Founder_headshot_1_1.webp",
+        "autoplay_video": true,
+        "image_ratio": "square",
+        "media_width": 640,
+        "vertical_text_align": "top",
+        "layout": "left",
+        "section_align": "center",
+        "overlap_text": false,
+        "image_animation": "none",
+        "background": "background-modal",
+        "frosted_glass": false,
+        "padding_top": 43,
+        "padding_bottom": 44
+      }
+    },
+    "media_with_text_67yipt": {
+      "type": "media-with-text",
+      "blocks": {
+        "heading_bmWCLB": {
+          "type": "heading",
+          "settings": {
+            "title": "Balaeyon Gives Back",
+            "font_size": 83,
+            "font_type": "heading-font"
+          }
+        },
+        "text_XdgR4i": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>Giving Back Is in Our DNA</strong><br/>Balaeyon was born from founder RaeDawn’s passion for self-care, inspired by her father’s battle with cancer and the radiation burns he endured during treatment. From the very beginning, our hero product—and our brand—has carried a mission to support those impacted by cancer.</p><p>We are proud to give back to organizations making a difference, including <strong>Unite for HER, The University of Texas MD Anderson Cancer Center, and Painted Pink</strong>—and we look forward to expanding our impact as we grow.</p>",
+            "font_size": 90,
+            "font_type": "body-font"
+          }
+        },
+        "button_QCczM8": {
+          "type": "button",
+          "disabled": true,
+          "settings": {
+            "button_label": "drop off locations",
+            "button_link": "https://www.terracycle.com/en-US/brigades/nordstrom#@40.8487336:-74.119537zoom:14"
+          }
+        }
+      },
+      "block_order": [
+        "heading_bmWCLB",
+        "text_XdgR4i",
+        "button_QCczM8"
+      ],
+      "disabled": true,
+      "custom_css": [
+        "a.btn.btn--secondary {border: 1px solid #5f6161; color: #5f6161;}",
+        ".btn--secondary:after {border: none;}"
+      ],
+      "settings": {
+        "custom_class": "cst-story-page-sec-4",
+        "image": "shopify://shop_images/Balaeyon_Give_Back.png",
+        "autoplay_video": true,
+        "image_ratio": "square",
+        "media_width": 780,
+        "vertical_text_align": "top",
+        "layout": "left",
+        "section_align": "left",
+        "overlap_text": false,
+        "image_animation": "none",
+        "background": "alt-background-2",
+        "frosted_glass": false,
+        "padding_top": 44,
+        "padding_bottom": 44
+      }
+    },
+    "checklist_mUr8rw": {
+      "type": "checklist",
+      "blocks": {
+        "line_text_6cR4mx": {
+          "type": "line_text",
+          "settings": {
+            "icon": "check",
+            "text": "Made In USA"
+          }
+        },
+        "line_text_VG6yNa": {
+          "type": "line_text",
+          "settings": {
+            "icon": "check",
+            "text": "Cruelty Free"
+          }
+        },
+        "line_text_CA3mjG": {
+          "type": "line_text",
+          "settings": {
+            "icon": "check",
+            "text": "Fragrance Free"
+          }
+        },
+        "line_text_pKWg6c": {
+          "type": "line_text",
+          "settings": {
+            "icon": "check",
+            "text": "Safe For Sensitive Skin"
+          }
+        },
+        "line_text_Yxt3RM": {
+          "type": "line_text",
+          "disabled": true,
+          "settings": {
+            "icon": "check",
+            "text": "Gluten Free"
+          }
+        },
+        "line_text_A3LeXr": {
+          "type": "line_text",
+          "disabled": true,
+          "settings": {
+            "icon": "check",
+            "text": "Female Owned"
+          }
+        },
+        "line_text_hrMXan": {
+          "type": "line_text",
+          "disabled": true,
+          "settings": {
+            "icon": "check",
+            "text": "Black Owned"
+          }
+        },
+        "line_text_LycdnG": {
+          "type": "line_text",
+          "disabled": true,
+          "settings": {
+            "icon": "check",
+            "text": "Dermatologist Tested"
+          }
+        }
+      },
+      "block_order": [
+        "line_text_6cR4mx",
+        "line_text_VG6yNa",
+        "line_text_CA3mjG",
+        "line_text_pKWg6c",
+        "line_text_Yxt3RM",
+        "line_text_A3LeXr",
+        "line_text_hrMXan",
+        "line_text_LycdnG"
+      ],
+      "settings": {
+        "custom_class": "cst-story-page-sec-5",
+        "image": "shopify://shop_images/about_image.jpg",
+        "show_scrim": false,
+        "scrim_lightness": 0,
+        "icon": "none",
+        "text": "",
+        "link": "",
+        "font_size": 85,
+        "font_type": "heading-font",
+        "background": "alt-background-2",
+        "margin_top": 44,
+        "margin_bottom": 44
+      }
+    }
+  },
+  "order": [
+    "hero_image_xFNKKp",
+    "rich_text_q8pAab",
+    "main",
+    "collage_nfw4q6",
+    "media_with_text_p387Ux",
+    "media_with_text_ALMAFt",
+    "media_with_text_67yipt",
+    "checklist_mUr8rw"
+  ]
+}

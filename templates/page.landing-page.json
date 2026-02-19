@@ -1,0 +1,270 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "content_height": 100,
+        "background": "alt-background",
+        "banner_image": "shopify://shop_images/Balaeyon-14_9.jpg",
+        "parallax": false,
+        "show_scrim": true,
+        "scrim_lightness": 0
+      }
+    },
+    "collage_Letxnb": {
+      "type": "collage",
+      "blocks": {
+        "media_ceXWp6": {
+          "type": "media",
+          "settings": {
+            "autoplay_video": true,
+            "link": ""
+          }
+        },
+        "media_KKEm3r": {
+          "type": "media",
+          "settings": {
+            "autoplay_video": true,
+            "link": ""
+          }
+        },
+        "media_HTwmRV": {
+          "type": "media",
+          "settings": {
+            "autoplay_video": true,
+            "link": ""
+          }
+        },
+        "media_JHYfUp": {
+          "type": "media",
+          "settings": {
+            "autoplay_video": true,
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "media_ceXWp6",
+        "media_KKEm3r",
+        "media_HTwmRV",
+        "media_JHYfUp"
+      ],
+      "disabled": true,
+      "settings": {
+        "title": "Collage title",
+        "text": "Add description text to provide more info to your customers.",
+        "button_label": "Optional Button",
+        "button_link": "",
+        "font_size": 100,
+        "color_text": "primary-text-1",
+        "layout": "left",
+        "padding_top": 44,
+        "padding_bottom": 44
+      }
+    },
+    "media_with_text_yzKyKT": {
+      "type": "media-with-text",
+      "blocks": {
+        "heading_iXbFX6": {
+          "type": "heading",
+          "settings": {
+            "title": "Image with text",
+            "font_size": 100,
+            "font_type": "heading-font"
+          }
+        },
+        "text_Qzgf7C": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Pair large text with an image to give focus to your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.</p>",
+            "font_size": 100,
+            "font_type": "body-font"
+          }
+        },
+        "button_JTaxwN": {
+          "type": "button",
+          "settings": {
+            "button_label": "",
+            "button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "heading_iXbFX6",
+        "text_Qzgf7C",
+        "button_JTaxwN"
+      ],
+      "disabled": true,
+      "settings": {
+        "autoplay_video": true,
+        "image_ratio": "16-9",
+        "media_width": 780,
+        "vertical_text_align": "top",
+        "layout": "left",
+        "section_align": "center",
+        "overlap_text": true,
+        "image_animation": "none",
+        "background": "background-modal",
+        "frosted_glass": false,
+        "padding_top": 44,
+        "padding_bottom": 44
+      }
+    },
+    "large_media_with_text_box_cnwP4A": {
+      "type": "large-media-with-text-box",
+      "blocks": {
+        "heading_39QFgg": {
+          "type": "heading",
+          "settings": {
+            "title": "Large Image with text box",
+            "font_size": 100
+          }
+        },
+        "text_GYhUya": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Pair text with a full-width image to give more information about your brand or to describe and showcase an important detail of your products.</p>",
+            "font_size": 100
+          }
+        },
+        "button_bDgPd7": {
+          "type": "button",
+          "settings": {
+            "button_label": "Optional button",
+            "button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "heading_39QFgg",
+        "text_GYhUya",
+        "button_bDgPd7"
+      ],
+      "disabled": true,
+      "settings": {
+        "autoplay_video": true,
+        "full_width": true,
+        "text_position": "top-left",
+        "container_width": 375,
+        "container_height": 20,
+        "inner_spacing": 40,
+        "vertical_position": 0,
+        "horizontal_position": 100,
+        "background": "background-modal",
+        "frosted_glass": false,
+        "padding_top": 44,
+        "padding_bottom": 44
+      }
+    },
+    "checklist_8Rbgr7": {
+      "type": "checklist",
+      "blocks": {
+        "line_text_j64rXJ": {
+          "type": "line_text",
+          "settings": {
+            "icon": "chevron-right",
+            "text": "No toxic dyes or inks"
+          }
+        },
+        "line_text_cVENaV": {
+          "type": "line_text",
+          "settings": {
+            "icon": "chevron-right",
+            "text": "Organic fibers"
+          }
+        },
+        "line_text_3UDgy9": {
+          "type": "line_text",
+          "settings": {
+            "icon": "chevron-right",
+            "text": "No BPAs"
+          }
+        },
+        "line_text_6G3xfB": {
+          "type": "line_text",
+          "settings": {
+            "icon": "chevron-right",
+            "text": "No harsh chemicals"
+          }
+        }
+      },
+      "block_order": [
+        "line_text_j64rXJ",
+        "line_text_cVENaV",
+        "line_text_3UDgy9",
+        "line_text_6G3xfB"
+      ],
+      "disabled": true,
+      "settings": {
+        "show_scrim": false,
+        "scrim_lightness": 0,
+        "icon": "shield-check",
+        "text": "",
+        "link": "",
+        "font_size": 85,
+        "font_type": "heading-font",
+        "background": "background-modal",
+        "margin_top": 44,
+        "margin_bottom": 44
+      }
+    },
+    "rich_text_L6XiiG": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_nnaVHb": {
+          "type": "heading",
+          "settings": {
+            "heading": "<h1>Talk about your brand</h1>",
+            "font_size": 100,
+            "font_type": "heading-font"
+          }
+        },
+        "text_xHka3q": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Use this text to share information about your brand with your customers. Describe a product, share announcements, or welcome customers to your store.</p>",
+            "font_size": 100,
+            "font_type": "body-font"
+          }
+        },
+        "button_DLwJ9c": {
+          "type": "button",
+          "settings": {
+            "button_label": "Optional button",
+            "button_link": "",
+            "button_style": "ghost"
+          }
+        }
+      },
+      "block_order": [
+        "heading_nnaVHb",
+        "text_xHka3q",
+        "button_DLwJ9c"
+      ],
+      "disabled": true,
+      "settings": {
+        "text_align": "left",
+        "background": "main-background",
+        "padding_top": 44,
+        "padding_bottom": 44
+      }
+    }
+  },
+  "order": [
+    "main",
+    "collage_Letxnb",
+    "media_with_text_yzKyKT",
+    "large_media_with_text_box_cnwP4A",
+    "checklist_8Rbgr7",
+    "rich_text_L6XiiG"
+  ]
+}

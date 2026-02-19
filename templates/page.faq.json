@@ -1,0 +1,176 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "rich_text_GJfemz": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_8pUmbL": {
+          "type": "heading",
+          "settings": {
+            "heading": "<p>Frequently Asked Questions About Dew Revive</p>",
+            "font_size": 96,
+            "font_type": "heading-font"
+          }
+        }
+      },
+      "block_order": [
+        "heading_8pUmbL"
+      ],
+      "disabled": true,
+      "settings": {
+        "custom_class": "",
+        "text_align": "center",
+        "background": "main-background",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "faq-header": {
+      "type": "faq-header",
+      "disabled": true,
+      "settings": {
+        "subtitle": "Have questions? We have answers."
+      }
+    },
+    "video_column_zNzmHW": {
+      "type": "video-column",
+      "blocks": {
+        "column_4QCiiA": {
+          "type": "column",
+          "settings": {
+            "video": "shopify://files/videos/video-output-C3458056-5F70-4E00-91FE-283D08896661-1.MOV",
+            "video_embed": "",
+            "video_link": "",
+            "video-title": "How to use Dew Revive"
+          }
+        },
+        "column_NahVK7": {
+          "type": "column",
+          "settings": {
+            "video": "shopify://files/videos/video-output-7EA9E405-B972-4B41-9D3D-72657D42EE3D-1.MOV",
+            "video_embed": "",
+            "video_link": "",
+            "video-title": "How To Use Petite Dew Revive"
+          }
+        },
+        "column_Lkpcad": {
+          "type": "column",
+          "settings": {
+            "video": "shopify://files/videos/video-output-34D56544-03B8-4E1D-AB7B-5B5421C9C54C-1.MOV",
+            "video_embed": "",
+            "video_link": "",
+            "video-title": "How To Use Dew Away"
+          }
+        }
+      },
+      "block_order": [
+        "column_4QCiiA",
+        "column_NahVK7",
+        "column_Lkpcad"
+      ],
+      "custom_css": [
+        "p.video-title {font-family: var(--font-heading-family);}"
+      ],
+      "settings": {
+        "custom_class": "customfaq",
+        "heading1": "Frequently Asked Questions",
+        "heading2": "Frequently Asked Questions",
+        "description": "",
+        "play_onload": false,
+        "social_handle": "",
+        "social_link": "social_instagram_link",
+        "font_size": 100,
+        "background": "background-modal",
+        "padding_top": 0,
+        "padding_bottom": 75
+      }
+    },
+    "collapsible_content_pFrgm3": {
+      "type": "collapsible-content",
+      "blocks": {
+        "collapsible_row_KzqjjW": {
+          "type": "collapsible_row",
+          "settings": {
+            "row_icon": "none",
+            "title": "Who Can Use Dew Revive?",
+            "row_content": "<p>Dew Revive is dermatologist tested. Made for sensitive, normal, and combo skin. </p><p>Women, men, and children will benefit from Dew Revive because it's all natural, soothes, and locks in moisture.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_dtYBbg": {
+          "type": "collapsible_row",
+          "settings": {
+            "row_icon": "none",
+            "title": "What is Dew Away?",
+            "row_content": "<h6><em>An all natural makeup remover gel. No water is required with this cleanser. </em></h6><h6><em>Simply massage into dry skin and gently wipe away all traces of makeup with a cloth or rag.</em></h6><h6><em>Watermelon, blueberry, and mango seed oils cleanse the skin while helping to maintain the moisture in skin.</em></h6>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "collapsible_row_KzqjjW",
+        "collapsible_row_dtYBbg"
+      ],
+      "settings": {
+        "show_information": false,
+        "title": "Learn More About Our Products",
+        "description": "",
+        "email_label": "Email",
+        "email": "Support@Balaeyon.com",
+        "phone_label": "Phone",
+        "phone": "(xxx) xxx-xxxx",
+        "hours_label": "Average response time",
+        "hours": "2 hours",
+        "font_size": 100,
+        "background": "alt-background-2",
+        "padding_top": 0,
+        "padding_bottom": 55
+      }
+    },
+    "contact_form_Q7WYbe": {
+      "type": "contact-form",
+      "custom_css": [
+        ".btn--small {padding: 1.125rem 1.875rem; font-size: calc(var(--font-button-scale) * 0.875rem); line-height: 1; width: 100%;}",
+        "input,textarea,select,.disclosure__toggle {background-color: white;}",
+        ".field-wrapper__label-name {background-color: white;}",
+        "button {border: 1px solid rgb(var(--color-foreground));}",
+        ".contact-template__box {max-width: 600px;}"
+      ],
+      "settings": {
+        "heading": "Can’t find what you need?",
+        "subtitle": "Contact our Customer Service Team",
+        "show_email": false,
+        "show_phone": false,
+        "show_address": false,
+        "custom_address": "",
+        "show_facebook": false,
+        "handle_facebook": "Find us on Facebook",
+        "show_instagram": false,
+        "handle_instagram": "Find us on Instagram",
+        "show_twitter": false,
+        "handle_twitter": "Find us on Twitter",
+        "operation": "",
+        "response_time": "",
+        "font_size": 100,
+        "background": "alt-background-2",
+        "padding_top": 44,
+        "padding_bottom": 44
+      }
+    }
+  },
+  "order": [
+    "rich_text_GJfemz",
+    "faq-header",
+    "video_column_zNzmHW",
+    "collapsible_content_pFrgm3",
+    "contact_form_Q7WYbe"
+  ]
+}

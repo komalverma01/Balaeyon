@@ -1,0 +1,266 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "content_height": 100,
+        "background": "alt-background",
+        "parallax": false,
+        "show_scrim": true,
+        "scrim_lightness": 0
+      }
+    },
+    "image_banner_BrLBn6": {
+      "type": "image-banner",
+      "blocks": {
+        "heading_AzqAtr": {
+          "type": "heading",
+          "settings": {
+            "heading": "MAJOR REWARDS PROGRAM",
+            "heading_size": "h1"
+          }
+        },
+        "text_WynGqE": {
+          "type": "text",
+          "name": "text",
+          "settings": {
+            "text": "<strong>Lorem Ipsum</strong> is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took ",
+            "text_style": "body"
+          }
+        },
+        "buttons_j9kxEM": {
+          "type": "buttons",
+          "name": "button",
+          "settings": {
+            "button_label_1": "Join Now",
+            "button_link_1": "#",
+            "button_style_secondary_1": false,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_AzqAtr",
+        "text_WynGqE",
+        "buttons_j9kxEM"
+      ],
+      "disabled": true,
+      "name": "Image Banner",
+      "settings": {
+        "custom-class": "img-banner-reward",
+        "image": "shopify://shop_images/fallback-image.png",
+        "image_overlay_opacity": 20,
+        "image_height": "small",
+        "desktop_content_position": "middle-right",
+        "show_text_box": true,
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "right",
+        "stack_images_on_mobile": true,
+        "show_text_below": true
+      }
+    },
+    "multicolumn_KRV4NG": {
+      "type": "multicolumn",
+      "blocks": {
+        "feature_KhPhMR": {
+          "type": "feature",
+          "settings": {
+            "icon": "none",
+            "title": "",
+            "text": "<h2><strong>01</strong></h2><h4><strong>sign up</strong></h4><p>Share information about your brand with your customers.</p>",
+            "link": ""
+          }
+        },
+        "feature_z9nddc": {
+          "type": "feature",
+          "settings": {
+            "icon": "none",
+            "title": "",
+            "text": "<h2><strong>02</strong></h2><h4><strong>Earn Points</strong></h4><p>Share information about your brand with your customers.</p>",
+            "link": ""
+          }
+        },
+        "feature_qxCNBV": {
+          "type": "feature",
+          "settings": {
+            "icon": "none",
+            "title": "",
+            "text": "<h2><strong>03</strong></h2><h4><strong>Redeem Rewards</strong></h4><p>Share information about your brand with your customers.</p>",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "feature_KhPhMR",
+        "feature_z9nddc",
+        "feature_qxCNBV"
+      ],
+      "disabled": true,
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "heading": "How It Works",
+        "text": "",
+        "background": "main-background",
+        "custom_background": "watercolor",
+        "gradient_background": "",
+        "gradient_text_color": "",
+        "text_align": "center",
+        "font_size": 95,
+        "icon_align": "center",
+        "icon_size": 100,
+        "columns": 3,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "multicolumn_drDwPD": {
+      "type": "multicolumn",
+      "blocks": {
+        "feature_xGTbTp": {
+          "type": "feature",
+          "settings": {
+            "icon": "none",
+            "title": "$5 off",
+            "text": "<p>100 points</p>",
+            "link": ""
+          }
+        },
+        "feature_KVtzTi": {
+          "type": "feature",
+          "settings": {
+            "icon": "none",
+            "title": "$5 off",
+            "text": "<p>Sh100 points</p>",
+            "link": ""
+          }
+        },
+        "feature_rPRiUT": {
+          "type": "feature",
+          "settings": {
+            "icon": "none",
+            "title": "$5 off",
+            "text": "<p>100 points</p>",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "feature_xGTbTp",
+        "feature_KVtzTi",
+        "feature_rPRiUT"
+      ],
+      "disabled": true,
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "heading": "How to Use Your Points",
+        "text": "<p>Redeeming your points is easy! Just redeem your points at checkout!</p>",
+        "background": "main-background",
+        "custom_background": "none",
+        "gradient_background": "",
+        "gradient_text_color": "",
+        "text_align": "center",
+        "font_size": 95,
+        "icon_align": "center",
+        "icon_size": 100,
+        "columns": 3,
+        "padding_top": 44,
+        "padding_bottom": 44
+      }
+    },
+    "multicolumn_K6eFn7": {
+      "type": "multicolumn",
+      "blocks": {
+        "feature_g47tEp": {
+          "type": "feature",
+          "settings": {
+            "icon": "truck-fast",
+            "custom_image": "shopify://shop_images/banner_website_b6d618de-e625-4332-bcd0-fb7345153690.png",
+            "title": "Fast Shipping",
+            "text": "<p>Share information about your brand with your customers.</p>",
+            "link": ""
+          }
+        },
+        "feature_BCXDCy": {
+          "type": "feature",
+          "settings": {
+            "icon": "truck-fast",
+            "custom_image": "shopify://shop_images/banner_website_b6d618de-e625-4332-bcd0-fb7345153690.png",
+            "title": "Fast Shipping",
+            "text": "<p>Share information about your brand with your customers.</p>",
+            "link": ""
+          }
+        },
+        "feature_KRaFm8": {
+          "type": "feature",
+          "settings": {
+            "icon": "truck-fast",
+            "custom_image": "shopify://shop_images/banner_website_b6d618de-e625-4332-bcd0-fb7345153690.png",
+            "title": "Fast Shipping",
+            "text": "<p>Share information about your brand with your customers.</p>",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "feature_g47tEp",
+        "feature_BCXDCy",
+        "feature_KRaFm8"
+      ],
+      "disabled": true,
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "heading": "How to Use Your Points",
+        "text": "<p>Redeeming your points is easy! Just redeem your points at checkout!</p>",
+        "background": "main-background",
+        "custom_background": "none",
+        "gradient_background": "",
+        "gradient_text_color": "",
+        "text_align": "center",
+        "font_size": 95,
+        "icon_align": "center",
+        "icon_size": 100,
+        "columns": 4,
+        "padding_top": 44,
+        "padding_bottom": 44
+      }
+    },
+    "1768482017031dc065": {
+      "type": "apps",
+      "blocks": {
+        "yotpo_loyalty_rewards_rewards_module_app_block_np3LWN": {
+          "type": "shopify://apps/yotpo-loyalty-rewards/blocks/rewards-module-app-block/2f9660df-5018-4e02-9868-ee1fb88d6ccd",
+          "settings": {
+            "instance_placeholder_id": "615322"
+          }
+        }
+      },
+      "block_order": [
+        "yotpo_loyalty_rewards_rewards_module_app_block_np3LWN"
+      ],
+      "custom_css": [],
+      "settings": {
+        "include_margins": true
+      }
+    }
+  },
+  "order": [
+    "main",
+    "image_banner_BrLBn6",
+    "multicolumn_KRV4NG",
+    "multicolumn_drDwPD",
+    "multicolumn_K6eFn7",
+    "1768482017031dc065"
+  ]
+}

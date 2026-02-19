@@ -1,0 +1,1018 @@
+{% comment %}
+  Video Hero Banner with CTA Section
+  Premium beauty brand homepage hero section with full-width video background
+{% endcomment %}
+
+{%- liquid
+  assign section_id = 'video-hero-' | append: section.id
+  assign video = section.settings.video
+  assign poster_url = section.settings.poster_image | image_url: width: 1920
+  assign overlay_color = section.settings.overlay_color
+  assign overlay_opacity = section.settings.overlay_opacity | divided_by: 100.0
+  
+  assign heading_text = section.settings.heading_text
+  assign heading_font_family = section.settings.heading_font_family
+  assign heading_font_size_desktop = section.settings.heading_font_size_desktop
+  assign heading_font_size_tablet = section.settings.heading_font_size_tablet
+  assign heading_font_size_mobile = section.settings.heading_font_size_mobile
+  assign heading_font_weight = section.settings.heading_font_weight
+  assign heading_text_color = section.settings.heading_text_color
+  assign heading_alignment = section.settings.heading_alignment
+  
+  assign description_text = section.settings.description_text
+  assign description_font_family = section.settings.description_font_family
+  assign description_font_size_desktop = section.settings.description_font_size_desktop
+  assign description_font_size_tablet = section.settings.description_font_size_tablet
+  assign description_font_size_mobile = section.settings.description_font_size_mobile
+  assign description_font_weight = section.settings.description_font_weight
+  assign description_text_color = section.settings.description_text_color
+  assign description_alignment = section.settings.description_alignment
+  assign description_max_width = section.settings.description_max_width
+  
+  assign button_text = section.settings.button_text
+  assign button_link = section.settings.button_link
+  assign button_bg_color = section.settings.button_bg_color
+  assign button_text_color = section.settings.button_text_color
+  assign button_hover_color = section.settings.button_hover_color
+  assign button_border_radius = section.settings.button_border_radius
+  assign button_padding_vertical = section.settings.button_padding_vertical
+  assign button_padding_horizontal = section.settings.button_padding_horizontal
+  assign button_alignment = section.settings.button_alignment
+  
+  assign content_vertical_alignment = section.settings.content_vertical_alignment
+  assign content_horizontal_alignment = section.settings.content_horizontal_alignment
+  assign section_height = section.settings.section_height
+  assign section_height_custom = section.settings.section_height_custom
+  assign padding_desktop = section.settings.padding_desktop
+  assign padding_mobile = section.settings.padding_mobile
+  
+  assign animations_enabled = section.settings.animations_enabled
+  assign animation_duration = section.settings.animation_duration
+  assign animation_delay_heading = section.settings.animation_delay_heading
+  assign animation_delay_description = section.settings.animation_delay_description
+  assign animation_delay_button = section.settings.animation_delay_button
+-%}
+
+<style>
+  /* Video Hero Banner Styles */
+  #{{ section_id }} {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    {% if section_height == '100vh' %}
+      height: 100vh;
+      min-height: 600px;
+    {% elsif section_height == 'custom' %}
+      height: {{ section_height_custom }}px;
+      min-height: 400px;
+    {% else %}
+      height: auto;
+      min-height: 600px;
+    {% endif %}
+    display: flex;
+    align-items: {{ content_vertical_alignment }};
+    justify-content: {{ content_horizontal_alignment }};
+    padding: {{ padding_mobile }}px {{ padding_desktop }}px;
+  }
+
+  @media (min-width: 768px) {
+    #{{ section_id }} {
+      padding: {{ padding_desktop }}px;
+    }
+  }
+
+  /* Video Background */
+  #{{ section_id }} .video-hero__video-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+  }
+
+  #{{ section_id }} .video-hero__video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  /* Overlay */
+  #{{ section_id }} .video-hero__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: {{ overlay_color }};
+    opacity: {{ overlay_opacity }};
+    z-index: 2;
+  }
+
+  /* Content Container */
+  #{{ section_id }} .video-hero__content {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    max-width: 1200px;
+    text-align: {{ heading_alignment }};
+    padding: 0 20px;
+  }
+
+  /* Heading Styles */
+  #{{ section_id }} .video-hero__heading {
+    font-family: {{ heading_font_family }};
+    font-size: {{ heading_font_size_mobile }}px;
+    font-weight: {{ heading_font_weight }};
+    color: {{ heading_text_color }};
+    text-align: {{ heading_alignment }};
+    margin: 0 0 20px 0;
+    line-height: 1.2;
+    {% if animations_enabled %}
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUpIn {{ animation_duration }}ms ease-out {{ animation_delay_heading }}ms forwards;
+    {% else %}
+      opacity: 1;
+    {% endif %}
+  }
+
+  @media (min-width: 768px) {
+    #{{ section_id }} .video-hero__heading {
+      font-size: {{ heading_font_size_tablet }}px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    #{{ section_id }} .video-hero__heading {
+      font-size: {{ heading_font_size_desktop }}px;
+    }
+  }
+
+  /* Description Styles */
+  #{{ section_id }} .video-hero__description {
+    font-family: {{ description_font_family }};
+    {% comment %} font-size: {{ description_font_size_mobile }}px !important; {% endcomment %}
+    font-weight: {{ description_font_weight }};
+    color: {{ description_text_color }};
+    text-align: {{ description_alignment }};
+    max-width: {{ description_max_width }}px;
+    margin: 0 auto 30px auto;
+    line-height: 1.6;
+    {% if animations_enabled %}
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUpIn {{ animation_duration }}ms ease-out {{ animation_delay_description }}ms forwards;
+    {% else %}
+      opacity: 1;
+    {% endif %}
+  }
+
+  @media (min-width: 768px) {
+    #{{ section_id }} .video-hero__description {
+      font-size: {{ description_font_size_tablet }}px !important;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    #{{ section_id }} .video-hero__description {
+      font-size: {{ description_font_size_desktop }}px !important;
+    }
+  }
+
+  #{{ section_id }} .video-hero__description p {
+    margin: 0 0 15px 0;
+    color: {{ description_text_color }} !important;
+    {% comment %} font-size: inherit !important; {% endcomment %}
+    font-family: inherit !important;
+  }
+
+  #{{ section_id }} .video-hero__description p:last-child {
+    margin-bottom: 0;
+  }
+
+  #{{ section_id }} .video-hero__description * {
+    color: {{ description_text_color }} !important;
+    {% comment %} font-size: inherit !important; {% endcomment %}
+    font-family: inherit !important;
+  }
+
+  /* Button Styles */
+  #{{ section_id }} .video-hero__button-wrapper {
+    text-align: {{ button_alignment }};
+    {% if animations_enabled %}
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUpIn {{ animation_duration }}ms ease-out {{ animation_delay_button }}ms forwards;
+    {% else %}
+      opacity: 1;
+    {% endif %}
+  }
+
+  #{{ section_id }} .video-hero__button {
+    display: inline-block;
+    padding: {{ button_padding_vertical }}px {{ button_padding_horizontal }}px;
+    background-color: {{ button_bg_color }};
+    color: {{ button_text_color }};
+    text-decoration: none;
+    border-radius: {{ button_border_radius }}px;
+    font-weight: 600;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    line-height: 1.5;
+  }
+
+  @media (min-width: 768px) {
+    #{{ section_id }} .video-hero__button {
+      font-size: 18px;
+    }
+  }
+
+  #{{ section_id }} .video-hero__button:hover {
+    background-color: {{ button_hover_color }};
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  }
+
+  #{{ section_id }} .video-hero__button:active {
+    transform: translateY(0);
+  }
+
+  /* Animation Keyframes */
+  @keyframes fadeUpIn {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Mobile Optimizations */
+  @media (max-width: 767px) {
+    #{{ section_id }} {
+      min-height: 500px;
+    }
+
+    #{{ section_id }} .video-hero__content {
+      padding: 0 15px;
+    }
+
+    #{{ section_id }} .video-hero__heading {
+      margin-bottom: 15px;
+    }
+
+    #{{ section_id }} .video-hero__description {
+      margin-bottom: 25px;
+    }
+
+    #{{ section_id }} .video-hero__button {
+      width: 100%;
+      max-width: 300px;
+    }
+  }
+</style>
+
+<div id="{{ section_id }}" class="video-hero-banner">
+  <!-- Video Background -->
+  <div class="video-hero__video-wrapper">
+    {% if video != blank and video.sources != blank %}
+      <video
+        class="video-hero__video"
+        autoplay
+        muted
+        loop
+        playsinline
+        {% if section.settings.poster_image != blank %}
+          poster="{{ poster_url }}"
+        {% endif %}
+      >
+        {% for source in video.sources %}
+          <source src="{{ source.url }}" type="{{ source.mime_type }}">
+        {% endfor %}
+        Your browser does not support the video tag.
+      </video>
+    {% elsif section.settings.poster_image != blank %}
+      <img
+        src="{{ poster_url }}"
+        alt="{{ section.settings.poster_image.alt | escape }}"
+        class="video-hero__video"
+        style="object-fit: cover; width: 100%; height: 100%;"
+      >
+    {% endif %}
+  </div>
+
+  <!-- Dark Overlay -->
+  <div class="video-hero__overlay"></div>
+
+  <!-- Content Overlay -->
+  <div class="video-hero__content">
+    {% if heading_text != blank %}
+      <h1 class="video-hero__heading">{{ heading_text }}</h1>
+    {% endif %}
+
+    {% if description_text != blank %}
+      <div class="video-hero__description">
+        {{ description_text }}
+      </div>
+    {% endif %}
+
+    {% if button_text != blank %}
+      <div class="video-hero__button-wrapper">
+        {% if button_link != blank %}
+          <a href="{{ button_link }}" class="video-hero__button">
+            {{ button_text }}
+          </a>
+        {% else %}
+          <span class="video-hero__button">
+            {{ button_text }}
+          </span>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+<script>
+  (function() {
+    // Intersection Observer for animations (fallback for better performance)
+    const section = document.getElementById('{{ section_id }}');
+    if (!section) return;
+
+    {% if animations_enabled %}
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px'
+      };
+
+      const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('video-hero--animated');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+
+      observer.observe(section);
+    {% endif %}
+
+    // Ensure video plays on mobile
+    const video = section.querySelector('.video-hero__video');
+    if (video && video.tagName === 'VIDEO') {
+      video.addEventListener('loadedmetadata', function() {
+        video.play().catch(function(error) {
+          console.log('Video autoplay prevented:', error);
+        });
+      });
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Video Hero Banner",
+  "tag": "section",
+  "class": "section-video-hero",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Video Settings"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Background Video (MP4)",
+      "info": "Upload an MP4 video file. Recommended: 1920x1080, under 10MB for best performance."
+    },
+    {
+      "type": "image_picker",
+      "id": "poster_image",
+      "label": "Poster Image (Fallback)",
+      "info": "Displayed while video loads and as fallback on devices that don't support autoplay."
+    },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "label": "Overlay Color",
+      "default": "#000000",
+      "info": "Color overlay on top of video for better text contrast."
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Overlay Opacity",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 30,
+      "info": "Adjust overlay darkness (0% = transparent, 100% = fully opaque)."
+    },
+    {
+      "type": "header",
+      "content": "Heading Settings"
+    },
+    {
+      "type": "text",
+      "id": "heading_text",
+      "label": "Heading Text",
+      "default": "Welcome to Our Brand"
+    },
+    {
+      "type": "select",
+      "id": "heading_font_family",
+      "label": "Font Family",
+      "options": [
+        {
+          "value": "inherit",
+          "label": "Inherit Theme Font"
+        },
+        {
+          "value": "Georgia, serif",
+          "label": "Georgia (Serif)"
+        },
+        {
+          "value": "'Times New Roman', serif",
+          "label": "Times New Roman (Serif)"
+        },
+        {
+          "value": "'Playfair Display', serif",
+          "label": "Playfair Display (Serif)"
+        },
+        {
+          "value": "'Merriweather', serif",
+          "label": "Merriweather (Serif)"
+        },
+        {
+          "value": "'Lora', serif",
+          "label": "Lora (Serif)"
+        },
+        {
+          "value": "Arial, sans-serif",
+          "label": "Arial (Sans-serif)"
+        },
+        {
+          "value": "'Helvetica Neue', Helvetica, sans-serif",
+          "label": "Helvetica (Sans-serif)"
+        },
+        {
+          "value": "'Roboto', sans-serif",
+          "label": "Roboto (Sans-serif)"
+        },
+        {
+          "value": "'Open Sans', sans-serif",
+          "label": "Open Sans (Sans-serif)"
+        },
+        {
+          "value": "'Montserrat', sans-serif",
+          "label": "Montserrat (Sans-serif)"
+        },
+        {
+          "value": "'Poppins', sans-serif",
+          "label": "Poppins (Sans-serif)"
+        },
+        {
+          "value": "'Raleway', sans-serif",
+          "label": "Raleway (Sans-serif)"
+        },
+        {
+          "value": "'Lato', sans-serif",
+          "label": "Lato (Sans-serif)"
+        },
+        {
+          "value": "'Nunito', sans-serif",
+          "label": "Nunito (Sans-serif)"
+        },
+        {
+          "value": "'Oswald', sans-serif",
+          "label": "Oswald (Sans-serif)"
+        },
+        {
+          "value": "'Courier New', monospace",
+          "label": "Courier New (Monospace)"
+        },
+        {
+          "value": "'Roboto Mono', monospace",
+          "label": "Roboto Mono (Monospace)"
+        }
+      ],
+      "default": "inherit"
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size_desktop",
+      "label": "Font Size (Desktop)",
+      "min": 24,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size_tablet",
+      "label": "Font Size (Tablet)",
+      "min": 20,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size_mobile",
+      "label": "Font Size (Mobile)",
+      "min": 18,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "select",
+      "id": "heading_font_weight",
+      "label": "Font Weight",
+      "options": [
+        {
+          "value": "300",
+          "label": "Light (300)"
+        },
+        {
+          "value": "400",
+          "label": "Regular (400)"
+        },
+        {
+          "value": "500",
+          "label": "Medium (500)"
+        },
+        {
+          "value": "600",
+          "label": "Semi-bold (600)"
+        },
+        {
+          "value": "700",
+          "label": "Bold (700)"
+        },
+        {
+          "value": "800",
+          "label": "Extra-bold (800)"
+        }
+      ],
+      "default": "700"
+    },
+    {
+      "type": "color",
+      "id": "heading_text_color",
+      "label": "Text Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment",
+      "label": "Text Alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "Description Settings"
+    },
+    {
+      "type": "richtext",
+      "id": "description_text",
+      "label": "Description Text",
+      "default": "<p>Add your compelling description here. This supports rich text formatting.</p>"
+    },
+    {
+      "type": "select",
+      "id": "description_font_family",
+      "label": "Font Family",
+      "options": [
+        {
+          "value": "inherit",
+          "label": "Inherit Theme Font"
+        },
+        {
+          "value": "Georgia, serif",
+          "label": "Georgia (Serif)"
+        },
+        {
+          "value": "'Times New Roman', serif",
+          "label": "Times New Roman (Serif)"
+        },
+        {
+          "value": "'Playfair Display', serif",
+          "label": "Playfair Display (Serif)"
+        },
+        {
+          "value": "'Merriweather', serif",
+          "label": "Merriweather (Serif)"
+        },
+        {
+          "value": "'Lora', serif",
+          "label": "Lora (Serif)"
+        },
+        {
+          "value": "Arial, sans-serif",
+          "label": "Arial (Sans-serif)"
+        },
+        {
+          "value": "'Helvetica Neue', Helvetica, sans-serif",
+          "label": "Helvetica (Sans-serif)"
+        },
+        {
+          "value": "'Roboto', sans-serif",
+          "label": "Roboto (Sans-serif)"
+        },
+        {
+          "value": "'Open Sans', sans-serif",
+          "label": "Open Sans (Sans-serif)"
+        },
+        {
+          "value": "'Montserrat', sans-serif",
+          "label": "Montserrat (Sans-serif)"
+        },
+        {
+          "value": "'Poppins', sans-serif",
+          "label": "Poppins (Sans-serif)"
+        },
+        {
+          "value": "'Raleway', sans-serif",
+          "label": "Raleway (Sans-serif)"
+        },
+        {
+          "value": "'Lato', sans-serif",
+          "label": "Lato (Sans-serif)"
+        },
+        {
+          "value": "'Nunito', sans-serif",
+          "label": "Nunito (Sans-serif)"
+        },
+        {
+          "value": "'Oswald', sans-serif",
+          "label": "Oswald (Sans-serif)"
+        },
+        {
+          "value": "'Courier New', monospace",
+          "label": "Courier New (Monospace)"
+        },
+        {
+          "value": "'Roboto Mono', monospace",
+          "label": "Roboto Mono (Monospace)"
+        }
+      ],
+      "default": "inherit"
+    },
+    {
+      "type": "range",
+      "id": "description_font_size_desktop",
+      "label": "Font Size (Desktop)",
+      "min": 14,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "description_font_size_tablet",
+      "label": "Font Size (Tablet)",
+      "min": 14,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "description_font_size_mobile",
+      "label": "Font Size (Mobile)",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "select",
+      "id": "description_font_weight",
+      "label": "Font Weight",
+      "options": [
+        {
+          "value": "300",
+          "label": "Light (300)"
+        },
+        {
+          "value": "400",
+          "label": "Regular (400)"
+        },
+        {
+          "value": "500",
+          "label": "Medium (500)"
+        },
+        {
+          "value": "600",
+          "label": "Semi-bold (600)"
+        }
+      ],
+      "default": "400"
+    },
+    {
+      "type": "color",
+      "id": "description_text_color",
+      "label": "Text Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "select",
+      "id": "description_alignment",
+      "label": "Text Alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "description_max_width",
+      "label": "Max Width",
+      "min": 300,
+      "max": 1200,
+      "step": 50,
+      "unit": "px",
+      "default": 800,
+      "info": "Maximum width of description text for better readability."
+    },
+    {
+      "type": "header",
+      "content": "Button Settings"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "color",
+      "id": "button_bg_color",
+      "label": "Background Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Text Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_color",
+      "label": "Hover Color",
+      "default": "#F5F5F5",
+      "info": "Background color when button is hovered."
+    },
+    {
+      "type": "range",
+      "id": "button_border_radius",
+      "label": "Border Radius",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "button_padding_vertical",
+      "label": "Padding (Top/Bottom)",
+      "min": 8,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "button_padding_horizontal",
+      "label": "Padding (Left/Right)",
+      "min": 16,
+      "max": 64,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "select",
+      "id": "button_alignment",
+      "label": "Button Alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "Layout Controls"
+    },
+    {
+      "type": "select",
+      "id": "content_vertical_alignment",
+      "label": "Content Vertical Alignment",
+      "options": [
+        {
+          "value": "flex-start",
+          "label": "Top"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "flex-end",
+          "label": "Bottom"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "content_horizontal_alignment",
+      "label": "Content Horizontal Alignment",
+      "options": [
+        {
+          "value": "flex-start",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "flex-end",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "section_height",
+      "label": "Section Height",
+      "options": [
+        {
+          "value": "100vh",
+          "label": "100vh (Full Viewport)"
+        },
+        {
+          "value": "custom",
+          "label": "Custom (px)"
+        },
+        {
+          "value": "auto",
+          "label": "Auto"
+        }
+      ],
+      "default": "100vh"
+    },
+    {
+      "type": "range",
+      "id": "section_height_custom",
+      "label": "Custom Height",
+      "min": 400,
+      "max": 1200,
+      "step": 50,
+      "unit": "px",
+      "default": 800,
+      "info": "Only applies when 'Custom (px)' is selected above."
+    },
+    {
+      "type": "range",
+      "id": "padding_desktop",
+      "label": "Padding (Desktop)",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_mobile",
+      "label": "Padding (Mobile)",
+      "min": 0,
+      "max": 60,
+      "step": 5,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Animation Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "animations_enabled",
+      "label": "Enable Animations",
+      "default": true,
+      "info": "Smooth fade-up animations for heading, description, and button."
+    },
+    {
+      "type": "range",
+      "id": "animation_duration",
+      "label": "Animation Duration",
+      "min": 300,
+      "max": 2000,
+      "step": 100,
+      "unit": "ms",
+      "default": 800,
+      "info": "How long each animation takes to complete."
+    },
+    {
+      "type": "range",
+      "id": "animation_delay_heading",
+      "label": "Heading Delay",
+      "min": 0,
+      "max": 1000,
+      "step": 50,
+      "unit": "ms",
+      "default": 0,
+      "info": "Delay before heading animation starts."
+    },
+    {
+      "type": "range",
+      "id": "animation_delay_description",
+      "label": "Description Delay",
+      "min": 0,
+      "max": 1000,
+      "step": 50,
+      "unit": "ms",
+      "default": 200,
+      "info": "Delay before description animation starts."
+    },
+    {
+      "type": "range",
+      "id": "animation_delay_button",
+      "label": "Button Delay",
+      "min": 0,
+      "max": 1000,
+      "step": 50,
+      "unit": "ms",
+      "default": 400,
+      "info": "Delay before button animation starts."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Video Hero Banner"
+    }
+  ]
+}
+{% endschema %}
+

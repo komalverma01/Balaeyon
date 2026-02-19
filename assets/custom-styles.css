@@ -1,0 +1,221 @@
+.page-width.alt-header {
+    box-shadow: 0px 3px 6px rgba(0,0,0,0.16);
+}
+
+div#PageContainer {
+    overflow: hidden;
+}
+
+.list-menu__item {
+    font-weight: 800;
+}
+
+button#CartDrawer-Checkout:AFTER, button#checkout:after {
+    BACKGROUND: #9ccdc6 !IMPORTANT;
+}
+
+button#loginSubmit:after {
+    background: #9ccdc6;
+}
+
+
+.section-template--16492677398725__featured_product_KkzEqw-padding:before {
+    content: url(https://cdn.shopify.com/s/files/1/0535/4956/4101/files/Group_430.png?v=1707846313);
+    position: absolute;
+    left: 60%;
+    z-index: 0;
+}
+
+section#shopify-section-template--16492677398725__map {
+    position: relative;
+}
+
+.section-template--16492677398725__map-padding:before {
+    content: url(https://cdn.shopify.com/s/files/1/0535/4956/4101/files/Group_430.png?v=1707846313);
+    position: absolute;
+    right: 55%;
+    z-index: 0;
+    top: 45%;
+}
+
+div#shopify-section-template--16642420703429__media_with_text_67yipt {
+    position: relative;
+}
+
+.section-template--16642420703429__media_with_text_67yipt-padding:before {
+    content: url(https://cdn.shopify.com/s/files/1/0535/4956/4101/files/Group_430.png?v=1707846313);
+    position: absolute;
+    left: 50%;
+    z-index: 0;
+    top: 45%;
+  transform: rotate(90deg);
+}
+
+section#shopify-section-sections--16492677824709__newsletter {
+    z-index: 1;
+    position: relative;
+}
+
+section#shopify-section-template--16492677660869__collapsible_content_pFrgm3 {
+    position: relative;
+}
+
+.section-template--16492677660869__collapsible_content_pFrgm3-padding:before {
+    content: url(https://cdn.shopify.com/s/files/1/0535/4956/4101/files/Group_430.png?v=1707846313);
+    position: absolute;
+    left: 50%;
+    z-index: 0;
+  transform: rotate(180deg);
+}
+
+
+.contact-template__box.alt-background-2.scroll-animate.fade-in.scroll-animate-init {
+    height: 100%;
+    width: 100%;
+  display: flex;
+}
+
+
+.contact-template_content-wrapper{
+  width:60%;
+  padding: 40px;
+}
+
+.contact-template__box {
+  padding: 0 !important;
+}
+
+.contact-template__image {
+    content: "";
+    width: 40%;
+    background: url(https://balaeyon.com/cdn/shop/files/DewRevivePetite_1.png?v=1698674294);
+    background-position: bottom;
+  border-radius: calc(10px * 0.9 ) 0 0 calc(10px * 0.9 );
+}
+
+
+.section-template--16492677660869__video_column_zNzmHW-padding .section-video-column.background-modal{
+  background: url("https://cdn.shopify.com/s/files/1/0535/4956/4101/files/shutterstock_1435396988_4cf6637f-44fc-4105-ac63-340722ab7cac.png?v=1708356036");
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+
+p.video-title {
+    z-index: 999999;
+    position: relative;
+    padding: 20px 0;
+    background: rgba(0,0,0,0.16);
+    color: white;
+  font-size:1.15em;
+  font-weight: bold;
+}
+
+
+
+img.media__transparent.multicolor-bg-image {
+    opacity: 0;
+    /* opacity: 1; */
+    transition: opacity .9s ease;
+}
+
+img.media__transparent.multicolor-bg-image:hover {
+    opacity: 1;
+    transition: opacity .9s ease;
+}
+
+
+.site-footer__content {
+    flex-direction: column;
+  
+}
+
+.site-footer__item-inner.site-footer__item-inner--link_list {
+    width: 100%;
+}
+
+.site-footer__item-inner.site-footer__item-inner--logo {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  flex-direction: column;
+  align-items: center;
+}
+
+ul.list--inline.site-footer__social-icons.social-icons.site-footer__icon-list {
+    margin-top: 50px;
+}
+
+ul.site-footer__linklist {
+    display: flex;
+    justify-content: center;
+}
+
+.site-footer__item:last-child .site-footer__item-inner {
+    display: flex;
+    justify-content: center;
+  align-items: center;
+}
+
+
+li.site-footer__linklist-item {
+    padding: 0 20px;
+}
+
+.site-footer a {
+  font-weight:800 !important;
+  font-size: 15px !important;
+}
+.main-border {
+  border: 2px solid red;
+}
+
+@media only screen and (max-width:767px){
+/* #shopify-section-template--16492677398725__large_media_with_text_box_gcn87N */
+  
+#shopify-section-template--16492677398725__large_media_with_text_box_gcn87N .img-parallax{
+  content:url("https://cdn.shopify.com/s/files/1/0535/4956/4101/files/homepage-hero-mobile.jpg?v=1708101693");
+  object-fit: cover !important;
+}
+
+  .section-full-image .media--16-9 {
+   min-height: 300px !important;
+}
+
+  .section-full-image-wrap.page-width.medium-up--hide {
+    position: absolute;
+            display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 1;
+}
+  .section-full-image__content {
+max-width: 18rem !important;
+    /* background: rgb(99 190 189 / 83%) !important; */
+    background: #9FD8D3 !important;
+    
+    padding: 10px 20px !important;
+    margin-bottom: 1rem !important;
+    
+  }
+
+
+
+  #shopify-section-template--16492677398725__large_media_with_text_box_gcn87N .section-full-image__content {
+    padding: 90% 2.5rem 2.5rem;
+}
+  
+  .section-template--16492677398725__large_media_with_text_box_gcn87N-padding .section-full-image{
+    padding: 0 !important;
+  }
+}
+
+
+.header__heading-link span.h2 {
+    font-family: "Crimson Text", serif !important;
+    color: #fff !important;
+}
+
+  div#offset-cart-ui-offer {
+  margin: 40px 0;
+}

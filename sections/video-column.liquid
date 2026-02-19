@@ -1,0 +1,609 @@
+{% comment %}
+  VIDEO COLUMN SECTION
+  Improved structure
+{% endcomment %}
+
+{{ 'section-video-column.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+.section-{{ section.id }}-padding {
+  padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+  padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+}
+
+@media screen and (min-width: 750px) {
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+}
+{%- endstyle -%}
+
+<section class="section-{{ section.id }}-padding {{ section.settings.custom_class }}">
+  <div class="section-video-column {{ section.settings.background }}"
+       style="--font-section-scale: {{ section.settings.font_size | divided_by: 100.0 }};">
+    
+    <div class="page-width page-width--without-padding">
+
+      {% comment %} ================= HEADER ================= {% endcomment %}
+      {% if section.settings.heading1 != blank or section.settings.heading2 != blank %}
+        <div class="section-header scroll-animate fade-in">
+
+          {% if section.settings.heading1 != blank %}
+            <h1 class="section-title">
+              {{ section.settings.heading1 | escape }}
+            </h1>
+          {% endif %}
+
+          {% if section.settings.heading2 != blank %}
+            <h2 class="section-subtitle">
+              {{ section.settings.heading2 | escape }}
+            </h2>
+          {% endif %}
+
+        </div>
+      {% endif %}
+
+      {% if section.settings.description != blank %}
+        <div class="section-description scroll-animate fade-in">
+          {{ section.settings.description }}
+        </div>
+      {% endif %}
+
+      {% comment %} ================= VIDEO BLOCKS ================= {% endcomment %}
+
+      <video-column {% if section.settings.play_onload %}data-play-on-load="true"{% endif %}>
+        <div class="video-column__content" id="Slider-{{ section.id }}">
+
+          {% assign animation_delay = 0 %}
+
+          {% for block in section.blocks %}
+            {% assign animation_delay = animation_delay | plus: 0.08 %}
+            {% assign product = block.settings.product %}
+
+            <div class="video-column__content-item scroll-animate fade-in-up"
+                 style="animation-delay: {{ animation_delay }}s;"
+                 {{ block.shopify_attributes }}>
+
+              <div class="video-column__content-item-wrap">
+
+                {% if block.settings.video != blank
+                  or block.settings.video_embed != blank
+                  or block.settings.image != blank %}
+
+                  {% comment %} ===== IMAGE ===== {% endcomment %}
+                  {% if block.settings.image != blank %}
+
+                    {% if block.settings.video_link != blank %}
+                      <a href="{{ block.settings.video_link }}">
+                    {% endif %}
+
+                    <div class="media media--transparent">
+                      {% assign image_height = block.settings.image.width | divided_by: block.settings.image.aspect_ratio %}
+                      {{ block.settings.image | image_url: width: 940 | image_tag:
+                        loading: 'lazy',
+                        width: block.settings.image.width,
+                        height: image_height,
+                        alt: block.settings.image.alt | escape
+                      }}
+                    </div>
+
+                    {% if block.settings.video_link != blank %}
+                      </a>
+                    {% endif %}
+
+                  {% comment %} ===== EMBED ===== {% endcomment %}
+                  {% elsif block.settings.video_embed != blank %}
+
+                    <div class="video-column__embed">
+                      {{ block.settings.video_embed }}
+                    </div>
+
+                  {% comment %} ===== SHOPIFY VIDEO ===== {% endcomment %}
+                  {% elsif block.settings.video != blank %}
+
+                    {% if block.settings.video_link != blank %}
+                      <a href="{{ block.settings.video_link }}">
+                    {% endif %}
+
+                    <div class="video-column__custom-video">
+
+                      {% if block.settings.video-title != blank %}
+                        <p class="video-title">
+                          {{ block.settings.video-title | escape }}
+                        </p>
+                      {% endif %}
+
+                      {% liquid
+                        if section.settings.play_onload
+                          assign playsinline = true
+                          assign loop = true
+                        else
+                          assign playsinline = false
+                          assign loop = false
+                        endif
+                      %}
+
+                      {{ block.settings.video | video_tag:
+                        image_size: '694x',
+                        playsinline: playsinline,
+                        loop: loop,
+                        muted: false,
+                        controls: true
+                      }}
+
+                    </div>
+
+                    {% if block.settings.video_link != blank %}
+                      </a>
+                    {% endif %}
+
+                  {% endif %}
+
+                {% else %}
+                  {{ 'collection-4' | placeholder_svg_tag: 'placeholder-svg placeholder' }}
+                {% endif %}
+                {% if product %}
+        <button
+          class="video-product-trigger"
+          data-product-handle="{{ product.handle }}"
+        >
+          <img
+            src="{{ product.featured_image | img_url: '120x' }}"
+            alt="{{ product.title }}"
+          >
+        </button>
+      {% endif %}
+              </div>
+            </div>
+
+          {% endfor %}
+
+        </div>
+      </video-column>
+
+      {% comment %} ================= SOCIAL ================= {% endcomment %}
+
+      {% if section.settings.social_handle != blank %}
+        <div class="section-social scroll-animate fade-in">
+
+          {% assign social_link = settings[section.settings.social_link] %}
+
+          {% if social_link != blank %}
+            <a href="{{ social_link }}">
+          {% endif %}
+
+            {{ section.settings.social_handle | escape }}
+
+          {% if social_link != blank %}
+            </a>
+          {% endif %}
+
+        </div>
+      {% endif %}
+
+    </div>
+  </div>
+</section>
+<!-- quick view modal -->
+ <div id="quick-view-drawer" class="quick-view-drawer">
+  <div class="quick-view-backdrop"></div>
+
+  <div class="quick-view-panel">
+    <button class="quick-view-close">×</button>
+    <div id="quick-view-body"></div>
+  </div>
+</div> 
+
+<style>
+  .video-card {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.video-product-trigger {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  border: none;
+  background: white;
+  border-radius: 10px;
+  padding: 4px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0,0,0,.2);
+}
+
+.video-product-trigger img {
+  width: 60px;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+}
+.quick-view {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+}
+
+.quick-view.hidden {
+  display: none;
+}
+
+.quick-view-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,.5);
+}
+
+.quick-view-content {
+  position: relative;
+  background: #fff;
+  max-width: 420px;
+  margin: 10vh auto;
+  padding: 20px;
+  border-radius: 16px;
+}
+
+.quick-view-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+.quick-view-drawer.active {
+  pointer-events: auto;
+}
+
+.quick-view-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,.5);
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+
+.quick-view-drawer.active .quick-view-backdrop {
+  opacity: 1;
+}
+
+.quick-view-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 90%;
+  max-width: 420px;
+  height: 100%;
+  background: #fff;
+  transform: translateX(100%);
+  transition: transform .35s ease;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+.quick-view-drawer.active .quick-view-panel {
+  transform: translateX(0);
+}
+
+.quick-view-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font-size: 22px;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+
+</style>
+{% comment %} <script>
+document.querySelectorAll('.video-product-trigger').forEach(button => {
+  button.addEventListener('click', () => {
+    const handle = button.dataset.productHandle;
+
+    fetch(`/products/${handle}?view=quick-view`)
+      .then(res => res.text())
+      .then(html => {
+        document.getElementById('quick-view-body').innerHTML = html;
+        document.getElementById('quick-view-modal').classList.remove('hidden');
+      });
+  });
+});
+
+document.querySelector('.quick-view-close').onclick = () => {
+  document.getElementById('quick-view-modal').classList.add('hidden');
+};
+</script> {% endcomment %}
+
+
+ <script>
+/* ===============================
+   QUICK VIEW DRAWER – FINAL FIX
+   =============================== */
+
+document.addEventListener('click', function (e) {
+
+  /* OPEN DRAWER */
+  const trigger = e.target.closest('.video-product-trigger');
+  if (trigger) {
+    e.preventDefault();
+
+    const handle = trigger.dataset.productHandle;
+    const drawer = document.getElementById('quick-view-drawer');
+    const body = document.getElementById('quick-view-body');
+
+    if (!handle || !drawer || !body) return;
+
+    fetch(`/products/${handle}?view=quick-view`, {
+      credentials: 'same-origin'
+    })
+      .then(res => res.text())
+      .then(html => {
+        body.innerHTML = html;
+        drawer.classList.add('active');
+        document.body.classList.add('overflow-hidden');
+      });
+
+    return;
+  }
+
+  /* CLOSE DRAWER */
+  if (
+    e.target.classList.contains('quick-view-backdrop') ||
+    e.target.classList.contains('quick-view-close')
+  ) {
+    document.getElementById('quick-view-drawer')?.classList.remove('active');
+    document.body.classList.remove('overflow-hidden');
+    return;
+  }
+
+  /* QUANTITY + */
+  if (e.target.classList.contains('qty-plus')) {
+    const input = e.target.previousElementSibling;
+    if (input) input.value = Number(input.value) + 1;
+    return;
+  }
+
+  /* QUANTITY - */
+  if (e.target.classList.contains('qty-minus')) {
+    const input = e.target.nextElementSibling;
+    if (input && Number(input.value) > 1) {
+      input.value = Number(input.value) - 1;
+    }
+    return;
+  }
+});
+
+/* VARIANT PRICE UPDATE */
+document.addEventListener('change', function (e) {
+  if (!e.target.classList.contains('qv-variant-select')) return;
+
+  const price = e.target.selectedOptions[0]?.dataset.price;
+  const priceEl = document.getElementById('qv-price');
+
+  if (price && priceEl && window.Shopify) {
+    priceEl.innerHTML = Shopify.formatMoney(price, Shopify.money_format);
+  }
+});
+
+/* AJAX ADD TO CART */
+/* AJAX ADD TO CART */
+document.addEventListener('submit', function (e) {
+  const form = e.target.closest('.qv-form');
+  if (!form) return;
+
+  e.preventDefault();
+
+  // Use the same flow as the theme product forms so the cart drawer
+  // receives the rendered sections and updates its contents.
+  const cartDrawer = document.querySelector('cart-drawer');
+
+  const config = fetchConfig('javascript');
+  config.headers['X-Requested-With'] = 'XMLHttpRequest';
+  delete config.headers['Content-Type'];
+
+  const formData = new FormData(form);
+
+  if (cartDrawer) {
+    formData.append('sections', cartDrawer.getSectionsToRender().map((section) => section.id));
+    formData.append('sections_url', window.location.pathname);
+    cartDrawer.setActiveElement(document.activeElement);
+  }
+
+  config.body = formData;
+
+  fetch(`${routes.cart_add_url}`, config)
+    .then((response) => response.json())
+    .then((response) => {
+      // If the cart drawer exists, render the returned sections directly into it.
+      if (cartDrawer && response) {
+        // Close quick view drawer first
+        document.getElementById('quick-view-drawer')?.classList.remove('active');
+        document.body.classList.remove('overflow-hidden');
+
+        cartDrawer.renderContents(response);
+      } else {
+        // Fallback: update cart count and dispatch events so older code paths still work.
+        return fetch('/cart.js', { credentials: 'same-origin' })
+          .then(res => res.json())
+          .then(cart => {
+            document.querySelectorAll('[data-cart-count], .cart-count, .cart-count-bubble span').forEach(el => {
+              el.textContent = cart.item_count;
+            });
+            document.dispatchEvent(new CustomEvent('cart:refresh', { detail: cart }));
+            document.dispatchEvent(new CustomEvent('cart:open'));
+
+            // Close quick view drawer in fallback path as well
+            document.getElementById('quick-view-drawer')?.classList.remove('active');
+            document.body.classList.remove('overflow-hidden');
+          });
+      }
+    })
+    .catch(err => {
+      console.error(err);
+      alert('Unable to add product to cart');
+    });
+});
+</script> 
+
+
+{% schema %}
+{
+  "name": "Video Column",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Custom CSS Class"
+    },
+    {
+      "type": "text",
+      "id": "heading1",
+      "label": "Main Heading (H1)",
+      "default": "FAQ"
+    },
+    {
+      "type": "text",
+      "id": "heading2",
+      "label": "Sub Heading (H2)",
+      "default": "Frequently Asked Questions"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>Add description here</p>"
+    },
+    {
+      "type": "checkbox",
+      "id": "play_onload",
+      "default": false,
+      "label": "Autoplay Video"
+    },
+    {
+      "type": "text",
+      "id": "social_handle",
+      "label": "Social Handle",
+      "default": "@yourbrand"
+    },
+    {
+      "type": "select",
+      "id": "social_link",
+      "label": "Social Platform",
+      "default": "social_instagram_link",
+      "options": [
+        { "value": "social_twitter_link", "label": "Twitter" },
+        { "value": "social_facebook_link", "label": "Facebook" },
+        { "value": "social_pinterest_link", "label": "Pinterest" },
+        { "value": "social_instagram_link", "label": "Instagram" },
+        { "value": "social_tiktok_link", "label": "TikTok" },
+        { "value": "social_tumblr_link", "label": "Tumblr" },
+        { "value": "social_snapchat_link", "label": "Snapchat" },
+        { "value": "social_youtube_link", "label": "YouTube" },
+        { "value": "social_vimeo_link", "label": "Vimeo" }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "font_size",
+      "label": "Font Scale",
+      "default": 100,
+      "min": 80,
+      "max": 120,
+      "unit": "%",
+      "step": 1
+    },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background Style",
+      "default": "main-background",
+      "options": [
+        { "value": "main-background", "label": "Background 1" },
+        { "value": "alt-background", "label": "Background 2" },
+        { "value": "alt-background-2", "label": "Background 3" },
+        { "value": "alt-background-3", "label": "Background 4" },
+        { "value": "background-modal", "label": "Background 5" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 44
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 44
+    }
+  ],
+  "blocks": [
+    {
+      "type": "column",
+      "name": "Video Column",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Upload Video"
+        },
+        {
+          "type": "html",
+          "id": "video_embed",
+          "label": "Embed Code"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Thumbnail Image"
+        },
+        {
+          "type": "url",
+          "id": "video_link",
+          "label": "Video Link"
+        },
+        {
+          "type": "text",
+          "id": "video-title",
+          "label": "Video Title"
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Associated Product"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Video Column",
+      "blocks": [
+        { "type": "column" },
+        { "type": "column" },
+        { "type": "column" }
+      ]
+    }
+  ]
+}
+{% endschema %}

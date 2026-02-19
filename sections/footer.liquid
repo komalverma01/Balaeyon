@@ -1,0 +1,1046 @@
+{{ 'section-footer.css' | asset_url | stylesheet_tag }}
+
+{% liquid
+  assign social_icons = false
+  assign inline_list = false
+  assign icon_style = settings.icons_style
+%}
+
+{%- if
+  settings.social_twitter_link != blank
+  or settings.social_facebook_link != blank
+  or settings.social_pinterest_link != blank
+  or settings.social_instagram_link != blank
+  or settings.social_tiktok_link != blank
+  or settings.social_tumblr_link != blank
+  or settings.social_snapchat_link != blank
+  or settings.social_youtube_link != blank
+  or settings.social_vimeo_link != blank
+  or request.page_type == 'article'
+  or request.page_type == 'blog'
+-%}
+  {%- assign social_icons = true -%}
+{%- endif -%}
+
+{%- case section.blocks.size -%}
+  {%- when 1 -%}
+    {%- assign footer_item = 'site-footer__item--full-width' -%}
+    {%- assign inline_list = true -%}
+  {%- when 2 -%}
+    {%- assign footer_item = 'site-footer__item--one-half' -%}
+  {%- when 3 -%}
+    {%- assign footer_item = 'site-footer__item--one-third' -%}
+{%- endcase -%}
+
+<style>
+  .modern-footer {
+    padding: {{ section.settings.section_padding_top }}px {{ section.settings.section_padding_sides }}px {{ section.settings.section_padding_bottom }}px;
+    width: 100%;
+  }
+
+  .modern-footer__container {
+    max-width: {{ section.settings.container_max_width }}px;
+    margin: 0 auto;
+  }
+
+  .modern-footer__brand-title {
+    margin: 0;
+    line-height: 1.2;
+    letter-spacing: 0.05em;
+  }
+
+  .modern-footer__divider {
+    display: block;
+  }
+
+  .modern-footer__menus {
+    display: grid;
+    max-width: {{ section.settings.menus_max_width }}px;
+    margin: 0 auto;
+  }
+
+  .modern-footer__menus--1 {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .modern-footer__menus--2 {
+    grid-template-columns: 1fr 1fr;
+    justify-items: start;
+  }
+
+  .modern-footer__menu-column {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .modern-footer__menus--2 .modern-footer__menu-column--left {
+    justify-self: start;
+  }
+
+  .modern-footer__menus--2 .modern-footer__menu-column--right {
+    justify-self: end;
+  }
+
+  .modern-footer__menu-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: {{ section.settings.menu_items_spacing }}px;
+    direction: ltr;
+    width: 100%;
+  }
+
+  .modern-footer__menu-item {
+    margin: 0;
+    direction: ltr;
+  }
+
+  .modern-footer__menu-link {
+    text-decoration: none;
+    transition: opacity 0.3s ease;
+    display: inline-block;
+    letter-spacing: 0.05em;
+    direction: ltr;
+  }
+
+  .modern-footer__menu-link:hover {
+    opacity: 0.8;
+  }
+
+  .modern-footer__copyright {
+    margin-top: {{ section.settings.copyright_margin_top }}px;
+    letter-spacing: 0.05em;
+  }
+
+  /* Responsive Design */
+  @media screen and (max-width: 768px) {
+    .modern-footer {
+      padding: {{ section.settings.section_padding_top_mobile }}px {{ section.settings.section_padding_sides_mobile }}px {{ section.settings.section_padding_bottom_mobile }}px !important;
+    }
+
+    .modern-footer__brand-title {
+      font-size: {{ section.settings.brand_title_font_size_mobile }}px !important;
+    }
+
+    .modern-footer__menus {
+      grid-template-columns: 1fr !important;
+      gap: {{ section.settings.menus_gap_mobile }}px !important;
+      justify-items: stretch !important;
+    }
+
+    .modern-footer__menu-column--left,
+    .modern-footer__menu-column--right {
+      justify-self: stretch !important;
+    }
+
+    .modern-footer__menu-list {
+      gap: {{ section.settings.menu_items_spacing_mobile }}px !important;
+    }
+
+    .modern-footer__menu-link {
+      font-size: {{ section.settings.menu_font_size_mobile }}px !important;
+    }
+
+    .modern-footer__copyright {
+      font-size: {{ section.settings.copyright_font_size_mobile }}px !important;
+      margin-top: {{ section.settings.copyright_margin_top_mobile }}px !important;
+    }
+  }
+</style>
+
+<footer class="modern-footer" role="contentinfo" data-section-id="{{ section.id }}" data-section-type="footer-section" style="background-color: {{ section.settings.background_color }};">
+  <div class="modern-footer__container">
+    {% if section.settings.logo_image != blank %}
+      <div class="modern-footer__logo" style="text-align: {{ section.settings.brand_title_alignment }};">
+        {%- capture logo_alt_default -%}{{ section.settings.brand_title | default: shop.name }}{%- endcapture -%}
+        {% liquid
+          assign logo_alt = section.settings.logo_image.alt | default: logo_alt_default
+          assign logo_height_2x = section.settings.logo_height | times: 2
+          assign logo_width = section.settings.logo_height | times: section.settings.logo_image.aspect_ratio | round
+        %}
+        {{
+          section.settings.logo_image
+          | image_url: height: logo_height_2x
+          | image_tag:
+            class: 'logo-banner__image lazyload',
+            height: section.settings.logo_height,
+            width: logo_width,
+            alt: logo_alt,
+            sizes: '(min-width: 750px) 50vw, 100vw',
+            loading: 'lazy',
+            widths: '375, 550, 750, 1100, 1500, 1780, 2000, 3000'
+        }}
+      </div>
+    {% elsif section.settings.brand_title != blank %}
+      <h1 class="modern-footer__brand-title" style="
+        font-family: {{ section.settings.brand_title_font_family }};
+        font-size: {{ section.settings.brand_title_font_size }}px;
+        font-weight: {{ section.settings.brand_title_font_weight }};
+        color: {{ section.settings.text_color }};
+        text-align: {{ section.settings.brand_title_alignment }};
+        text-transform: uppercase;
+      ">
+        {{ section.settings.brand_title }}
+      </h1>
+    {% endif %}
+
+    {% if section.settings.show_divider %}
+      <div class="modern-footer__divider" style="
+        background-color: {{ section.settings.divider_color }};
+        height: {{ section.settings.divider_height }}px;
+        width: {{ section.settings.divider_width }}%;
+        margin: {{ section.settings.divider_spacing_top }}px auto {{ section.settings.divider_spacing_bottom }}px;
+      "></div>
+                      {% endif %}
+
+    {%- assign footer_menu_blocks = section.blocks | where: 'type', 'footer_menu' -%}
+    {%- assign menu_count = footer_menu_blocks.size -%}
+    
+    {% if menu_count > 0 %}
+      <div class="modern-footer__menus modern-footer__menus--{{ menu_count }}" style="
+        gap: {{ section.settings.menus_gap }}px;
+      ">
+        {%- assign left_menu_block = footer_menu_blocks[0] -%}
+        {%- assign right_menu_block = footer_menu_blocks[1] -%}
+        
+        <div class="modern-footer__menu-column modern-footer__menu-column--left">
+          {% if left_menu_block != blank and left_menu_block.settings.menu != blank %}
+            {%- assign left_menu = linklists[left_menu_block.settings.menu] -%}
+            {% if left_menu != blank and left_menu.links.size > 0 %}
+              <ul class="modern-footer__menu-list" style="
+                text-align: {{ left_menu_block.settings.menu_alignment | default: 'left' }};
+                direction: ltr;
+              ">
+                {%- for link in left_menu.links -%}
+                  <li class="modern-footer__menu-item">
+                    <a href="{{ link.url }}"
+                       class="modern-footer__menu-link"
+                       style="
+                         color: {{ section.settings.text_color }};
+                         {% if section.settings.menu_font_family != 'inherit' %}font-family: {{ section.settings.menu_font_family }};{% endif %}
+                         font-size: {{ section.settings.menu_font_size }}px;
+                         font-weight: {{ section.settings.menu_font_weight }};
+                         text-transform: uppercase;
+                       "
+                       {% if link.current %} aria-current="page"{% endif %}>
+                      {{ link.title | escape }}
+                    </a>
+                  </li>
+                {%- endfor -%}
+              </ul>
+            {% endif %}
+          {% endif %}
+        </div>
+
+        {% if menu_count == 2 %}
+          <div class="modern-footer__menu-column modern-footer__menu-column--right">
+            {% if right_menu_block != blank and right_menu_block.settings.menu != blank %}
+              {%- assign right_menu = linklists[right_menu_block.settings.menu] -%}
+              {% if right_menu != blank and right_menu.links.size > 0 %}
+                <ul class="modern-footer__menu-list" style="
+                  text-align: {{ right_menu_block.settings.menu_alignment | default: 'left' }};
+                  direction: ltr;
+                ">
+                  {%- for link in right_menu.links -%}
+                    <li class="modern-footer__menu-item">
+                      <a href="{{ link.url }}" 
+                         class="modern-footer__menu-link"
+                         style="
+                           color: {{ section.settings.text_color }};
+                           {% if section.settings.menu_font_family != 'inherit' %}font-family: {{ section.settings.menu_font_family }};{% endif %}
+                           font-size: {{ section.settings.menu_font_size }}px;
+                           font-weight: {{ section.settings.menu_font_weight }};
+                           text-transform: uppercase;
+                         "
+                         {% if link.current %} aria-current="page"{% endif %}>
+                        {{ link.title | escape }}
+                      </a>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              {% endif %}
+            {% endif %}
+          </div>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    {% if section.settings.show_copyright %}
+      <div class="modern-footer__copyright" style="
+        color: {{ section.settings.text_color }};
+        {% if section.settings.copyright_font_family != 'inherit' %}font-family: {{ section.settings.copyright_font_family }};{% endif %}
+        font-size: {{ section.settings.copyright_font_size }}px;
+        font-weight: {{ section.settings.copyright_font_weight }};
+        text-align: {{ section.settings.copyright_alignment }};
+        text-transform: uppercase;
+        margin-top: {{ section.settings.copyright_margin_top }}px;
+      ">
+        {% if section.settings.copyright_text != blank %}
+          {{ section.settings.copyright_text }}
+        {% else %}
+          &copy; {{ section.settings.brand_title | default: shop.name }} {{ 'now' | date: "%Y" }}
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+  {% comment %} orphan link {% endcomment %}
+   <div style="display:none;">
+<a href="https://balaeyon.com/pages/faq">https://balaeyon.com/pages/faq</a> 
+<a href="https://balaeyon.com/collections/frontpage">https://balaeyon.com/collections/frontpage</a>
+<a href="https://balaeyon.com/collections/_test ">https://balaeyon.com/collections/_test </a>
+<a href="https://balaeyon.com/blogs/news">https://balaeyon.com/blogs/news</a> 
+<a href="https://balaeyon.com/pages/skin-match-quiz ">https://balaeyon.com/pages/skin-match-quiz </a>
+<a href="https://balaeyon.com/pages/shea-butter-story">https://balaeyon.com/pages/shea-butter-story</a>
+<a href="https://balaeyon.com/pages/meet-the-founder">https://balaeyon.com/pages/meet-the-founder</a> 
+<a href="https://balaeyon.com/pages/subscription-to-balaeyon">https://balaeyon.com/pages/subscription-to-balaeyon</a>
+</div>
+
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout Settings"
+    },
+    {
+      "type": "range",
+      "id": "container_max_width",
+      "label": "Container max width (px)",
+      "min": 800,
+      "max": 1600,
+      "step": 50,
+      "default": 1200
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top",
+      "label": "Section padding top (px)",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom",
+      "label": "Section padding bottom (px)",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "section_padding_sides",
+      "label": "Section padding sides (px)",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top_mobile",
+      "label": "Section padding top - Mobile (px)",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom_mobile",
+      "label": "Section padding bottom - Mobile (px)",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "section_padding_sides_mobile",
+      "label": "Section padding sides - Mobile (px)",
+      "min": 0,
+      "max": 50,
+      "step": 5,
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#00B4A6"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "header",
+      "content": "Brand Title Settings"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_image",
+      "label": "Logo image",
+      "info": "Upload a logo image. If a logo is uploaded, it will be displayed instead of the brand title text."
+    },
+    {
+      "type": "range",
+      "id": "logo_height",
+      "label": "Logo height (px)",
+      "min": 30,
+      "max": 200,
+      "step": 10,
+      "default": 60,
+      "unit": "px"
+    },
+    {
+      "type": "text",
+      "id": "brand_title",
+      "label": "Brand title",
+      "default": "BALAEYON",
+      "info": "This text will be displayed if no logo image is uploaded."
+    },
+    {
+      "type": "select",
+      "id": "brand_title_font_family",
+      "label": "Brand title font family",
+      "options": [
+        {
+          "value": "inherit",
+          "label": "Theme default"
+        },
+        {
+          "value": "Arial, sans-serif",
+          "label": "Arial"
+        },
+        {
+          "value": "Georgia, serif",
+          "label": "Georgia"
+        },
+        {
+          "value": "'Times New Roman', serif",
+          "label": "Times New Roman"
+        },
+        {
+          "value": "'Helvetica Neue', Helvetica, sans-serif",
+          "label": "Helvetica"
+        },
+        {
+          "value": "'Roboto', sans-serif",
+          "label": "Roboto"
+        },
+        {
+          "value": "'Open Sans', sans-serif",
+          "label": "Open Sans"
+        },
+        {
+          "value": "'Montserrat', sans-serif",
+          "label": "Montserrat"
+        },
+        {
+          "value": "'Poppins', sans-serif",
+          "label": "Poppins"
+        }
+      ],
+      "default": "inherit"
+    },
+    {
+      "type": "range",
+      "id": "brand_title_font_size",
+      "label": "Brand title font size (px)",
+      "min": 24,
+      "max": 100,
+      "step": 2,
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "brand_title_font_size_mobile",
+      "label": "Brand title font size - Mobile (px)",
+      "min": 20,
+      "max": 60,
+      "step": 2,
+      "default": 40
+    },
+    {
+      "type": "select",
+      "id": "brand_title_font_weight",
+      "label": "Brand title font weight",
+      "options": [
+        {
+          "value": "300",
+          "label": "Light"
+        },
+        {
+          "value": "400",
+          "label": "Regular"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semi-bold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        },
+        {
+          "value": "800",
+          "label": "Extra bold"
+        }
+      ],
+      "default": "700"
+    },
+    {
+      "type": "select",
+      "id": "brand_title_alignment",
+      "label": "Brand title alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "Divider Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_divider",
+      "label": "Show divider line",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "divider_color",
+      "label": "Divider color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "range",
+      "id": "divider_height",
+      "label": "Divider height (px)",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "default": 1
+    },
+    {
+      "type": "range",
+      "id": "divider_width",
+      "label": "Divider width (%)",
+      "min": 20,
+      "max": 100,
+      "step": 5,
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "divider_spacing_top",
+      "label": "Divider top spacing (px)",
+      "min": 0,
+      "max": 60,
+      "step": 5,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "divider_spacing_bottom",
+      "label": "Divider bottom spacing (px)",
+      "min": 0,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    },
+    {
+      "type": "header",
+      "content": "Menu Settings"
+    },
+    {
+      "type": "range",
+      "id": "menus_max_width",
+      "label": "Menus container max width (px)",
+      "min": 400,
+      "max": 1200,
+      "step": 50,
+      "default": 800
+    },
+    {
+      "type": "range",
+      "id": "menus_gap",
+      "label": "Gap between menu columns (px)",
+      "min": 20,
+      "max": 200,
+      "step": 10,
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "menus_gap_mobile",
+      "label": "Gap between menu columns - Mobile (px)",
+      "min": 20,
+      "max": 100,
+      "step": 10,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "menu_items_spacing",
+      "label": "Spacing between menu items (px)",
+      "min": 5,
+      "max": 30,
+      "step": 5,
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "menu_items_spacing_mobile",
+      "label": "Spacing between menu items - Mobile (px)",
+      "min": 5,
+      "max": 25,
+      "step": 5,
+      "default": 10
+    },
+    {
+      "type": "select",
+      "id": "menu_font_family",
+      "label": "Menu font family",
+      "options": [
+        {
+          "value": "inherit",
+          "label": "Theme default"
+        },
+        {
+          "value": "Arial, sans-serif",
+          "label": "Arial"
+        },
+        {
+          "value": "Georgia, serif",
+          "label": "Georgia"
+        },
+        {
+          "value": "'Times New Roman', serif",
+          "label": "Times New Roman"
+        },
+        {
+          "value": "'Helvetica Neue', Helvetica, sans-serif",
+          "label": "Helvetica"
+        },
+        {
+          "value": "'Courier New', monospace",
+          "label": "Courier New"
+        },
+        {
+          "value": "Verdana, sans-serif",
+          "label": "Verdana"
+        },
+        {
+          "value": "Tahoma, sans-serif",
+          "label": "Tahoma"
+        },
+        {
+          "value": "'Trebuchet MS', sans-serif",
+          "label": "Trebuchet MS"
+        },
+        {
+          "value": "Impact, sans-serif",
+          "label": "Impact"
+        },
+        {
+          "value": "'Roboto', sans-serif",
+          "label": "Roboto"
+        },
+        {
+          "value": "'Open Sans', sans-serif",
+          "label": "Open Sans"
+        },
+        {
+          "value": "'Lato', sans-serif",
+          "label": "Lato"
+        },
+        {
+          "value": "'Montserrat', sans-serif",
+          "label": "Montserrat"
+        },
+        {
+          "value": "'Poppins', sans-serif",
+          "label": "Poppins"
+        },
+        {
+          "value": "'Raleway', sans-serif",
+          "label": "Raleway"
+        },
+        {
+          "value": "'Source Sans Pro', sans-serif",
+          "label": "Source Sans Pro"
+        },
+        {
+          "value": "'Playfair Display', serif",
+          "label": "Playfair Display"
+        },
+        {
+          "value": "'Merriweather', serif",
+          "label": "Merriweather"
+        },
+        {
+          "value": "'PT Sans', sans-serif",
+          "label": "PT Sans"
+        },
+        {
+          "value": "'Oswald', sans-serif",
+          "label": "Oswald"
+        },
+        {
+          "value": "'Ubuntu', sans-serif",
+          "label": "Ubuntu"
+        },
+        {
+          "value": "'Nunito', sans-serif",
+          "label": "Nunito"
+        },
+        {
+          "value": "'Dancing Script', cursive",
+          "label": "Dancing Script"
+        },
+        {
+          "value": "'Pacifico', cursive",
+          "label": "Pacifico"
+        }
+      ],
+      "default": "inherit"
+    },
+    {
+      "type": "range",
+      "id": "menu_font_size",
+      "label": "Menu font size (px)",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "menu_font_size_mobile",
+      "label": "Menu font size - Mobile (px)",
+      "min": 10,
+      "max": 20,
+      "step": 1,
+      "default": 12
+    },
+    {
+      "type": "select",
+      "id": "menu_font_weight",
+      "label": "Menu font weight",
+      "options": [
+        {
+          "value": "300",
+          "label": "Light"
+        },
+        {
+          "value": "400",
+          "label": "Regular"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semi-bold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        }
+      ],
+      "default": "400"
+    },
+    {
+      "type": "header",
+      "content": "Copyright Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_copyright",
+      "label": "Show copyright",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "copyright_text",
+      "label": "Copyright text",
+      "info": "Leave blank to use default: © [Brand Title] [Year]"
+    },
+    {
+      "type": "select",
+      "id": "copyright_font_family",
+      "label": "Copyright font family",
+      "options": [
+        {
+          "value": "inherit",
+          "label": "Theme default"
+        },
+        {
+          "value": "Arial, sans-serif",
+          "label": "Arial"
+        },
+        {
+          "value": "Georgia, serif",
+          "label": "Georgia"
+        },
+        {
+          "value": "'Times New Roman', serif",
+          "label": "Times New Roman"
+        },
+        {
+          "value": "'Helvetica Neue', Helvetica, sans-serif",
+          "label": "Helvetica"
+        },
+        {
+          "value": "'Courier New', monospace",
+          "label": "Courier New"
+        },
+        {
+          "value": "Verdana, sans-serif",
+          "label": "Verdana"
+        },
+        {
+          "value": "Tahoma, sans-serif",
+          "label": "Tahoma"
+        },
+        {
+          "value": "'Trebuchet MS', sans-serif",
+          "label": "Trebuchet MS"
+        },
+        {
+          "value": "Impact, sans-serif",
+          "label": "Impact"
+        },
+        {
+          "value": "'Roboto', sans-serif",
+          "label": "Roboto"
+        },
+        {
+          "value": "'Open Sans', sans-serif",
+          "label": "Open Sans"
+        },
+        {
+          "value": "'Lato', sans-serif",
+          "label": "Lato"
+        },
+        {
+          "value": "'Montserrat', sans-serif",
+          "label": "Montserrat"
+        },
+        {
+          "value": "'Poppins', sans-serif",
+          "label": "Poppins"
+        },
+        {
+          "value": "'Raleway', sans-serif",
+          "label": "Raleway"
+        },
+        {
+          "value": "'Source Sans Pro', sans-serif",
+          "label": "Source Sans Pro"
+        },
+        {
+          "value": "'Playfair Display', serif",
+          "label": "Playfair Display"
+        },
+        {
+          "value": "'Merriweather', serif",
+          "label": "Merriweather"
+        },
+        {
+          "value": "'PT Sans', sans-serif",
+          "label": "PT Sans"
+        },
+        {
+          "value": "'Oswald', sans-serif",
+          "label": "Oswald"
+        },
+        {
+          "value": "'Ubuntu', sans-serif",
+          "label": "Ubuntu"
+        },
+        {
+          "value": "'Nunito', sans-serif",
+          "label": "Nunito"
+        },
+        {
+          "value": "'Dancing Script', cursive",
+          "label": "Dancing Script"
+        },
+        {
+          "value": "'Pacifico', cursive",
+          "label": "Pacifico"
+        }
+      ],
+      "default": "inherit"
+    },
+    {
+      "type": "range",
+      "id": "copyright_font_size",
+      "label": "Copyright font size (px)",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "copyright_font_size_mobile",
+      "label": "Copyright font size - Mobile (px)",
+      "min": 10,
+      "max": 20,
+      "step": 1,
+      "default": 12
+    },
+    {
+      "type": "select",
+      "id": "copyright_font_weight",
+      "label": "Copyright font weight",
+      "options": [
+        {
+          "value": "300",
+          "label": "Light"
+        },
+        {
+          "value": "400",
+          "label": "Regular"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semi-bold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        }
+      ],
+      "default": "400"
+    },
+    {
+      "type": "select",
+      "id": "copyright_alignment",
+      "label": "Copyright alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "copyright_margin_top",
+      "label": "Copyright top margin (px)",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "copyright_margin_top_mobile",
+      "label": "Copyright top margin - Mobile (px)",
+      "min": 0,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    }
+  ],
+  "blocks": [
+    {
+      "type": "footer_menu",
+      "name": "Footer Menu",
+      "limit": 2,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Add up to 2 menus. The first menu will appear on the left, the second on the right."
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu",
+          "info": "Select a menu to display"
+        },
+        {
+          "type": "select",
+          "id": "menu_alignment",
+          "label": "Menu alignment",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "default": "left"
+        }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      {
+        "type": "footer_menu"
+      },
+      {
+        "type": "footer_menu"
+      }
+    ]
+  }
+}
+{% endschema %}

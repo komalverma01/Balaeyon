@@ -1,0 +1,387 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "wrapper": "div.template-product-wrapper",
+  "sections": {
+    "product-information": {
+      "type": "product-information",
+      "blocks": {
+        "selling_features": {
+          "type": "selling_features",
+          "settings": {
+            "show_rating": false
+          }
+        },
+        "text": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "show_vendor": false,
+            "vendor_link": "",
+            "short_description": "Product short description",
+            "font_size": 100
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {
+            "font_size": 100
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {
+            "font_size": 100
+          }
+        },
+        "countdown": {
+          "type": "countdown",
+          "settings": {
+            "countdown_title": "Sales ends in:",
+            "font_size": 100,
+            "background": "alt-sale"
+          }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "color_swatch_type": "none",
+            "color_swatch_shape": "circle",
+            "swatch_size": 36
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_inventory_notification": true,
+            "quantity_threshold": 5,
+            "notification_message": "",
+            "show_gift_card_recipient": false,
+            "show_dynamic_checkout": true,
+            "show_quantity_selector": true
+          }
+        }
+      },
+      "block_order": [
+        "selling_features",
+        "text",
+        "title",
+        "price",
+        "countdown",
+        "variant_picker",
+        "buy_buttons"
+      ],
+      "custom_css": [
+        ".product-form__cart-submit:after {background-color: white !important;}",
+        ".product-form__cart-submit {color: black !important; border: 1px solid black;}",
+        ".shopify-payment-button .shopify-payment-button__button--unbranded:after {background-color: #9fd8d3;}",
+        ".selected-status--left-quantity .product-form__selected-status {background: #9fd8d3;}",
+        ".product-form__stock-message {background: #eefffa;}"
+      ],
+      "settings": {
+        "show_breadcrumbs": true,
+        "enable_all_images": true,
+        "enable_image_zoom": true,
+        "padding_top": 0,
+        "padding_bottom": 40
+      }
+    },
+    "product-content": {
+      "type": "product-content",
+      "blocks": {
+        "description": {
+          "type": "description",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 50
+          }
+        },
+        "product_features": {
+          "type": "product_features",
+          "disabled": true,
+          "settings": {
+            "font_size": 100,
+            "icon_size": 100,
+            "background": "background-modal",
+            "feature_title_1": "Easy Care",
+            "feature_icon_1": "washing-machine",
+            "feature_text_1": "<p>Stands up to play time, craft</p><p>hour, and “Mom, I want to help”.</p>",
+            "feature_link_1": "",
+            "feature_title_2": "4-Way Stretch",
+            "feature_icon_2": "arrows-maximize",
+            "feature_text_2": "<p>Send them to recess</p><p>without worry.</p>",
+            "feature_link_2": "",
+            "feature_title_3": "1,000+ 5 Star Reviews",
+            "feature_icon_3": "star",
+            "feature_text_3": "<p>Trusted by parents all</p><p>over the country.</p>",
+            "feature_link_3": "",
+            "feature_title_4": "",
+            "feature_icon_4": "star",
+            "feature_text_4": "",
+            "feature_link_4": "",
+            "feature_title_5": "",
+            "feature_icon_5": "star",
+            "feature_text_5": "",
+            "feature_link_5": "",
+            "feature_title_6": "",
+            "feature_icon_6": "star",
+            "feature_text_6": "",
+            "feature_link_6": "",
+            "padding_top": 0,
+            "padding_bottom": 50
+          }
+        },
+        "checklist": {
+          "type": "checklist",
+          "settings": {
+            "image": "shopify://shop_images/about_image.jpg",
+            "show_scrim": false,
+            "scrim_lightness": 0,
+            "icon": "none",
+            "text": "",
+            "font_size": 85,
+            "font_type": "heading-font",
+            "icon_1": "check",
+            "text_1": "Sustainable",
+            "icon_2": "check",
+            "text_2": "Paraben Free",
+            "icon_3": "check",
+            "text_3": "Gluten Free",
+            "icon_4": "check",
+            "text_4": "Female Owned",
+            "icon_5": "check",
+            "text_5": "Black Owned",
+            "icon_6": "check",
+            "text_6": "Dermatologist Tested",
+            "background": "alt-background-2",
+            "padding_top": 0,
+            "padding_bottom": 50
+          }
+        },
+        "product_notes_gg4aCw": {
+          "type": "product_notes",
+          "settings": {
+            "collapsible_content": true,
+            "notes_title": "What will it do?",
+            "notes_text": "<p>{{ product.metafields.custom.what_will_it_do | metafield_tag }}</p>",
+            "page": "",
+            "padding_top": 0,
+            "padding_bottom": 0
+          }
+        },
+        "product_notes_8HhcGL": {
+          "type": "product_notes",
+          "settings": {
+            "collapsible_content": true,
+            "notes_title": "USAGE",
+            "notes_text": "<p>{{ product.metafields.custom.usage | metafield_tag }}</p>",
+            "page": "",
+            "padding_top": 0,
+            "padding_bottom": 0
+          }
+        },
+        "product_notes_f7RfPx": {
+          "type": "product_notes",
+          "settings": {
+            "collapsible_content": true,
+            "notes_title": "Ingredients",
+            "notes_text": "<p>{{ product.metafields.custom.ingredients | metafield_tag }}</p>",
+            "page": "",
+            "padding_top": 0,
+            "padding_bottom": 0
+          }
+        },
+        "product_notes_yXKawr": {
+          "type": "product_notes",
+          "settings": {
+            "collapsible_content": true,
+            "notes_title": "What's inside?",
+            "notes_text": "<p>{{ product.metafields.custom.what_s_inside | metafield_tag }}</p>",
+            "page": "",
+            "padding_top": 0,
+            "padding_bottom": 0
+          }
+        },
+        "product_notes_UfLzA9": {
+          "type": "product_notes",
+          "settings": {
+            "collapsible_content": true,
+            "notes_title": "Shipping Policy",
+            "notes_text": "<p><strong>Domestic</strong></p><p>$7.00 Flat fee for Shipping to the Domestic United States.</p><p>All contiguous domestic orders are shipped via USPS.</p><p>$15.00 Flat fee for shipping to Alaska, Puerto Rico & Hawaii.</p><p></p><p><strong>Shipped via USPS & UPS</strong></p><p>3-10 business days once your order has been processed.</p><p>We do not offer expedited shipping at this time.</p><p></p><p><strong>International</strong></p><p>Shopify should provide the cost once customer inputs their country.</p><p>Customer is responsible for ALL duties & taxes upon receipt of the product. Balaeyon does NOT pay for any international duties & taxes.</p><p>Flat fee based on carrier and region (please see chart below).</p><p>14-21 business days once your order has been processed.</p><p>If you are shipping to or ordering from outside the United States, the customer will be responsible for paying for any and all local taxes, duties and other similar charges or impositions (including VAT) associated with your purchase upon receipt of the package. Please allow 14-21 business days for all international shipments to arrive.</p><p></p><p><strong>Taxes</strong></p><p>NY State and City tax is 8.875%.</p>",
+            "page": "",
+            "padding_top": 0,
+            "padding_bottom": 0
+          }
+        },
+        "complementary": {
+          "type": "complementary",
+          "settings": {
+            "block_heading": "Pairs well with",
+            "product_list_limit": 10,
+            "picker_type": "button",
+            "color_swatch_type": "none",
+            "color_swatch_shape": "circle",
+            "swatch_size": 36,
+            "padding_top": 0,
+            "padding_bottom": 50
+          }
+        }
+      },
+      "block_order": [
+        "description",
+        "product_features",
+        "checklist",
+        "product_notes_gg4aCw",
+        "product_notes_8HhcGL",
+        "product_notes_f7RfPx",
+        "product_notes_yXKawr",
+        "product_notes_UfLzA9",
+        "complementary"
+      ],
+      "custom_css": [
+        ".product__collapsible-details {border-top: none;}",
+        ".product-single__content-details__item.product-single__content-details__item--collapsible {background: #e9f6f5; margin: 10px 0; padding: 10px 20px; border-radius: 10px;}",
+        ".product__collapsible-details .accordion__sumary-text h3 {font-family: var(--font-heading-family);}"
+      ],
+      "settings": {
+        "padding_top": 20,
+        "padding_bottom": 0
+      }
+    },
+    "size-chart": {
+      "type": "size-chart",
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "is_thead": true,
+            "row_name": "Size",
+            "column_values": "XS, S, M, L, XL, 1X"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "is_thead": false,
+            "row_name": "Bust",
+            "column_values": "32, 34, 36, 40, 43, 45"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "is_thead": false,
+            "row_name": "Waist",
+            "column_values": "24, 26, 28, 32, 35, 37"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3"
+      ],
+      "disabled": true,
+      "settings": {
+        "title": "Size chart",
+        "note": "Sizes are American and expressed in inches.",
+        "background": "background-modal",
+        "padding_top": 0,
+        "padding_bottom": 44
+      }
+    },
+    "media_with_text_egQcQa": {
+      "type": "media-with-text",
+      "blocks": {
+        "heading_UX4Dhw": {
+          "type": "heading",
+          "settings": {
+            "title": "{{ product.title }}",
+            "font_size": 100,
+            "font_type": "heading-font"
+          }
+        },
+        "text_ayAyKz": {
+          "type": "text",
+          "settings": {
+            "text": "<p>{{ product.metafields.custom.description | metafield_tag }}</p>",
+            "font_size": 100,
+            "font_type": "heading-font"
+          }
+        }
+      },
+      "block_order": [
+        "heading_UX4Dhw",
+        "text_ayAyKz"
+      ],
+      "settings": {
+        "video": "{{ product.metafields.custom.product_video.value }}",
+        "autoplay_video": true,
+        "image_ratio": "16-9",
+        "media_width": 780,
+        "vertical_text_align": "top",
+        "layout": "left",
+        "section_align": "center",
+        "overlap_text": false,
+        "image_animation": "none",
+        "background": "alt-background-2",
+        "frosted_glass": false,
+        "padding_top": 44,
+        "padding_bottom": 44
+      }
+    },
+    "1707782382768acca8": {
+      "type": "apps",
+      "blocks": {
+        "yotpo_product_photo_reviews_star_rating_XmiR98": {
+          "type": "shopify://apps/yotpo-product-reviews/blocks/star-rating/eb7dfd7d-db44-4334-bc49-c893b51b36cf",
+          "disabled": true,
+          "settings": {
+            "product": "{{product}}"
+          }
+        },
+        "yotpo_product_photo_reviews_reviews_bcxRhq": {
+          "type": "shopify://apps/yotpo-product-reviews/blocks/reviews/eb7dfd7d-db44-4334-bc49-c893b51b36cf",
+          "settings": {
+            "product": "{{product}}"
+          }
+        }
+      },
+      "block_order": [
+        "yotpo_product_photo_reviews_star_rating_XmiR98",
+        "yotpo_product_photo_reviews_reviews_bcxRhq"
+      ],
+      "settings": {
+        "include_margins": true
+      }
+    },
+    "product-recommendations": {
+      "type": "product-recommendations",
+      "custom_css": [
+        ".product-card__information__wrapper {background: #e9f6f5;}"
+      ],
+      "settings": {
+        "heading": "You might also like",
+        "columns": 3,
+        "padding_top": 44,
+        "padding_bottom": 44
+      }
+    }
+  },
+  "order": [
+    "product-information",
+    "product-content",
+    "size-chart",
+    "media_with_text_egQcQa",
+    "1707782382768acca8",
+    "product-recommendations"
+  ]
+}

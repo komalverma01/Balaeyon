@@ -1,0 +1,49 @@
+{% comment %}
+-------------------------------------------------------------------------------
+Solo image
+-------------------------------------------------------------------------------
+Description
+Describe the Solo image
+-------------------------------------------------------------------------------
+Usage
+{% section 'solo-image' %}
+-------------------------------------------------------------------------------
+{% endcomment %}
+<style>
+  .solo-image__image {
+    display: flex;
+    justify-content: center;
+}
+</style>
+
+{% liquid
+    assign variable_name = ''
+%}
+
+<section class="section solo-image">
+    <div class="section__inner container_solo-image">
+        <div class="section__body_solo-image">
+            <div class="solo-image__image">
+                <img src="{{ section.settings.image | img_url: 'master' }}" alt="{{ section.settings.image.alt }}">
+            </div>
+        </div>
+    </div>
+</section>
+
+{% schema %}
+{
+    "name": "Solo image",
+    "settings": [
+        {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Image"
+        }
+    ],
+    "presets": [
+        {
+            "name": "Solo image"
+        }
+    ]
+}
+{% endschema %}
